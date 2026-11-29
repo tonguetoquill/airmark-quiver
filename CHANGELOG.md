@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## v0.47.0 - 2026-11-29
+
+- **`classic_resume@0.1.0` and `@0.2.0` load under Quillmark 0.142.** The education entry's `details` field spells its schema out, where it merged it from the experience entry's with `<<`, which YAML 1.2 reads as an ordinary key. Both versions load the schema they loaded before, in place, with no new version.
 
 - **`cyber_career_plan@0.1.0` names each IDE and SDE look in full.** The eligibility windows read IDE 1st Look, IDE 2nd Look, IDE 3rd Look and IDE Last Look, and the same for SDE, where they read IDE 1st, 2nd, 3rd and final. On a wide timeline each name breaks after IDE or SDE to fit its year. Every document saved against the quill opens as before.
 
