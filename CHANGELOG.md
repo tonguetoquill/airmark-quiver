@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.47.0 - 2026-11-29
+
+- fix(classic_resume): the education details field spells its schema out
+- Publish from a job that runs no install or test
+- chore(deps): check the quills on @quillmark/wasm 0.141.0 and quillkit 0.27.0
+- docs(changelog): cyber_career_plan look names and Cyber 200 window
+- feat(cyber_career_plan): name IDE and SDE looks in full; Cyber 200 at YG+6 to 8
+- Quillmark links point at the birdorbs organization
+- docs: CONTRIBUTING names the rules CLAUDE.md holds as it holds them
+- docs: add the Apache-2.0 LICENSE and a CONTRIBUTING page
+- ci: the publish environment is spelled lowercase (#362)
+- Merge the three USACE draft quills into usace_report@0.0.1
+- ci: publish-npm runs in the Publish environment
+- studio: Vercel serves pull request previews only
+- ci: keep hand-cut release PRs publishing; pin the npm the last release used
+- chore: fold the gate scripts into one and drop leftover helpers
+- ci: harden the release workflow
+
+
 ## Unreleased
 
 - **`cyber_career_plan@0.1.0` names each IDE and SDE look in full.** The eligibility windows read IDE 1st Look, IDE 2nd Look, IDE 3rd Look and IDE Last Look, and the same for SDE, where they read IDE 1st, 2nd, 3rd and final. On a wide timeline each name breaks after IDE or SDE to fit its year. Every document saved against the quill opens as before.
