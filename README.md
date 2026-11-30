@@ -148,10 +148,12 @@ exception: the render exports a tagged PDF that makes no PDF/UA-1 claim.
 
 ## Working on a quill
 
-How to shape a quill, its fields, groups, seeds, defaults and card kinds, is
-[`.claude/skills/quill-design/SKILL.md`](.claude/skills/quill-design/SKILL.md)'s:
-the principles a new or revised `Quill.yaml` is judged by, and the steps for
-designing or reviewing one. Claude Code loads it as the `quill-design` skill.
+How to shape a quill is the [`quillmark` plugin](https://github.com/birdorbs/quillmark-js/tree/main/plugins/quillmark)'s,
+which [`.claude/settings.json`](.claude/settings.json) enables for Claude Code in
+this repository. A new quill starts from the sibling that models its shape:
+`usaf_memo` for a flat form with a prose body, `classic_resume` for reorderable
+sections, `cyber_career_plan` for data the plate computes from, `medal_citation`
+for a fixed one-page form.
 
 Two verbs, and they answer different questions.
 
