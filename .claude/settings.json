@@ -1,0 +1,10 @@
+{
+	"extraKnownMarketplaces": {
+		"quillmark": {
+			"source": { "source": "github", "repo": "birdorbs/quillmark-js" }
+		}
+	},
+	"enabledPlugins": {
+		"quillmark@quillmark": true
+	}
+}
