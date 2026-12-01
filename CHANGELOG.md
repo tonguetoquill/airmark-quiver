@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **`usaf_memo@0.4.1`, `army_memo@0.1.1` and `usaf_paper@0.1.1` fold into `usaf_memo@0.4.0`, `army_memo@0.1.0` and `usaf_paper@0.1.0`.** Their Word paragraph numbering, dashes and hints now ship under the version the web app already pins, and the three patch directories are gone; their schemas were the same. A document naming `@0.4`, `@0.1` or the full `0.4.0` or `0.1.0` opens as before; one naming `@0.4.1` or `@0.1.1` does not resolve.
+
+- **Each quill tags its running page number as a page number.** `usaf_memo@0.4.0`, `usaf_paper@0.1.0`, `army_memo@0.1.0`, `classic_resume@0.2.0`, `usaf_letter@0.1.0` and `usace_report@0.0.1` wrap the number in `pdf.artifact(kind: "page-number", ..)`, so the PDF marks it as a page number and a Word export writes it as a live `PAGE` field without inferring it from how it is spelt. The pages print as before.
+
 - **The quiver checks against `quillmark` 0.144.0, the engine's npm name from 0.144 on, with quillkit 0.32.0 and `@quillmark/quiver` 0.41.0.** A host renders it through `quillmark` where it rendered through `@quillmark/wasm`, and the README installs and imports `quillmark`. Every quill, example and template renders as before.
 
 ## v0.47.0 - 2026-11-29

@@ -19,7 +19,7 @@
   context {
     let numbering = page.numbering
     if numbering != none {
-      place(bottom + center, dy: -PAGE_NUMBER_FROM_EDGE, counter(page).display(numbering))
+      place(bottom + center, dy: -PAGE_NUMBER_FROM_EDGE, pdf.artifact(kind: "page-number", counter(page).display(numbering)))
     }
     if cui-enabled {
       place(bottom + center, dy: -BANNER_FROM_EDGE, cui-banner())

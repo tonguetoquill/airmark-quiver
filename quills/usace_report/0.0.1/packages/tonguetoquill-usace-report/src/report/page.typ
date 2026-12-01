@@ -36,7 +36,7 @@
   context {
     let numbering = page.numbering
     let lines = ()
-    if numbering != none { lines.push(counter(page).display(numbering)) }
+    if numbering != none { lines.push(pdf.artifact(kind: "page-number", counter(page).display(numbering))) }
     if cui-enabled { lines.push(cui-banner()) }
     set text(top-edge: LINE_TOP, bottom-edge: LINE_BOTTOM)
     place(bottom + center, dy: -BANNER_FROM_EDGE, stack(..lines.map(line => align(center, line))))

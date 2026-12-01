@@ -1,5 +1,5 @@
 #import "@local/quillmark-helper:0.2.0" as qm
-#import "@local/tonguetoquill-usaf-memo:5.1.0": (
+#import "@local/tonguetoquill-usaf-memo:5.2.0": (
   backmatter, date-pattern, frontmatter, indorsement, mainmatter,
 )
 
@@ -132,6 +132,8 @@
   },
 
   memo-style: memo_style,
+
+  hints: qm.hints,
 
   font-size: body_font_size,
 

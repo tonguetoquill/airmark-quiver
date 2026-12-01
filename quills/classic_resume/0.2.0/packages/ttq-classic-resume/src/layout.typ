@@ -15,7 +15,7 @@
     let names = query(<ttq-classic-resume-name>)
     if names.len() > 0 { names.first().body }
     h(1fr)
-    counter(page).display("1 of 1", both: true)
+    pdf.artifact(kind: "page-number", counter(page).display("1 of 1", both: true))
   }
 }
 

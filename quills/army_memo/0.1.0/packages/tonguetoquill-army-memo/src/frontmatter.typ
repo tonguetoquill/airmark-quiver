@@ -106,7 +106,7 @@
           place(
             bottom + center,
             dy: PAGE_NUMBER_BASELINE - page.height,
-            baselined(counter(page).display()),
+            baselined(pdf.artifact(kind: "page-number", counter(page).display())),
           )
         }
         if banner != none {
