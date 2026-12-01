@@ -34,14 +34,14 @@ const WORD_TOLERATED = new Set([
   "docx::link_script",
   "docx::list_marker_replaced",
   "docx::page_number_frozen",
-  "docx::place_anchored",
   "docx::rasterized",
+  "docx::spacing_frozen",
   "docx::toc_frozen",
 ]);
 
 const WORD_KNOWN = {
   "cyber_career_plan@0.1.0 example": ["docx::ink_dropped", "docx::shape_dropped"],
-  "usace_report@0.0.1 example": ["docx::ink_dropped", "docx::margins_assumed", "docx::probes_disabled"],
+  "usace_report@0.0.1 example": ["docx::ink_dropped"],
 };
 
 const failures = [];
