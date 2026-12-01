@@ -146,6 +146,11 @@ a warning fails it as an error does, so a quill change that breaks a template
 fails here rather than on the app's build. A `typst::pdf_ua` warning is the
 exception: the render exports a tagged PDF that makes no PDF/UA-1 claim.
 
+Each example and template also renders to Word where its quill does. A `docx::`
+warning fails it unless Word keeps the content frozen or lays it out its own way,
+or the loss is one `WORD_KNOWN` in `scripts/check.mjs` records for that render. A
+recorded loss that stops firing fails too, so remove it there once it is fixed.
+
 ## Working on a quill
 
 How to shape a quill is the [`quillmark` plugin](https://github.com/birdorbs/quillmark-js/tree/main/plugins/quillmark)'s,
