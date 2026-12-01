@@ -20,7 +20,7 @@
   "devDependencies": {
     "@quillmark/quiver": "0.40.0",
     "@quillmark/wasm": "0.142.1",
-    "quillkit": "0.30.1"
+    "quillkit": "0.30.2"
   },
   "scripts": {
     "test": "quillkit check && node scripts/check.mjs",
