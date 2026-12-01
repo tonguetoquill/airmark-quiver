@@ -180,7 +180,7 @@ def node(args):
 
 def seed():
     script = (
-        'import { init } from "@quillmark/wasm"; import { fromDir } from "@quillmark/quiver/node";'
+        'import { init } from "quillmark"; import { fromDir } from "@quillmark/quiver/node";'
         "await init(); const q = await (await fromDir(process.cwd())).getQuill('army_memo@0.1.0');"
         "process.stdout.write(q.seedDocument().toMarkdown());"
     )

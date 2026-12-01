@@ -12,7 +12,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
-import { Engine, init } from "@quillmark/wasm";
+import { Engine, init } from "quillmark";
 import { fromDir } from "@quillmark/quiver/node";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));

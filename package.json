@@ -18,9 +18,9 @@
     "node": ">=24"
   },
   "devDependencies": {
-    "@quillmark/quiver": "0.40.0",
-    "@quillmark/wasm": "0.143.0",
-    "quillkit": "0.31.0"
+    "@quillmark/quiver": "0.41.0",
+    "quillkit": "0.32.0",
+    "quillmark": "0.144.0"
   },
   "scripts": {
     "test": "quillkit check && node scripts/check.mjs",

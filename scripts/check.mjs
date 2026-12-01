@@ -16,7 +16,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { Engine, init } from "@quillmark/wasm";
+import { Engine, init } from "quillmark";
 import { fromDir } from "@quillmark/quiver/node";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");

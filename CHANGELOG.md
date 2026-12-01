@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **The quiver checks against `quillmark` 0.144.0, the engine's npm name from 0.144 on, with quillkit 0.32.0 and `@quillmark/quiver` 0.41.0.** A host renders it through `quillmark` where it rendered through `@quillmark/wasm`, and the README installs and imports `quillmark`. Every quill, example and template renders as before.
+
 ## v0.47.0 - 2026-11-29
 
 - **`classic_resume@0.1.0` and `@0.2.0` load under Quillmark 0.142.** The education entry's `details` field spells its schema out, where it merged it from the experience entry's with `<<`, which YAML 1.2 reads as an ordinary key. Both versions load the schema they loaded before, in place, with no new version.
