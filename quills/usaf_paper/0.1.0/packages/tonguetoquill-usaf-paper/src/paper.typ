@@ -35,6 +35,10 @@
   [#marks#h(0.33em)]
 }
 
+// One marker per level as content, so Word reads each as text. Quillmark nests
+// content at most 12 deep, so the array never cycles.
+#let dash-markers = range(12).map(dashes)
+
 #let line-stride() = {
   let one = measure(par(spacing: 0pt)[x]).height
   measure(par(spacing: 0pt)[x#linebreak()x]).height - one
@@ -74,22 +78,54 @@
 // Numbered-list depth, the same sequence the official memorandum uses.
 #let narrative-formats = ("1.", "a.", "(1)", "(a)")
 
+// Word's multilevel numbering for a numbered list: one level per Word level,
+// each printing as `narrative-formats` does, the deepest repeated.
+#let word-formats = (
+  (format: "decimal", suffix: ".  "),
+  (format: "lower-letter", suffix: ".  "),
+  (format: "decimal", prefix: "(", suffix: ")  "),
+  (format: "lower-letter", prefix: "(", suffix: ")  "),
+)
+#let word-depth = 9
+
+#let narrative-format(level) = narrative-formats.at(calc.min(level, narrative-formats.len() - 1))
+#let narrative-label(level, n) = [#numbering(narrative-format(level), n)#"  "]
+
+// The `list` hint's levels. A level's indent is where its first item's number
+// starts: the widths of the first labels above it. Reads layout.
+#let word-levels() = {
+  let indent = 0pt
+  let levels = ()
+  for level in range(word-depth) {
+    levels.push(word-formats.at(calc.min(level, word-formats.len() - 1)) + (indent: indent))
+    indent += measure(narrative-label(level, 1)).width
+  }
+  levels
+}
+
 // p. 227, ¶5.c: a numbered paragraph wraps flush with the left margin. A
 // subparagraph's number sits under its parent's text, as in the memorandum.
-#let narrative-list(it, level, indent) = {
-  let fmt = narrative-formats.at(calc.min(level, narrative-formats.len() - 1))
+#let narrative-items(hints, it, level, indent) = {
   let n = if type(it.start) == int { it.start } else { 1 }
   for item in it.children {
     let given = item.at("number", default: none)
     if type(given) == int { n = given }
-    let label = [#numbering(fmt, n)#"  "]
+    let label = narrative-label(level, n)
+    let marked = if hints != none and level < word-depth { hints.label(level + 1, label) } else { label }
     block(context {
       let offset = indent + measure(label).width
-      show enum: inner => narrative-list(inner, level + 1, offset)
-      [#h(indent)#label#item.body]
+      show enum: inner => narrative-items(hints, inner, level + 1, offset)
+      [#h(indent)#marked#item.body]
     })
     n += 1
   }
+}
+
+// A top-level list and the lists nested in it are one Word list, so Word
+// numbers each item where the PDF prints its number.
+#let narrative-list(hints, it) = {
+  let items = narrative-items(hints, it, 0, 0pt)
+  if hints == none { items } else { context hints.list(word-levels(), name: "Paper Paragraph", items) }
 }
 
 #let paper(
@@ -107,6 +143,7 @@
   cui-category: none,
   cui-limited-dissemination: none,
   cui-poc: none,
+  hints: none, // Quillmark's `qm.hints`, for a Word export; `none` marks nothing
   it,
 ) = {
   let marking = classification-marking(classification-level, dissemination)
@@ -140,7 +177,7 @@
       context if counter(page).get().first() > 1 {
         place(
           dy: 0.5in,
-          block(width: 100%, align(right, text(size: font-size)[#counter(page).display()])),
+          block(width: 100%, align(right, text(size: font-size)[#pdf.artifact(kind: "page-number", counter(page).display())])),
         )
       }
       if marking != none {
@@ -224,8 +261,8 @@
 
     set par(leading: single-leading, spacing: item-gap)
     set block(above: item-gap, below: item-gap, spacing: item-gap)
-    set list(marker: dashes, indent: 0pt, body-indent: 0pt, spacing: item-gap, tight: false)
-    show enum: it => narrative-list(it, 0, 0pt)
+    set list(marker: dash-markers, indent: 0pt, body-indent: 0pt, spacing: item-gap, tight: false)
+    show enum: narrative-list.with(hints)
     // pp. 222–224: one level of heading, in capitals, at the body's size and
     // weight, flush left, unnumbered, set off like any other item.
     show heading: heading => {

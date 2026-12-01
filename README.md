@@ -34,12 +34,12 @@ Quillmark is pre-1.0. Its [stability statement](https://github.com/birdorbs/quil
 ## Install
 
 ```bash
-npm install @airmark/quiver @quillmark/quiver @quillmark/wasm
+npm install @airmark/quiver @quillmark/quiver quillmark
 ```
 
 This package ships the source-quiver assets (`Quiver.yaml` + `quills/`) and the
 official [templates](#templates), and exposes no JavaScript API. Loading is `@quillmark/quiver`'s, rendering is
-`@quillmark/wasm`'s.
+`quillmark`'s.
 
 ## Usage
 
@@ -52,7 +52,7 @@ directory to `fromDir`:
 ```ts
 import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
-import { Engine, init } from '@quillmark/wasm';
+import { Engine, init } from 'quillmark';
 import { fromDir } from '@quillmark/quiver/node';
 
 // `init` is the only door to `Document`: there is no static export to reach early.
@@ -163,7 +163,7 @@ for a fixed one-page form.
 Two verbs, and they answer different questions.
 
 Both verbs are [`quillkit`](https://www.npmjs.com/package/quillkit)'s, the quill
-author's toolchain. It carries `@quillmark/quiver` and `@quillmark/wasm` at exact
+author's toolchain. It carries `@quillmark/quiver` and `quillmark` at exact
 versions, so upgrading quillkit upgrades the format the quiver is packed in and
 the wasm the gate renders through. This collection pins the same two versions
 for `scripts/check.mjs`, which renders through them.

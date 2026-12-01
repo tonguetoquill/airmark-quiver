@@ -17,7 +17,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
-import { Engine, init } from "@quillmark/wasm";
+import { Engine, init } from "quillmark";
 import { fromDir } from "@quillmark/quiver/node";
 const { Document } = await init();
 const quill = await (await fromDir(process.cwd())).getQuill("usaf_memo@0.4.0");

@@ -20,7 +20,7 @@
 #let running-footer(cui-enabled) = context {
   let numbering = page.numbering
   let lines = ()
-  if numbering != none { lines.push(counter(page).display(numbering)) }
+  if numbering != none { lines.push(pdf.artifact(kind: "page-number", counter(page).display(numbering))) }
   if cui-enabled { lines.push[CUI] }
   if lines.len() > 0 {
     place(bottom + center, dy: -FOOTER_FROM_EDGE, {

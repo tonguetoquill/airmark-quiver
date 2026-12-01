@@ -81,6 +81,46 @@
   indent-fn(level, level-counts) + measure([#number-text#"  "]).width
 }
 
+// Word's multilevel numbering for the body: each level's label as
+// `get-paragraph-numbering-format` prints it, and the indent its first
+// paragraph takes. A DAF top-level paragraph counts, restarting its
+// subparagraphs, but prints no number.
+#let word-levels = (
+  (format: "decimal", suffix: ".  "),
+  (format: "lower-letter", suffix: ".  "),
+  (format: "decimal", prefix: "(", suffix: ")  "),
+  (format: "lower-letter", prefix: "(", suffix: ")  "),
+  (format: "decimal", suffix: "  ", underline: true),
+  (format: "decimal", suffix: "  ", underline: true),
+  (format: "lower-roman", suffix: ".  "),
+  (format: "lower-roman", suffix: ".  "),
+  (format: "lower-roman", suffix: ".  "),
+)
+
+/// The `list` hint's levels for a body. Reads layout.
+///
+/// - memo-style (str): "usaf" or "daf"
+/// -> array
+#let paragraph-levels(memo-style) = {
+  let counts = reset-levels-from((:), 0, word-levels.len())
+  word-levels.enumerate().map(((level, spec)) => if memo-style == "daf" {
+    let indent = if level == 0 { daf-paragraph.top-first-line-indent } else { calculate-daf-indent(level) }
+    spec + (indent: indent) + if level == 0 { (visible: false) } else { (:) }
+  } else {
+    spec + (indent: calculate-indent-from-counts(level, counts))
+  })
+}
+
+/// A paragraph's printed label, marked as the number Word counts at `level`.
+///
+/// - hints (module, none): Quillmark's `qm.hints`; `none` marks nothing
+/// - label (content): The label's ink, its number and the two spaces after it
+/// - level (int): Nesting level (0-based)
+/// -> content
+#let word-label(hints, label, level) = {
+  if hints != none and level < word-levels.len() { hints.label(level + 1, label) } else { label }
+}
+
 /// Formats a paragraph (or continuation) with a given indent strategy.
 ///
 /// - body (content): Paragraph content
@@ -89,7 +129,7 @@
 /// - indent-fn (function): `(level, level-counts) -> length`
 /// - continuation (bool): If true, adds number-label width to alignment
 /// -> content
-#let format-par(body, level, level-counts, indent-fn, continuation: false) = {
+#let format-par(body, level, level-counts, indent-fn, continuation: false, hints: none) = {
   if continuation {
     // Offset the first line only, which is how the numbered paragraph this
     // block continues is set: its own wrapped lines return to the left margin
@@ -99,7 +139,7 @@
     let indent-width = indent-fn(level, level-counts)
     let current-value = level-counts.at(str(level), default: 1)
     let number-text = numbering(get-paragraph-numbering-format(level), current-value)
-    [#h(indent-width)#number-text#"  "#body]
+    [#h(indent-width)#word-label(hints, [#number-text#"  "], level)#body]
   }
 }
 
@@ -206,7 +246,7 @@
 //
 // The body is read into items (`body-items`) and each item is emitted in
 // document order, numbered for its kind and nesting level.
-#let render-body(content, memo-style: "usaf") = {
+#let render-body(content, memo-style: "usaf", hints: none) = {
   let all-items = body-items(content)
 
   context {
@@ -218,188 +258,197 @@
       item.kind == "table" or measure(item.content).width > 0pt
     )
     if items.len() == 0 { return }
-    // Only top-level paragraphs count for AFH 33-337 §2 numbering purposes
-    let par-count = items.filter(item => item.kind == "par").len()
-    let total-count = items.len()
-
-    // Numbers are tracked in a dictionary keyed by level index (as a string)
-    // rather than in counters, whose updates do not propagate out of the
-    // nested contexts this loop runs in.
-    let max-levels = paragraph-config.numbering-formats.len()
-    let level-counts = (:)
-    for lvl in range(max-levels) {
-      level-counts.insert(str(lvl), 1)
+    // Each body is one Word list, its own instance, so an indorsement's
+    // paragraphs restart at 1.
+    let as-list = if hints == none { it => it } else {
+      hints.list.with(paragraph-levels(memo-style), name: "Memo Paragraph")
     }
+    as-list({
+      // Only top-level paragraphs count for AFH 33-337 §2 numbering purposes
+      let par-count = items.filter(item => item.kind == "par").len()
+      let total-count = items.len()
 
-    let i = 0
-    let any-emitted = false
-    for item in items {
-      i += 1
-      let kind = item.kind
-      let item-content = item.content
-
-      // A buffered heading runs into this element only when the two belong to
-      // the same item: a later block of this list item ("continuation"), or,
-      // at top level, the next paragraph. The first block of the *next* item,
-      // a table (a block, with no line for a heading to run into), a block
-      // quote (verbatim: a heading prepended to it would be ink the author did
-      // not put inside the quote), and another heading all fail the test, and
-      // each would otherwise carry the heading's text somewhere it was not
-      // authored. Those emit the heading on its own line.
-      if heading-buffer != none {
-        let runs-in = (
-          kind not in ("heading", "quote", "table")
-            and item.nest-level == heading-level
-            and (heading-level == 0 or kind == "continuation")
-        )
-        if runs-in {
-          item-content = [#strong[#heading-buffer.] #item-content]
-        } else {
-          if any-emitted { blank-line() }
-          strong[#heading-buffer.]
-          any-emitted = true
-        }
-        heading-buffer = none
+      // Numbers are tracked in a dictionary keyed by level index (as a string)
+      // rather than in counters, whose updates do not propagate out of the
+      // nested contexts this loop runs in.
+      let max-levels = paragraph-config.numbering-formats.len()
+      let level-counts = (:)
+      for lvl in range(max-levels) {
+        level-counts.insert(str(lvl), 1)
       }
 
-      // Buffer this heading for the next element to run into. The level it was
-      // captured at rides along: the run-in test needs it, and the buffer is
-      // read one iteration later, by which time `item` is the *next* element.
-      if kind == "heading" {
-        heading-buffer = item-content
-        heading-level = item.nest-level
-        continue
-      }
+      let i = 0
+      let daf-top = 0
+      let any-emitted = false
+      for item in items {
+        i += 1
+        let kind = item.kind
+        let item-content = item.content
 
-      let nest-level = item.nest-level
-      let indent-fn = if memo-style == "daf" {
-        (level, _counts) => calculate-daf-indent(level)
-      } else {
-        (level, counts) => calculate-indent-from-counts(level, counts)
-      }
-      let final-par = {
-        if kind == "table" {
-          // Hangs under the text of the paragraph it sits in, as a block quote
-          // does. Its placement and `widths` measure against the width left
-          // beside the offset, so it stays inside the text column.
-          let placed = block(width: 100%, render-memo-table(item-content))
-          let offset = paragraph-text-offset(nest-level, level-counts, indent-fn)
-          if offset == 0pt { placed } else { pad(left: offset, placed) }
-        } else if kind == "quote" {
-          // A block quote is the body's unlabeled block: no number, no letter,
-          // no bullet — the author's lines as written. It is placed, not
-          // processed, which is what lets a memorandum carry a roster of names,
-          // an address, or a quoted passage without AFH 33-337 numbering
-          // claiming the first line of it.
-          //
-          // Two things are imposed, and both serve that reading.
-          //
-          // Where the block starts: at the offset where the text of the
-          // paragraph it sits in starts, so a quote inside a subparagraph hangs
-          // under that subparagraph's text instead of falling back to the left
-          // margin. `pad` shifts the whole block, where a continuation takes a
-          // first-line `h(..)`: a quote is kept for its line structure, and
-          // lines that wrapped back to the margin would read as a block other
-          // than the one authored. Top level offsets by 0pt — flush at the
-          // margin, where an unnumbered line belongs.
-          //
-          // How its own paragraphs are spaced: `par.leading` and `par.spacing`
-          // are both half an em in a memorandum, so a paragraph break inside
-          // the quote would land on the page as an ordinary line break and read
-          // as one block where the author wrote two. A blank line — what the
-          // body puts between its own paragraphs — keeps that break visible.
-          let quoted = {
-            set par(spacing: spacing.line + line-stride())
-            item-content
-          }
-          let offset = paragraph-text-offset(nest-level, level-counts, indent-fn)
-          if offset == 0pt { quoted } else { pad(left: offset, quoted) }
-        } else if kind == "continuation" {
-          // Continuation block within a multi-block list item:
-          // indent to align with preceding numbered paragraph's text, no new number.
-          if memo-style == "daf" and nest-level == 0 {
-            item-content
+        // A buffered heading runs into this element only when the two belong to
+        // the same item: a later block of this list item ("continuation"), or,
+        // at top level, the next paragraph. The first block of the *next* item,
+        // a table (a block, with no line for a heading to run into), a block
+        // quote (verbatim: a heading prepended to it would be ink the author did
+        // not put inside the quote), and another heading all fail the test, and
+        // each would otherwise carry the heading's text somewhere it was not
+        // authored. Those emit the heading on its own line.
+        if heading-buffer != none {
+          let runs-in = (
+            kind not in ("heading", "quote", "table")
+              and item.nest-level == heading-level
+              and (heading-level == 0 or kind == "continuation")
+          )
+          if runs-in {
+            item-content = [#strong[#heading-buffer.] #item-content]
           } else {
-            format-par(item-content, nest-level, level-counts, indent-fn, continuation: true)
+            if any-emitted { blank-line() }
+            strong[#heading-buffer.]
+            any-emitted = true
           }
-        } else if memo-style == "daf" {
-          if nest-level > 0 {
-            let par = format-par(item-content, nest-level, level-counts, indent-fn)
-            level-counts.insert(str(nest-level), level-counts.at(str(nest-level), default: 1) + 1)
+          heading-buffer = none
+        }
+
+        // Buffer this heading for the next element to run into. The level it was
+        // captured at rides along: the run-in test needs it, and the buffer is
+        // read one iteration later, by which time `item` is the *next* element.
+        if kind == "heading" {
+          heading-buffer = item-content
+          heading-level = item.nest-level
+          continue
+        }
+
+        let nest-level = item.nest-level
+        let indent-fn = if memo-style == "daf" {
+          (level, _counts) => calculate-daf-indent(level)
+        } else {
+          (level, counts) => calculate-indent-from-counts(level, counts)
+        }
+        let final-par = {
+          if kind == "table" {
+            // Hangs under the text of the paragraph it sits in, as a block quote
+            // does. Its placement and `widths` measure against the width left
+            // beside the offset, so it stays inside the text column.
+            let placed = block(width: 100%, render-memo-table(item-content))
+            let offset = paragraph-text-offset(nest-level, level-counts, indent-fn)
+            if offset == 0pt { placed } else { pad(left: offset, placed) }
+          } else if kind == "quote" {
+            // A block quote is the body's unlabeled block: no number, no letter,
+            // no bullet — the author's lines as written. It is placed, not
+            // processed, which is what lets a memorandum carry a roster of names,
+            // an address, or a quoted passage without AFH 33-337 numbering
+            // claiming the first line of it.
+            //
+            // Two things are imposed, and both serve that reading.
+            //
+            // Where the block starts: at the offset where the text of the
+            // paragraph it sits in starts, so a quote inside a subparagraph hangs
+            // under that subparagraph's text instead of falling back to the left
+            // margin. `pad` shifts the whole block, where a continuation takes a
+            // first-line `h(..)`: a quote is kept for its line structure, and
+            // lines that wrapped back to the margin would read as a block other
+            // than the one authored. Top level offsets by 0pt — flush at the
+            // margin, where an unnumbered line belongs.
+            //
+            // How its own paragraphs are spaced: `par.leading` and `par.spacing`
+            // are both half an em in a memorandum, so a paragraph break inside
+            // the quote would land on the page as an ordinary line break and read
+            // as one block where the author wrote two. A blank line — what the
+            // body puts between its own paragraphs — keeps that break visible.
+            let quoted = {
+              set par(spacing: spacing.line + line-stride())
+              item-content
+            }
+            let offset = paragraph-text-offset(nest-level, level-counts, indent-fn)
+            if offset == 0pt { quoted } else { pad(left: offset, quoted) }
+          } else if kind == "continuation" {
+            // Continuation block within a multi-block list item:
+            // indent to align with preceding numbered paragraph's text, no new number.
+            if memo-style == "daf" and nest-level == 0 {
+              item-content
+            } else {
+              format-par(item-content, nest-level, level-counts, indent-fn, continuation: true, hints: hints)
+            }
+          } else if memo-style == "daf" {
+            if nest-level > 0 {
+              let par = format-par(item-content, nest-level, level-counts, indent-fn, hints: hints)
+              level-counts.insert(str(nest-level), level-counts.at(str(nest-level), default: 1) + 1)
+              level-counts = reset-levels-from(level-counts, nest-level + 1, max-levels)
+              par
+            } else {
+              // DAF top-level paragraphs are unnumbered and first-line indented.
+              // Reset nested counters so each new top-level paragraph restarts children.
+              level-counts = reset-levels-from(level-counts, 0, max-levels)
+              daf-top += 1
+              [#h(daf-paragraph.top-first-line-indent)#word-label(hints, [], 0)#item-content]
+            }
+          } else if par-count > 1 {
+            let par = format-par(item-content, nest-level, level-counts, indent-fn, hints: hints)
+            level-counts.insert(str(nest-level), level-counts.at(str(nest-level)) + 1)
             level-counts = reset-levels-from(level-counts, nest-level + 1, max-levels)
             par
           } else {
-            // DAF top-level paragraphs are unnumbered and first-line indented.
-            // Reset nested counters so each new top-level paragraph restarts children.
-            level-counts = reset-levels-from(level-counts, 0, max-levels)
-            [#h(daf-paragraph.top-first-line-indent)#item-content]
+            // AFH 33-337 §2: "A single paragraph is not numbered"
+            item-content
           }
-        } else if par-count > 1 {
-          let par = format-par(item-content, nest-level, level-counts, indent-fn)
-          level-counts.insert(str(nest-level), level-counts.at(str(nest-level)) + 1)
-          level-counts = reset-levels-from(level-counts, nest-level + 1, max-levels)
-          par
-        } else {
-          // AFH 33-337 §2: "A single paragraph is not numbered"
-          item-content
         }
-      }
 
-      // Blank line between paragraphs. The header→body gap (i.e. before
-      // the first emitted paragraph) is the caller's responsibility —
-      // emitting it here would put the v() inside a nested
-      // `context { for … }` block, where it does not combine with the
-      // preceding header section's block-spacing the same way as a
-      // top-level blank-line() call.
-      if any-emitted { blank-line() }
-      any-emitted = true
-      if i == total-count {
-        // AFH 33-337 "Signature Block": "Do not place the signature element on a
-        // continuation page by itself." The signature block that follows has no
-        // keep-with-previous of its own — Typst has no such property — so the
-        // anchor comes from this side: a sticky last element is carried onto the
-        // next page along with the signature instead of breaking away from it.
-        //
-        // Bounded, because a sticky block does not *split* at a page boundary,
-        // it relocates whole; applied to a half-page block that turns an
-        // ordinary mid-paragraph break into a wholesale jump. A third of the
-        // text block covers what a memorandum actually ends on — a closing
-        // paragraph, a short table. A longer block stays in place, and
-        // `keep-tail-with-signature` moves only its last two lines.
-        //
-        // The budget is a fixed fraction rather than the space actually left
-        // below this element, which is the question one would rather ask. A
-        // position-dependent test cannot be answered honestly here: on the first
-        // layout pass `here()` resolves against an empty introspector and reports
-        // the top of the page, so every element measures as fitting and
-        // relocates — and from the top of its new page the same test agrees, so
-        // the wrong answer is a fixed point that later passes never revisit.
-        let available-width = page.width - spacing.margin * 2
-        let relocation-budget = (page.height - spacing.margin * 2) / 3
-        let element-height = measure(final-par, width: available-width).height
-        if element-height <= relocation-budget {
-          block(sticky: true)[#final-par]
+        // Blank line between paragraphs. The header→body gap (i.e. before
+        // the first emitted paragraph) is the caller's responsibility —
+        // emitting it here would put the v() inside a nested
+        // `context { for … }` block, where it does not combine with the
+        // preceding header section's block-spacing the same way as a
+        // top-level blank-line() call.
+        if any-emitted { blank-line() }
+        any-emitted = true
+        if i == total-count {
+          // AFH 33-337 "Signature Block": "Do not place the signature element on a
+          // continuation page by itself." The signature block that follows has no
+          // keep-with-previous of its own — Typst has no such property — so the
+          // anchor comes from this side: a sticky last element is carried onto the
+          // next page along with the signature instead of breaking away from it.
+          //
+          // Bounded, because a sticky block does not *split* at a page boundary,
+          // it relocates whole; applied to a half-page block that turns an
+          // ordinary mid-paragraph break into a wholesale jump. A third of the
+          // text block covers what a memorandum actually ends on — a closing
+          // paragraph, a short table. A longer block stays in place, and
+          // `keep-tail-with-signature` moves only its last two lines.
+          //
+          // The budget is a fixed fraction rather than the space actually left
+          // below this element, which is the question one would rather ask. A
+          // position-dependent test cannot be answered honestly here: on the first
+          // layout pass `here()` resolves against an empty introspector and reports
+          // the top of the page, so every element measures as fitting and
+          // relocates — and from the top of its new page the same test agrees, so
+          // the wrong answer is a fixed point that later passes never revisit.
+          let available-width = page.width - spacing.margin * 2
+          let relocation-budget = (page.height - spacing.margin * 2) / 3
+          let element-height = measure(final-par, width: available-width).height
+          if element-height <= relocation-budget {
+            block(sticky: true)[#final-par]
+          } else {
+            keep-tail-with-signature(element-height)
+            block[#final-par]
+          }
         } else {
-          keep-tail-with-signature(element-height)
+          // A plain block, so that the document-wide `set block(above:
+          // spacing.line)` contributes the same 0.5em above every paragraph as it
+          // does above the last one. A bare emission skips `block.above` and
+          // visibly compresses the gap.
           block[#final-par]
         }
-      } else {
-        // A plain block, so that the document-wide `set block(above:
-        // spacing.line)` contributes the same 0.5em above every paragraph as it
-        // does above the last one. A bare emission skips `block.above` and
-        // visibly compresses the gap.
-        block[#final-par]
       }
-    }
 
-    // A heading with nothing after it never ran into anything, and the buffer
-    // dies with the loop unless it is drained here. Sticky for the same reason
-    // the last item is: a standalone heading is one line, so it keeps with the
-    // signature block rather than opening a page alone.
-    if heading-buffer != none {
-      if any-emitted { blank-line() }
-      block(sticky: true)[#strong[#heading-buffer.]]
-    }
+      // A heading with nothing after it never ran into anything, and the buffer
+      // dies with the loop unless it is drained here. Sticky for the same reason
+      // the last item is: a standalone heading is one line, so it keeps with the
+      // signature block rather than opening a page alone.
+      if heading-buffer != none {
+        if any-emitted { blank-line() }
+        block(sticky: true)[#strong[#heading-buffer.]]
+      }
+    })
   }
 }
 
