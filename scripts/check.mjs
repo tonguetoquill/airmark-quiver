@@ -7,6 +7,10 @@
 //   fails to render or renders with a warning.
 // A `typst::pdf_ua` warning does not fail: the render exports a tagged PDF that
 // makes no PDF/UA-1 claim.
+// Each also renders to Word where its quill does. A `docx::` warning fails unless
+// Word keeps the content frozen or lays it out its own way (WORD_TOLERATED), or
+// it is a loss `WORD_KNOWN` records for that render. A recorded loss that no
+// longer fires fails too, so the record only shrinks.
 
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -17,6 +21,28 @@ import { fromDir } from "@quillmark/quiver/node";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const templatesDir = join(repoRoot, "templates");
+
+const WORD_TOLERATED = new Set([
+  "docx::columns_flattened",
+  "docx::direction_dropped",
+  "docx::equation_text",
+  "docx::font_not_embedded",
+  "docx::footnote_frozen",
+  "docx::form_field_declined",
+  "docx::label_mismatch",
+  "docx::link_internal",
+  "docx::link_script",
+  "docx::list_marker_replaced",
+  "docx::page_number_frozen",
+  "docx::place_anchored",
+  "docx::rasterized",
+  "docx::toc_frozen",
+]);
+
+const WORD_KNOWN = {
+  "cyber_career_plan@0.1.0 example": ["docx::ink_dropped", "docx::shape_dropped"],
+  "usace_report@0.0.1 example": ["docx::ink_dropped", "docx::margins_assumed", "docx::probes_disabled"],
+};
 
 const failures = [];
 const fail = (what, message) => failures.push(`${what}: ${message}`);
@@ -31,7 +57,26 @@ async function renderClean(what, quill, doc) {
     (w) => w.code !== "typst::pdf_ua",
   );
   for (const w of warnings) fail(what, `${w.code}${w.path ? ` at ${w.path}` : ""}: ${w.message}`);
-  if (!warnings.length) console.log(`✓ ${what}`);
+  const word = (await engine.supportedFormats(quill)).includes("docx") ? await renderWord(what, quill, doc) : 0;
+  if (!warnings.length && !word) console.log(`✓ ${what}`);
+}
+
+async function renderWord(what, quill, doc) {
+  const { warnings } = await engine.render(quill, doc, { format: "docx" });
+  const known = new Set(WORD_KNOWN[what] ?? []);
+  const fired = new Set(warnings.map((w) => w.code));
+  let failed = 0;
+  for (const w of warnings) {
+    if (!w.code?.startsWith("docx::") || WORD_TOLERATED.has(w.code) || known.has(w.code)) continue;
+    fail(`${what} (Word)`, `${w.code}: ${w.message}`);
+    failed++;
+  }
+  for (const code of known) {
+    if (fired.has(code)) continue;
+    fail(`${what} (Word)`, `${code} no longer fires; remove it from WORD_KNOWN`);
+    failed++;
+  }
+  return failed;
 }
 
 let examples = 0;
