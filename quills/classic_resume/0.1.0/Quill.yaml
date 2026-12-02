@@ -89,6 +89,7 @@ schema:
   experience:
     title: Experience
     description: "Your jobs, most recent first."
+    body:
     seed:
       jobs:
         - company: Employer
@@ -152,6 +153,7 @@ schema:
   education:
     title: Education
     description: "Your schools, most recent first."
+    body:
     seed:
       schools:
         - school: School
@@ -192,6 +194,7 @@ schema:
   skills:
     title: Skills
     description: "Your skills, in labeled groups."
+    body:
     seed:
       skills:
         - label: Category
@@ -234,6 +237,7 @@ schema:
   projects:
     title: Projects
     description: "Your projects, each with an optional link."
+    body:
     seed:
       projects:
         - name: Project
@@ -269,6 +273,7 @@ schema:
   certifications:
     title: Certifications
     description: "A short list in columns. Rename it for awards, languages, clearances, or similar."
+    body:
     seed:
       items:
         - Certification (ABBREVIATION)
@@ -292,6 +297,7 @@ schema:
   other:
     title: Other section
     description: "Any other section, such as volunteer work, military service, or publications."
+    body:
     seed:
       title: Section Title
       entries:

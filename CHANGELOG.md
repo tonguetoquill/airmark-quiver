@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **`classic_resume@0.1.0` and `@0.2.0` declare `body:` on each section card that carries prose.** The engine is moving to a body only where a card kind declares one, and these cards relied on the old default. They render as before on the current engine and keep their bullets on the next.
+
 - **`usaf_memo@0.4.1`, `army_memo@0.1.1` and `usaf_paper@0.1.1` fold into `usaf_memo@0.4.0`, `army_memo@0.1.0` and `usaf_paper@0.1.0`.** Their Word paragraph numbering, dashes and hints now ship under the version the web app already pins, and the three patch directories are gone; their schemas were the same. A document naming `@0.4`, `@0.1` or the full `0.4.0` or `0.1.0` opens as before; one naming `@0.4.1` or `@0.1.1` does not resolve.
 
 - **Each quill tags its running page number as a page number.** `usaf_memo@0.4.0`, `usaf_paper@0.1.0`, `army_memo@0.1.0`, `classic_resume@0.2.0`, `usaf_letter@0.1.0` and `usace_report@0.0.1` wrap the number in `pdf.artifact(kind: "page-number", ..)`, so the PDF marks it as a page number and a Word export writes it as a live `PAGE` field without inferring it from how it is spelt. The pages print as before.
