@@ -37,7 +37,7 @@ Quillmark is pre-1.0. Its [stability statement](https://github.com/birdorbs/quil
 npm install @airmark/quiver @quillmark/quiver quillmark
 ```
 
-This package ships the source-quiver assets (`Quiver.yaml` + `quills/`) and the
+This package ships the source-quiver assets (`quills/`) and the
 official [templates](#templates), and exposes no JavaScript API. Loading is `@quillmark/quiver`'s, rendering is
 `quillmark`'s.
 
@@ -45,7 +45,7 @@ official [templates](#templates), and exposes no JavaScript API. Loading is `@qu
 
 ### Load from the installed directory (Node)
 
-Resolve this package's `Quiver.yaml` from your own module — your dependencies are
+Resolve this package's `package.json` from your own module — your dependencies are
 reachable from you, not from the loader's install location — and hand its
 directory to `fromDir`:
 
@@ -58,7 +58,7 @@ import { fromDir } from '@quillmark/quiver/node';
 // `init` is the only door to `Document`: there is no static export to reach early.
 const { Document } = await init();
 
-const root = dirname(createRequire(import.meta.url).resolve('@airmark/quiver/Quiver.yaml'));
+const root = dirname(createRequire(import.meta.url).resolve('@airmark/quiver/package.json'));
 const quiver = await fromDir(root);
 const engine = new Engine();
 
@@ -112,7 +112,6 @@ This package is a [source quiver](https://www.npmjs.com/package/@quillmark/quive
 conforming to the canonical layout:
 
 ```
-Quiver.yaml
 quills/
   <name>/
     <x.y.z>/
@@ -186,8 +185,8 @@ npm test
 The gate renders one answer per quill, so a page with a long list or a
 wrapping value in it is a design fixture's to exercise (`design/`).
 
-**What is it like to use?** `npm run dev` is `quillkit serve`: it packs this
-quiver, drafts included, serves the studio client over it, and repacks on every
+**What is it like to use?** `npm run dev` is `quillkit studio`: it packs this
+quiver, drafts included, opens the studio client over it, and repacks on every
 save — pick a quill, edit its example (or, with **Examples** off, its seed),
 watch it paint, read the diagnostics. The client is quillkit's own, so there is
 nothing to install for it and nothing to keep in step.

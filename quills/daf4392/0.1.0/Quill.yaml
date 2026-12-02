@@ -9,8 +9,6 @@ typst:
 
 schema:
   main:
-    body:
-      enabled: false
     fields:
       transportation_mode:
         type: enum
@@ -121,8 +119,6 @@ schema:
   itinerary:
     title: Proposed Travel Itinerary
     description: "One leg of your trip. The form holds up to 10."
-    body:
-      enabled: false
     ui:
       groups:
         itinerary_entry: {}

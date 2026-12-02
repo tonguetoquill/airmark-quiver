@@ -10,8 +10,6 @@ typst:
 schema:
   main:
     description: "The certificate. Medal picks which. The accomplishments paragraph is 1350 characters, including spaces."
-    body:
-      enabled: false
     fields:
       medal:
         type: enum

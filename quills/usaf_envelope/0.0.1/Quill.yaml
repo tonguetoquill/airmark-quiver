@@ -10,8 +10,6 @@ typst:
 schema:
   main:
     description: "The face of an official envelope, from AFH 33-337 chapter 22. Fill the return address, then the delivery address in the order it prints. Both print in capitals, in Courier at 12 point. The upper right stays clear for postage, and the lower right stays clear for the barcode."
-    body:
-      enabled: false
     fields:
       return:
         type: object
