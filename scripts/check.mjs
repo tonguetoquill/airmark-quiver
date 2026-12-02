@@ -41,7 +41,6 @@ const WORD_TOLERATED = new Set([
 
 const WORD_KNOWN = {
   "cyber_career_plan@0.1.0 example": ["docx::ink_dropped", "docx::shape_dropped"],
-  "usace_report@0.0.1 example": ["docx::ink_dropped"],
 };
 
 const failures = [];

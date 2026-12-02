@@ -15,8 +15,6 @@ schema:
     description: "Your name and contact details go at the top. Add a card for each section, in the order you want them."
     # Everything prints under a section heading, so main carries no body: a
     # summary is a Summary card.
-    body:
-      enabled: false
     ui:
       groups:
         identity: {}

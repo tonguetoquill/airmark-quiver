@@ -9,8 +9,6 @@ typst:
 
 schema:
   main:
-    body:
-      enabled: false
     fields:
       name:
         type: text
@@ -39,8 +37,6 @@ schema:
   experience:
     title: Record of Experience
     description: One row of the Record of Experience. The form holds up to 37 rows across two pages.
-    body:
-      enabled: false
     ui:
       groups:
         record: {}

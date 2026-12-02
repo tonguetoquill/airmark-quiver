@@ -10,8 +10,6 @@ typst:
 schema:
   main:
     description: "Add a card for each section of the agreement. Sections print in DoDI 4000.19 order, whatever order you add them in."
-    body:
-      enabled: false
     ui:
       groups:
         parties: {}

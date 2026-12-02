@@ -2,22 +2,6 @@
 #import "utils.typ": *
 #import "page.typ": body-numbering
 
-#let numbered-list(it, level, indent) = {
-  let fmt = ENUM_FORMATS.at(calc.min(level, ENUM_FORMATS.len() - 1))
-  let n = if type(it.start) == int { it.start } else { 1 }
-  for item in it.children {
-    let given = item.at("number", default: none)
-    if type(given) == int { n = given }
-    let label = [#numbering(fmt, n)#"  "]
-    block(context {
-      let offset = indent + measure(label).width
-      show enum: inner => numbered-list(inner, level + 1, offset)
-      [#h(indent)#label#item.body]
-    })
-    n += 1
-  }
-}
-
 // Word's heading tab stops: the title starts this far from the margin.
 #let HEADING_TABS = ("2": 0.5in, "3": 0.625in, "4": 0.75in)
 
@@ -81,7 +65,7 @@
   show figure.caption: set text(font: DEFAULT_BODY_FONTS)
   show figure.caption: it => if blank(it.body) { [#it.supplement #it.counter.display(it.numbering)] } else { it }
 
-  show enum: it => numbered-list(it, 0, 0pt)
+  set enum(full: true, spacing: PAR_SPACING, numbering: (..n) => numbering(ENUM_FORMATS.at(calc.min(n.pos().len(), ENUM_FORMATS.len()) - 1), n.pos().last()))
   set list(marker: LIST_MARKERS, indent: 0.25in, body-indent: 0.35em)
 
   set table(
@@ -92,25 +76,15 @@
   )
   show table.cell.where(y: 0): set text(weight: "bold")
   show table: set text(size: TABLE_SIZE)
-  show table: it => figure(
-    {
-      show table: t => t
-      it
-    },
-    kind: table,
-    supplement: [Table],
-    caption: [],
-  )
+  show table: it => {
+    block(sticky: true, width: 100%, below: 0.65em, align(center, pdf.artifact(figure([], kind: table, supplement: [Table], caption: [], gap: 0pt))))
+    block(above: 0.65em, width: 100%, align(center, it))
+  }
 
-  show math.equation.where(block: true): it => figure(
-    {
-      show math.equation.where(block: true): e => e
-      it
-    },
-    kind: math.equation,
-    supplement: [Equation],
-    caption: [],
-  )
+  show math.equation.where(block: true): it => {
+    figure([], kind: math.equation, supplement: [Equation], caption: [], gap: 0pt)
+    it
+  }
 
   show quote.where(block: true): it => pad(left: 0.5in, it.body)
 

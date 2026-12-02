@@ -4,28 +4,26 @@
   "description": "Airmark Quiver — Air Force, DAF, Army and USACE document Quills for Quillmark.",
   "type": "module",
   "exports": {
-    "./Quiver.yaml": "./Quiver.yaml",
     "./quills/*": "./quills/*",
     "./templates/*": "./templates/*",
     "./package.json": "./package.json"
   },
   "files": [
     "quills",
-    "templates",
-    "Quiver.yaml"
+    "templates"
   ],
   "engines": {
     "node": ">=24"
   },
   "devDependencies": {
-    "@quillmark/quiver": "0.41.0",
-    "quillkit": "0.32.0",
-    "quillmark": "0.144.0"
+    "@quillmark/quiver": "0.42.0",
+    "quillkit": "0.35.0",
+    "quillmark": "0.146.0"
   },
   "scripts": {
     "test": "quillkit check && node scripts/check.mjs",
     "build": "quillkit build --drafts",
-    "dev": "quillkit serve"
+    "dev": "quillkit studio"
   },
   "keywords": [
     "quillmark",
