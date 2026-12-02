@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.48.0 - 2026-12-02
+
+- docs(changelog): say what the Word export gains
+- build!: quillmark 0.146, quillkit 0.35 and @quillmark/quiver 0.42; usace_report tags its lists and tables
+- build!: drop Quiver.yaml and body.enabled for quillmark 0.146
+- fix(classic_resume): declare `body:` on each section card that carries prose (#379)
+- fix(quills): fold the unreleased patch versions into the versions the web app pins, and tag page numbers
+- build(deps): render through quillmark 0.144.0, the engine's npm name
+- build(deps): @quillmark/wasm 0.143.0 and quillkit 0.31.0
+- build(deps): quillkit 0.30.3 and @quillmark/wasm 0.142.2 (#375)
+- ci(check): render each example and template to Word and fail on content it leaves out
+- build(deps): quillkit 0.30.2 (#373)
+- chore(deps): check the quills on quillkit 0.30.1 and @quillmark/wasm 0.142.1 (#372)
+- chore(deps): check the quills on quillkit 0.30.0 and @quillmark/wasm 0.142.0 (#371)
+- chore: take quill design from the quillmark plugin
+
+
 ## Unreleased
 
 - **The quiver checks against `quillmark` 0.146.0, with quillkit 0.35.0 and `@quillmark/quiver` 0.42.0.** A card kind takes body prose only where it declares `body:`, so the `body: { enabled: false }` blocks in `af4141@0.1.0`, `afmc_moa@0.0.1`, `classic_resume@0.1.0` and `@0.2.0`, `daf4392@0.1.0`, `medal_citation@0.1.0` and `usaf_envelope@0.0.1` are gone, and those kinds still take no body. `Quiver.yaml` is gone too, with its export: a host resolves `@airmark/quiver/package.json` to find the quills, and `npm run dev` runs `quillkit studio`. A built quiver is format 4, which a host reads with `@quillmark/quiver` 0.42 or later.
