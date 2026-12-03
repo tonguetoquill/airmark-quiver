@@ -121,7 +121,7 @@ def validate(fixture_path, pdf_path):
     # on "ATTACHMENT <letter>" markers before checking chain contiguity —
     # otherwise attachments' restarted "1." would look like a numbering gap
     # in the main body's sequence.
-    # The quill sets `main.body.enabled: false` — every standard section is its
+    # The main card declares no `body:`, so it takes no prose: every standard section is its
     # own card, spliced into the body by the plate. So check each section
     # card's text made it into the render, rather than the (always empty)
     # root-card body.

@@ -61,21 +61,20 @@
 
   show figure.caption: it => if blank(it.body) { none } else { it }
 
-  set enum(full: true, spacing: PAR_SPACING, numbering: (..n) => numbering(ENUM_FORMATS.at(calc.min(n.pos().len(), ENUM_FORMATS.len()) - 1), n.pos().last()))
+  set enum(
+    full: true,
+    spacing: PAR_SPACING,
+    number-align: start + top,
+    body-indent: 0pt,
+    numbering: (..n) => [#numbering(ENUM_FORMATS.at(calc.min(n.pos().len(), ENUM_FORMATS.len()) - 1), n.pos().last())#"  "],
+  )
   set list(marker: LIST_MARKERS, indent: 0.25in, body-indent: 0.35em)
 
   set table(stroke: TABLE_STROKE, inset: (x: 6pt, y: 4.5pt), align: left)
   show table.cell.where(y: 0): set text(weight: "bold")
   show table: set text(size: TABLE_SIZE)
-  show table: it => {
-    block(sticky: true, width: 100%, below: 0.65em, align(center, pdf.artifact(figure([], kind: table, supplement: [Table], caption: [], gap: 0pt))))
-    block(above: 0.65em, width: 100%, align(center, it))
-  }
-
-  show math.equation.where(block: true): it => {
-    figure([], kind: math.equation, supplement: [Equation], caption: [], gap: 0pt)
-    it
-  }
+  show table: it => captioned(it, margin: MARGIN, gap: 0pt)
+  show math.equation.where(block: true): it => captioned(it, kind: math.equation, supplement: [Equation], gap: 0pt)
 
   show quote.where(block: true): it => pad(left: 0.5in, it.body)
 

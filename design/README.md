@@ -3,7 +3,7 @@
 Development scaffolding for quills — fixtures, render helpers, and validators.
 
 This directory lives **outside `quills/`** on purpose: `package.json` publishes
-`quills` and `Quiver.yaml` only, so nothing here ships to npm consumers.
+`quills` and `templates` only, so nothing here ships to npm consumers.
 
 ## afmc_moa
 
