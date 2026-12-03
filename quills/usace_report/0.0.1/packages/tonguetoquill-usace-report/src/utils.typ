@@ -42,3 +42,22 @@
 
 #let statement-date-pattern = "[day padding:zero] [month repr:short] [year]"
 #let table-date-pattern = "[month repr:numerical padding:zero]/[day padding:zero]/[year]"
+
+// A table or block equation sits after its figure, not inside it, so PDF/UA-1
+// tags it as itself; the figure carries the caption and the count. The table
+// keeps to one page with its caption, as a figure does, unless together they
+// outgrow the page's text area.
+#let captioned(it, kind: table, supplement: [Table], gap: 0.65em, margin: 1in) = {
+  let caption = figure([], kind: kind, supplement: supplement, caption: [], gap: 0pt)
+  if kind == table { caption = align(center, pdf.artifact(caption)) }
+  block(sticky: true, width: 100%, below: gap, caption)
+  if kind == table {
+    context {
+      let width = page.width - 2 * margin
+      let height = measure(width: width, caption).height + gap.to-absolute() + measure(width: width, it).height
+      block(above: gap, width: 100%, breakable: height > page.height - 2 * margin, align(center, it))
+    }
+  } else {
+    block(above: gap, it)
+  }
+}

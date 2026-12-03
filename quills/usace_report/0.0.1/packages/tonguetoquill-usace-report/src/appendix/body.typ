@@ -56,7 +56,16 @@
   show heading.where(level: 6): it => underline(evade: false, it.body)
   show heading.where(level: 7): it => text(weight: "regular", underline(evade: false, it.body))
 
-  set enum(full: true, numbering: (..n) => numbering(ENUM_FORMATS.at(calc.min(n.pos().len(), ENUM_FORMATS.len()) - 1), n.pos().last()))
+  set enum(
+    full: true,
+    spacing: PAR_SPACING,
+    number-align: start + top,
+    body-indent: 0pt,
+    numbering: (..n) => context {
+      let number = numbering(ENUM_FORMATS.at(calc.min(n.pos().len(), ENUM_FORMATS.len()) - 1), n.pos().last())
+      box(width: calc.max(LIST_TAB.to-absolute(), (measure(number).width + 0.25em).to-absolute()), number)
+    },
+  )
   set list(
     marker: LIST_MARKERS.map(m => box(width: LIST_TAB, [#m#h(1fr)])),
     indent: 0pt,
@@ -81,19 +90,12 @@
     align: left,
     fill: (_, y) => if y == 0 { TABLE_HEADER_FILL },
   )
-  show table.cell: set align(horizon)
+  show table.cell: set align(left + horizon)
   show table.cell.where(y: 0): set text(weight: "bold")
   show table.cell.where(y: 0): set align(center)
   show table: set text(size: TABLE_SIZE)
-  show table: it => {
-    block(sticky: true, width: 100%, below: 0.65em, align(center, pdf.artifact(figure([], kind: table, supplement: [Table], caption: [], gap: 0pt))))
-    block(above: 0.65em, width: 100%, it)
-  }
-
-  show math.equation.where(block: true): it => {
-    figure([], kind: math.equation, supplement: [Equation], caption: [], gap: 0pt)
-    it
-  }
+  show table: it => captioned(it, margin: MARGIN, gap: 3pt)
+  show math.equation.where(block: true): it => captioned(it, kind: math.equation, supplement: [Equation], gap: 3pt)
 
   show quote.where(block: true): it => pad(left: 0.5in, it.body)
 
