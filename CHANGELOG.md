@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.48.1 - 2026-12-03
+
 - **`usaf_memo@0.4.1`, `army_memo@0.1.1` and `usaf_paper@0.1.1` are back.** v0.48.0 removed them, though v0.46.0 and v0.47.0 had shipped them, so a document naming one of them did not resolve; it opens again. Each prints as it did in v0.47.0, with its running page number tagged as a page number like `@0.4.0` and `@0.1.0`. A document naming `@0.4`, `@0.1` or no version takes the patch version again, as it did before v0.48.0.
 
 - **`usace_report@0.0.1` prints its lists, tables and equations as it did before v0.48.0, and keeps their PDF/UA-1 tags.** v0.48.0 moved them: an appendix's tables sat at the left margin and its numbered items lost the space between them and their indents, a memo's tables and equations sat lower, a caption sat further from its table or equation in a report and an appendix, and nested items and roman numerals sat a little off. Each is back where it was. A table that outgrows a page now breaks across pages with its rows intact, where it ran off the page. Two things still differ from before v0.48.0: an item's text wraps under its own first line rather than back to the margin, and the items of one list start their text at one column, set by the list's widest number, so the text of i) lines up with ii) and of 1) with 10).
