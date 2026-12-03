@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.48.1 - 2026-12-03
+
+- fix(usace_report): print lists, tables and equations as before 0.48.0, still tagged
+- docs: drop stale mentions of Quiver.yaml and body.enabled
+- fix(quills): restore usaf_memo@0.4.1, army_memo@0.1.1 and usaf_paper@0.1.1
+
+
 ## Unreleased
 
 - **`usaf_memo@0.4.1`, `army_memo@0.1.1` and `usaf_paper@0.1.1` are back.** v0.48.0 removed them, though v0.46.0 and v0.47.0 had shipped them, so a document naming one of them did not resolve; it opens again. Each prints as it did in v0.47.0, with its running page number tagged as a page number like `@0.4.0` and `@0.1.0`. A document naming `@0.4`, `@0.1` or no version takes the patch version again, as it did before v0.48.0.
