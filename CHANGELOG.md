@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **`usaf_memo@0.4.1`, `army_memo@0.1.1` and `usaf_paper@0.1.1` are back.** v0.48.0 removed them, though v0.46.0 and v0.47.0 had shipped them, so a document naming one of them did not resolve; it opens again. Each prints as it did in v0.47.0, with its running page number tagged as a page number like `@0.4.0` and `@0.1.0`. A document naming `@0.4`, `@0.1` or no version takes the patch version again, as it did before v0.48.0.
+
 ## v0.48.0 - 2026-12-02
 
 - **The quiver checks against `quillmark` 0.146.0, with quillkit 0.35.0 and `@quillmark/quiver` 0.42.0.** A card kind takes body prose only where it declares `body:`, so the `body: { enabled: false }` blocks in `af4141@0.1.0`, `afmc_moa@0.0.1`, `classic_resume@0.1.0` and `@0.2.0`, `daf4392@0.1.0`, `medal_citation@0.1.0` and `usaf_envelope@0.0.1` are gone, and those kinds still take no body. `Quiver.yaml` is gone too, with its export: a host resolves `@airmark/quiver/package.json` to find the quills, and `npm run dev` runs `quillkit studio`. A built quiver is format 4, which a host reads with `@quillmark/quiver` 0.42 or later.
