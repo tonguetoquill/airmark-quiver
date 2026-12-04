@@ -100,6 +100,13 @@
       "tags": ["air-force", "space-force", "form", "training", "records"]
     },
     {
+      "id": "af-form-717",
+      "name": "AF Form 717",
+      "description": "Performance Objectives and Feedback Form",
+      "file": "af717.md",
+      "tags": ["air-force", "space-force", "form", "feedback", "evaluations"]
+    },
+    {
       "id": "daf-form-4392",
       "name": "DAF Form 4392",
       "description": "Pre-Departure Safety Briefing (Page 2)",
