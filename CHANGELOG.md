@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **`af717@0.0.1` fills AF Form 717, the Performance Objectives and Feedback Form that AFI 36-2406 prescribes for formal feedback at every grade.** It prints the official form (20260811 edition) with every block fillable: the header, fitness and CFT, the MPA and ALQ self assessment with one proficiency level per quality, the rater assessment, Getting to Know You and Ratee Expectations. The PDF keeps live form fields, with the ratee and rater signature boxes left for a digital signature. It is a draft, and the `af-form-717` template starts an initial feedback on it.
+
 ## v0.48.1 - 2026-12-03
 
 - **`usaf_memo@0.4.1`, `army_memo@0.1.1` and `usaf_paper@0.1.1` are back.** v0.48.0 removed them, though v0.46.0 and v0.47.0 had shipped them, so a document naming one of them did not resolve; it opens again. Each prints as it did in v0.47.0, with its running page number tagged as a page number like `@0.4.0` and `@0.1.0`. A document naming `@0.4`, `@0.1` or no version takes the patch version again, as it did before v0.48.0.

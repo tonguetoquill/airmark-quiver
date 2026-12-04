@@ -1,0 +1,458 @@
+quill:
+  name: af717
+  version: 0.0.1
+  backend: acroform
+  requires: ">=0.127"
+  description: "AF Form 717 — Performance Objectives and Feedback Form (AFI 36-2406)"
+
+schema:
+  main:
+    title: AF Form 717
+    description: "The Performance Objectives and Feedback Form, which documents formal feedback between a rater and a ratee at every grade under AFI 36-2406. The ratee fills the self assessment, Getting to Know You and Ratee Expectations; the rater fills the rest. Both sign the printed or digital copy."
+    fields:
+      feedback_type:
+        type: enum
+        values:
+          - "INITIAL-OBJECTIVES AND EXPECTATIONS"
+          - "MIDTERM"
+          - "RATEE REQUESTED"
+          - "RATER INITIATED"
+        default: ""
+        title: "Feedback type"
+        example: "MIDTERM"
+        description: "The kind of feedback session. Leave the self assessment blank for an initial feedback."
+      ratee_name:
+        type: text
+        default: ""
+        title: "Ratee name"
+        example: "DOE, JANE A."
+        description: "The ratee's name as Last, First Middle Initial, with any suffix such as JR. or III. NMI is optional when there is no middle initial."
+      ratee_grade:
+        type: text
+        default: ""
+        title: "Ratee grade"
+        example: "TSgt"
+        description: "The ratee's grade. Add (S) for a select grade or (T) for a temporary grade, for example TSgt (S)."
+      duty_title:
+        type: text
+        default: ""
+        title: "Duty title"
+        example: "NCOIC, Cyber Defense Operations"
+        description: "The approved duty title as of the feedback date."
+      dafsc:
+        type: text
+        max: 255
+        default: ""
+        title: "DAFSC"
+        example: "1D771"
+        description: "The ratee's duty Air Force Specialty Code."
+      role_and_duty_expectations:
+        type: text
+        shape: lines
+        default: ""
+        title: "Airman's role and duty expectations"
+        example: "Leads a 9-member defensive cyber operations crew securing the wing's 4,200-user network. Expected to maintain 100% crew certification, brief the commander on weekly threat posture, and mentor two junior Airmen through upgrade training."
+        description: "In narrative form, the ratee's duties and unique role in the unit mission. Write it for this ratee; do not standardize it."
+      rater_name:
+        type: text
+        default: ""
+        title: "Rater name"
+        example: "John Smith"
+        description: "The rater's first and last name."
+      rater_grade:
+        type: enum
+        values:
+          - "Col"
+          - "Col (S)"
+          - "Col (T)"
+          - "Lt Col"
+          - "Lt Col (S)"
+          - "Lt Col (T)"
+          - "Maj"
+          - "Maj (S)"
+          - "Maj (T)"
+          - "Capt"
+          - "Capt (S)"
+          - "1Lt"
+          - "2Lt"
+          - "CW5"
+          - "CW4"
+          - "CW3"
+          - "CW2"
+          - "WO1"
+        default: ""
+        title: "Rater grade"
+        example: "Capt"
+        description: "The rater's grade. The form lists officer and warrant officer grades only."
+      rater_date:
+        type: text
+        default: ""
+        title: "Signature date"
+        example: "4 Dec 2026"
+        description: "The date beside the ratee and rater signatures."
+      fitness:
+        type: object
+        title: "Fitness"
+        description: "The ratee's latest fitness assessment."
+        properties:
+          score:
+            type: text
+            default: ""
+            title: "Score"
+            example: "92.5"
+            description: "The fitness assessment score."
+          category:
+            type: enum
+            values:
+              - "Excellent"
+              - "Satisfactory"
+              - "Unsatisfactory"
+              - "Required - Not Current"
+            default: ""
+            title: "Category"
+            example: "Excellent"
+            description: "The fitness assessment category."
+          exempt_reason:
+            type: enum
+            values:
+              - "N/A"
+              - "Medical Restriction"
+              - "Not Required"
+            default: ""
+            title: "Fully exempt reason"
+            example: "N/A"
+            description: "Why the ratee is fully exempt, or N/A."
+          partial_exemption:
+            type: boolean
+            default: false
+            title: "Partial exemptions"
+            example: false
+            description: "Tick when the ratee holds a partial component exemption."
+          next_due_date:
+            type: text
+            default: ""
+            title: "Next PFA due date"
+            example: "15 Jun 2027"
+            description: "When the ratee's next physical fitness assessment is due, for example 15 Jun 2027."
+          comments:
+            type: text
+            shape: lines
+            default: ""
+            title: "Additional comments"
+            example: "Continue the unit PT program three days a week and serve as a PTL for the flight."
+            description: "Any other fitness expectations."
+      cft:
+        type: object
+        title: "Combat Fitness Test"
+        description: "The ratee's Combat Fitness Test (CFT)."
+        properties:
+          assessed:
+            type: boolean
+            default: false
+            title: "CFT applies"
+            example: true
+            description: "Tick when the ratee takes the Combat Fitness Test."
+          not_applicable:
+            type: boolean
+            default: false
+            title: "CFT N/A"
+            example: false
+            description: "Tick when the Combat Fitness Test does not apply to the ratee."
+          score:
+            type: text
+            default: ""
+            title: "CFT score"
+            example: "88.0"
+            description: "The Combat Fitness Test score."
+          category:
+            type: enum
+            values:
+              - "Excellent"
+              - "Satisfactory"
+              - "Unsatisfactory"
+              - "Required - Not Current"
+            default: ""
+            title: "CFT category"
+            example: "Satisfactory"
+            description: "The Combat Fitness Test category."
+          exempt_reason:
+            type: enum
+            values:
+              - "N/A"
+              - "Medical Restriction"
+              - "Not Required"
+            default: ""
+            title: "CFT fully exempt reason"
+            example: "N/A"
+            description: "Why the ratee is fully exempt from the CFT, or N/A."
+          partial_exemptions:
+            type: text
+            default: ""
+            title: "CFT partial exemptions"
+            example: ""
+            description: "The authorized component exemptions, if any."
+      self_assessment:
+        type: object
+        title: "MPA and ALQ self assessment"
+        description: "The ratee's own assessment of each Major Performance Area (MPA) and Airman Leadership Quality (ALQ). Leave it blank for an initial feedback."
+        properties:
+          executing_the_mission:
+            type: object
+            title: "Executing the Mission"
+            description: "The ratee's self assessment of Executing the Mission."
+            properties:
+              job_proficiency:
+                type: enum
+                values:
+                  - "Unsure"
+                  - "Needs Improvement"
+                  - "Developing"
+                  - "Proficient"
+                  - "Highly Proficient"
+                  - "Exceptionally Skilled"
+                default: ""
+                title: "Job proficiency"
+                example: "Proficient"
+                description: "The ratee's own proficiency level in job proficiency."
+              initiative:
+                type: enum
+                values:
+                  - "Unsure"
+                  - "Needs Improvement"
+                  - "Developing"
+                  - "Proficient"
+                  - "Highly Proficient"
+                  - "Exceptionally Skilled"
+                default: ""
+                title: "Initiative"
+                example: "Highly Proficient"
+                description: "The ratee's own proficiency level in initiative."
+              adaptability:
+                type: enum
+                values:
+                  - "Unsure"
+                  - "Needs Improvement"
+                  - "Developing"
+                  - "Proficient"
+                  - "Highly Proficient"
+                  - "Exceptionally Skilled"
+                default: ""
+                title: "Adaptability"
+                example: "Developing"
+                description: "The ratee's own proficiency level in adaptability."
+              comments:
+                type: text
+                shape: lines
+                max: 350
+                default: ""
+                title: "Executing the Mission comments"
+                example: "Certified all crew positions ahead of schedule; want to grow in adapting plans when the threat picture shifts mid-shift."
+                description: "Comments on any overall strength or area for growth in Executing the Mission."
+          leading_people:
+            type: object
+            title: "Leading People"
+            description: "The ratee's self assessment of Leading People."
+            properties:
+              collaboration:
+                type: enum
+                values:
+                  - "Unsure"
+                  - "Needs Improvement"
+                  - "Developing"
+                  - "Proficient"
+                  - "Highly Proficient"
+                  - "Exceptionally Skilled"
+                default: ""
+                title: "Collaboration"
+                example: "Proficient"
+                description: "The ratee's own proficiency level in collaboration."
+              emotional_intelligence:
+                type: enum
+                values:
+                  - "Unsure"
+                  - "Needs Improvement"
+                  - "Developing"
+                  - "Proficient"
+                  - "Highly Proficient"
+                  - "Exceptionally Skilled"
+                default: ""
+                title: "Emotional intelligence"
+                example: "Proficient"
+                description: "The ratee's own proficiency level in emotional intelligence."
+              communication:
+                type: enum
+                values:
+                  - "Unsure"
+                  - "Needs Improvement"
+                  - "Developing"
+                  - "Proficient"
+                  - "Highly Proficient"
+                  - "Exceptionally Skilled"
+                default: ""
+                title: "Communication"
+                example: "Highly Proficient"
+                description: "The ratee's own proficiency level in communication."
+              comments:
+                type: text
+                shape: lines
+                max: 350
+                default: ""
+                title: "Leading People comments"
+                example: "Built a peer-led study group for upgrade training; working on giving direct feedback earlier."
+                description: "Comments on any overall strength or area for growth in Leading People."
+          managing_resources:
+            type: object
+            title: "Managing Resources"
+            description: "The ratee's self assessment of Managing Resources."
+            properties:
+              stewardship:
+                type: enum
+                values:
+                  - "Unsure"
+                  - "Needs Improvement"
+                  - "Developing"
+                  - "Proficient"
+                  - "Highly Proficient"
+                  - "Exceptionally Skilled"
+                default: ""
+                title: "Stewardship"
+                example: "Developing"
+                description: "The ratee's own proficiency level in stewardship."
+              accountability:
+                type: enum
+                values:
+                  - "Unsure"
+                  - "Needs Improvement"
+                  - "Developing"
+                  - "Proficient"
+                  - "Highly Proficient"
+                  - "Exceptionally Skilled"
+                default: ""
+                title: "Accountability"
+                example: "Proficient"
+                description: "The ratee's own proficiency level in accountability."
+              comments:
+                type: text
+                shape: lines
+                max: 350
+                default: ""
+                title: "Managing Resources comments"
+                example: "Tracked crew equipment accounts with zero discrepancies; learning the unit budget cycle."
+                description: "Comments on any overall strength or area for growth in Managing Resources."
+          improving_the_unit:
+            type: object
+            title: "Improving the Unit"
+            description: "The ratee's self assessment of Improving the Unit."
+            properties:
+              decision_making:
+                type: enum
+                values:
+                  - "Unsure"
+                  - "Needs Improvement"
+                  - "Developing"
+                  - "Proficient"
+                  - "Highly Proficient"
+                  - "Exceptionally Skilled"
+                default: ""
+                title: "Decision making"
+                example: "Proficient"
+                description: "The ratee's own proficiency level in decision making."
+              innovation:
+                type: enum
+                values:
+                  - "Unsure"
+                  - "Needs Improvement"
+                  - "Developing"
+                  - "Proficient"
+                  - "Highly Proficient"
+                  - "Exceptionally Skilled"
+                default: ""
+                title: "Innovation"
+                example: "Highly Proficient"
+                description: "The ratee's own proficiency level in innovation."
+              comments:
+                type: text
+                shape: lines
+                max: 350
+                default: ""
+                title: "Improving the Unit comments"
+                example: "Proposed a scripted log-review process that cut triage time; want more practice briefing decisions to leadership."
+                description: "Comments on any overall strength or area for growth in Improving the Unit."
+      rater_assessment:
+        type: object
+        title: "MPA and ALQ rater assessment"
+        description: "For an initial feedback, the rater's objectives and expectations for each Major Performance Area; otherwise the rater's assessment of the ratee's performance in it."
+        properties:
+          executing_the_mission:
+            type: text
+            shape: lines
+            max: 350
+            default: ""
+            title: "Executing the Mission"
+            example: "Keep crew certification at 100% and lead the next readiness exercise as crew commander."
+            description: "The rater's objectives for, or assessment of, Executing the Mission."
+          leading_people:
+            type: text
+            shape: lines
+            max: 350
+            default: ""
+            title: "Leading People"
+            example: "Mentor both trainees to 5-level by the next feedback; hold monthly one-on-ones."
+            description: "The rater's objectives for, or assessment of, Leading People."
+          managing_resources:
+            type: text
+            shape: lines
+            max: 350
+            default: ""
+            title: "Managing Resources"
+            example: "Take over the flight's equipment custodian duties and close two open hand receipts."
+            description: "The rater's objectives for, or assessment of, Managing Resources."
+          improving_the_unit:
+            type: text
+            shape: lines
+            max: 350
+            default: ""
+            title: "Improving the Unit"
+            example: "Turn the log-review script into a unit standard and brief it at the next wing innovation forum."
+            description: "The rater's objectives for, or assessment of, Improving the Unit."
+      getting_to_know_you:
+        type: object
+        title: "Getting to know you"
+        description: "What the ratee shares with the rater."
+        properties:
+          professional_goals:
+            type: text
+            shape: lines
+            max: 350
+            default: ""
+            title: "Professional goals"
+            example: "Complete the CCAF degree this year and compete for a Cyber Mission Force assignment."
+            description: "Short or long-term professional goals, such as assignments, education or special duties."
+          personal_goals:
+            type: text
+            shape: lines
+            max: 350
+            default: ""
+            title: "Personal goals"
+            example: "Run a half marathon in the spring."
+            description: "Short or long-term personal goals, such as family, fitness or hobbies."
+          additional_information:
+            type: text
+            shape: lines
+            max: 350
+            default: ""
+            title: "Additional information"
+            example: "I prefer direct, written feedback I can refer back to."
+            description: "Anything else the ratee wants the rater to know, such as personality type or how they prefer feedback."
+      ratee_expectations:
+        type: object
+        title: "Ratee expectations"
+        description: "What the ratee expects from the rater."
+        properties:
+          how_rater_can_help:
+            type: text
+            shape: lines
+            default: ""
+            title: "How rater can help me"
+            example: "Connect me with a CMF NCO to talk through the selection process."
+            description: "Ways the rater can help the ratee reach their personal and professional goals."
