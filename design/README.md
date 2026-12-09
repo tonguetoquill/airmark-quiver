@@ -156,7 +156,7 @@ what was typed and the line it is signed on, on the one page.
 
 A career plan is a one-page leave-behind, and two levers can cost it that page:
 `timeline_years` — more years narrow the columns, and a mark that wrapped to
-fit one would make the timeline taller — and the typed notes. `quillkit test`
+fit one would make the timeline taller — and the typed notes. `quillmark check`
 renders the near-empty seed and never sees either, so the check sweeps every
 fixture across the windows the schema recommends:
 
@@ -269,7 +269,7 @@ typed, and the next Heading 1 prints 3.
 A check that `#show: mainmatter` and `#mainmatter[…]` typeset the same
 memorandum. The show rule is handed the closing sections along with the body,
 and `split-closing` is what keeps them out of the body's rebuild pass; the
-plates call the function form, so `quillkit test` never exercises the show rule.
+plates call the function form, so `quillmark check` never exercises the show rule.
 
 ```sh
 # run from the repo root; needs a typst binary
@@ -287,7 +287,7 @@ it leaves, per AFH 33-337. The note is due only across the narrow band of body
 lengths where the section above stays behind and the section itself moves, so
 the check sweeps each combination of attachments, `cc:` and `DISTRIBUTION:`
 across that band rather than asserting on one fixture — one body length sits on
-a side of the band and passes either way. `quillkit test` renders each plate
+a side of the band and passes either way. `quillmark check` renders each plate
 once and cannot see it.
 
 ```sh
@@ -352,7 +352,7 @@ python3 design/usaf_envelope/validate_envelope.py design/usaf_envelope/fixtures/
 
 `validate_envelope.py` needs `pymupdf` and `pyyaml`.
 
-`quillkit test` renders the seed and the example and never reads where a line
+`quillmark check` renders the seed and the example and never reads where a line
 sits. The check reads the OCR read area, the barcode clear area, the two-line
 gap under the return address, and that a line does not land on another.
 
@@ -391,7 +391,7 @@ python3 design/usaf_letter/validate_letter.py design/usaf_letter/fixtures/maxima
 `validate_letter.py` needs `pymupdf` and `pyyaml`.
 
 AFH 33-337 places every element of a personal letter a stated number of lines
-below the one before it, and `quillkit test` renders the seed without reading a
+below the one before it, and `quillmark check` renders the seed without reading a
 single one of those offsets. The check reads them off the rendered baselines, in
 lines rather than points: the line is the stride of the sender's address block,
 a run of consecutive single-spaced lines, so a letter set at another
@@ -428,7 +428,7 @@ node design/usaf_paper/render_fixture.mjs design/usaf_paper/fixtures/cui.md /tmp
 node design/usaf_paper/render_fixture.mjs /tmp/seed.pdf
 ```
 
-`quillkit test` renders the one-page example and the templates, none of which
+`quillmark check` renders the one-page example and the templates, none of which
 wraps a subject, leaves a page, or carries a banner. The fixtures, by what each
 reaches that the others do not:
 

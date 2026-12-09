@@ -34,12 +34,12 @@ Quillmark is pre-1.0. Its [stability statement](https://github.com/birdorbs/quil
 ## Install
 
 ```bash
-npm install @airmark/quiver @quillmark/quiver quillmark
+npm install @airmark/quiver @quillmark/quiver @quillmark/wasm
 ```
 
 This package ships the source-quiver assets (`quills/`) and the
 official [templates](#templates), and exposes no JavaScript API. Loading is `@quillmark/quiver`'s, rendering is
-`quillmark`'s.
+`@quillmark/wasm`'s.
 
 ## Usage
 
@@ -52,7 +52,7 @@ directory to `fromDir`:
 ```ts
 import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
-import { Engine, init } from 'quillmark';
+import { Engine, init } from '@quillmark/wasm';
 import { fromDir } from '@quillmark/quiver/node';
 
 // `init` is the only door to `Document`: there is no static export to reach early.
@@ -140,7 +140,7 @@ its shareable short code from it, so renaming one retires the old template (its
 stars and its short code with it) and publishes a new one. Removing an entry
 retires it the same way.
 
-`npm test` renders every template against this quiver after `quillkit check`, and
+`npm test` renders every template against this quiver after `quillmark check`, and
 a warning fails it as an error does, so a quill change that breaks a template
 fails here rather than on the app's build. A `typst::pdf_ua` warning is the
 exception: the render exports a tagged PDF that makes no PDF/UA-1 claim.
@@ -161,13 +161,13 @@ for a fixed one-page form.
 
 Two verbs, and they answer different questions.
 
-Both verbs are [`quillkit`](https://www.npmjs.com/package/quillkit)'s, the quill
-author's toolchain. It carries `@quillmark/quiver` and `quillmark` at exact
-versions, so upgrading quillkit upgrades the format the quiver is packed in and
+Both verbs are [`quillmark`](https://www.npmjs.com/package/quillmark)'s, the quill
+author's toolchain. It carries `@quillmark/quiver` and `@quillmark/wasm` at exact
+versions, so upgrading it upgrades the format the quiver is packed in and
 the wasm the gate renders through. This collection pins the same two versions
 for `scripts/check.mjs`, which renders through them.
 
-**Does it work?** `quillkit check` loads the collection with `fromDir`, compiles
+**Does it work?** `quillmark check` loads the collection with `fromDir`, compiles
 every quill, and renders each one's seed, every field absent but what a card
 kind's `seed:` writes and rendering its `default:` or its blank, and its
 example, one filled-in page of made-up values: the seed with each field's
@@ -185,23 +185,23 @@ npm test
 The gate renders one answer per quill, so a page with a long list or a
 wrapping value in it is a design fixture's to exercise (`design/`).
 
-**What is it like to use?** `npm run dev` is `quillkit studio`: it packs this
+**What is it like to use?** `npm run dev` is `quillmark studio`: it packs this
 quiver, drafts included, opens the studio client over it, and repacks on every
 save — pick a quill, edit its example (or, with **Examples** off, its seed),
-watch it paint, read the diagnostics. The client is quillkit's own, so there is
+watch it paint, read the diagnostics. The client is the CLI's own, so there is
 nothing to install for it and nothing to keep in step.
 
 Reload to pick up a repack. Editing a quill into an invalid state is not a
 failure of the loop: it packs, and the client says what is wrong with that quill
 and where, while the others stay usable.
 
-`quillkit check` is what CI blocks on, so the gate is authoritative and studio
-is advisory, though both render through the wasm quillkit carries.
+`quillmark check` is what CI blocks on, so the gate is authoritative and studio
+is advisory, though both render through the wasm the CLI carries.
 
 `npm run build` writes the arrangement a deploy serves into `dist/` — the client
 at the root, a built quiver at `quiver/` beneath it — without serving it. It
 passes `--drafts`, so the `0.0.x` prototypes are packed beside the releases, and
-`npx quillkit preview` serves it as a static host will. CI uploads that on every
+`npx quillmark preview` serves it as a static host will. CI uploads that on every
 run, so a pull request — a fork's included — is reviewed by downloading the
 artifact and serving the directory. Studio does not open the templates; `npm test`
 is what gates them.

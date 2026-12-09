@@ -1,5 +1,5 @@
 // render_fixture.mjs — render a usaf_paper fixture to PDF through the real
-// `Engine` (quillmark) and @quillmark/quiver, the pipeline `quillkit test`
+// `Engine` (@quillmark/wasm) and @quillmark/quiver, the pipeline `quillmark check`
 // uses. With no fixture, renders the document the schema seeds.
 //
 // Usage: node design/usaf_paper/render_fixture.mjs [fixture.md] <output.pdf>
@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
-import { Engine, init } from "quillmark";
+import { Engine, init } from "@quillmark/wasm";
 import { fromDir } from "@quillmark/quiver/node";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));

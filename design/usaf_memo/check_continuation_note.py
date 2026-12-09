@@ -13,7 +13,7 @@ note at all.
 The note is due only across the narrow band of body lengths where the section
 above stays behind and the section itself moves. A fixture at one body length
 sits on one side of that band and passes either way, so each combination is
-swept across it. `quillkit test` cannot do this: it renders each plate once.
+swept across it. `quillmark check` cannot do this: it renders each plate once.
 
 Needs `pymupdf` and a `typst` binary on PATH; set TYPST to point at one
 elsewhere.
