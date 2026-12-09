@@ -1,4 +1,4 @@
-// What `quillkit check` passes and this gate does not:
+// What `quillmark check` passes and this gate does not:
 // - a quill version that declares no example, its fields' `example:` and its
 //   kinds' `body.example`;
 // - an example that renders with a warning;
@@ -16,7 +16,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { Engine, init } from "quillmark";
+import { Engine, init } from "@quillmark/wasm";
 import { fromDir } from "@quillmark/quiver/node";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -35,7 +35,7 @@ const WORD_TOLERATED = new Set([
   "docx::list_marker_replaced",
   "docx::page_number_frozen",
   "docx::rasterized",
-  "docx::spacing_frozen",
+  "docx::spacing_dropped",
   "docx::toc_frozen",
 ]);
 

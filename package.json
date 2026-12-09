@@ -16,14 +16,14 @@
     "node": ">=24"
   },
   "devDependencies": {
-    "@quillmark/quiver": "0.42.0",
-    "quillkit": "0.35.3",
-    "quillmark": "0.146.1"
+    "@quillmark/quiver": "0.44.0",
+    "@quillmark/wasm": "0.148.0",
+    "quillmark": "0.201.0"
   },
   "scripts": {
-    "test": "quillkit check && node scripts/check.mjs",
-    "build": "quillkit build --drafts",
-    "dev": "quillkit studio"
+    "test": "quillmark check && node scripts/check.mjs",
+    "build": "quillmark build --drafts",
+    "dev": "quillmark studio"
   },
   "keywords": [
     "quillmark",

@@ -11,7 +11,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
-import { Engine, init } from "quillmark";
+import { Engine, init } from "@quillmark/wasm";
 import { fromDir } from "@quillmark/quiver/node";
 
 const ref = "usaf_memo@0.4.0";
