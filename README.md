@@ -185,26 +185,34 @@ npm test
 The gate renders one answer per quill, so a page with a long list or a
 wrapping value in it is a design fixture's to exercise (`design/`).
 
-**What is it like to use?** `npm run dev` is `quillmark studio`: it packs this
-quiver, drafts included, opens the studio client over it, and repacks on every
-save — pick a quill, edit its example (or, with **Examples** off, its seed),
-watch it paint, read the diagnostics. The client is the CLI's own, so there is
-nothing to install for it and nothing to keep in step.
+**What is it like to use?** `npm run dev` is `quillmark serve --watch`: it packs
+this quiver, drafts included, serves the Quillmark App over it with the author's
+controls on `localhost:4175`, and repacks and reloads the page on every save —
+pick a quill, edit its example (or, with **Examples** off, its seed), watch it
+paint, read the diagnostics. The app is the CLI's own, so there is nothing to
+install for it and nothing to keep in step.
 
-Reload to pick up a repack. Editing a quill into an invalid state is not a
-failure of the loop: it packs, and the client says what is wrong with that quill
-and where, while the others stay usable.
+Editing a quill into an invalid state is not a failure of the loop: it packs,
+and the page says what is wrong with that quill and where, while the others stay
+usable.
 
-`quillmark check` is what CI blocks on, so the gate is authoritative and studio
+`quillmark check` is what CI blocks on, so the gate is authoritative and the app
 is advisory, though both render through the wasm the CLI carries.
 
-`npm run build` writes the arrangement a deploy serves into `dist/` — the client
+[`app.yaml`](app.yaml) configures the app for `serve` and `build` alike: its name
+and description in the head, a link to this repository, and the author's
+controls (**Examples**, **Edit source** and the wasm stamp) on a deployed page,
+which a deploy otherwise hides. `quillmark check` holds it to what `serve`
+refuses.
+
+`npm run build` writes the arrangement a deploy serves into `dist/` — the app
 at the root, a built quiver at `quiver/` beneath it — without serving it. It
-passes `--drafts`, so the `0.0.x` prototypes are packed beside the releases, and
-`npx quillmark preview` serves it as a static host will. CI uploads that on every
-run, so a pull request — a fork's included — is reviewed by downloading the
-artifact and serving the directory. Studio does not open the templates; `npm test`
-is what gates them.
+passes `--drafts`, so the `0.0.x` prototypes are packed beside the releases.
+CI uploads that on every run, so a pull request — a fork's included — is
+reviewed by downloading the artifact and serving the directory with any static
+server, or with `npx quillmark serve <dir>/quiver`, which serves the packed
+quills in the CLI's own app. The app does not open the templates; `npm test` is
+what gates them.
 
 `main` is deployed to GitHub Pages by `.github/workflows/studio.yml`, which runs
 that same command and keeps the deploy here: nothing outside this repository
@@ -214,8 +222,8 @@ holds `pages: write`.
 pull request gets a preview URL instead of an artifact to download; it turns off
 deploys of `main`, which Pages serves. It carries the build, the output directory
 and the one cache rule a host owes this layout — `assets/*` immutable, which is
-studio's own bundle, and everything else already right by default. Importing the
-repository is the rest of the setup.
+the app's own bundle, and everything else already right by default. Importing
+the repository is the rest of the setup.
 
 ## License
 

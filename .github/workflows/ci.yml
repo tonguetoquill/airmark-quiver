@@ -28,14 +28,14 @@ jobs:
       - name: Test
         run: npm test
 
-      - name: Build the studio site
+      - name: Build the app site
         run: npm run build
 
       # A fork PR cannot deploy to Pages, so the site it would have been served
       # at rides out as an artifact: unzip it, serve the directory, same client.
-      - name: Upload the studio site
+      - name: Upload the app site
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: studio-site
+          name: app-site
           path: dist/

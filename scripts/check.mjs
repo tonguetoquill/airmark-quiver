@@ -39,9 +39,7 @@ const WORD_TOLERATED = new Set([
   "docx::toc_frozen",
 ]);
 
-const WORD_KNOWN = {
-  "cyber_career_plan@0.1.0 example": ["docx::ink_dropped", "docx::shape_dropped"],
-};
+const WORD_KNOWN = {};
 
 const failures = [];
 const fail = (what, message) => failures.push(`${what}: ${message}`);

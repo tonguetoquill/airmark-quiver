@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- **The quiver checks against `@quillmark/wasm` 0.148.0, with the `quillmark` CLI 0.201.0 and `@quillmark/quiver` 0.44.0.** The CLI that was quillkit is now `quillmark` on npm, so `npm test`, `npm run build` and `npm run dev` run `quillmark check`, `quillmark build` and `quillmark studio`, and the engine is `@quillmark/wasm`: a host installs `@airmark/quiver @quillmark/quiver @quillmark/wasm` and imports `Engine` and `init` from `@quillmark/wasm`. A Word export now leaves a fractional spacing such as `v(1fr)` out where it froze its height, so `usace_report@0.0.1`'s page 2 runs on after the text where Word held the gap. The PDFs print as before.
+- **The quiver checks against `@quillmark/wasm` 0.150.0, with the `quillmark` CLI 0.204.0 and `@quillmark/quiver` 0.44.0.** The CLI that was quillkit is now `quillmark` on npm, so `npm test` and `npm run build` run `quillmark check` and `quillmark build`, and the engine is `@quillmark/wasm`: a host installs `@airmark/quiver @quillmark/quiver @quillmark/wasm` and imports `Engine` and `init` from `@quillmark/wasm`. A Word export now leaves a fractional spacing such as `v(1fr)` out where it froze its height, so `usace_report@0.0.1`'s page 2 runs on after the text where Word held the gap, and `cyber_career_plan@0.1.0`'s Word export no longer warns `docx::ink_dropped` or `docx::shape_dropped`. The PDFs print as before.
+
+- **The deployed site is the Quillmark App.** Studio is now the app the CLI serves: `npm run dev` runs `quillmark serve --watch`, which reloads the page on every save, and the Pages and Vercel deploys open each quill on its example under a head named Airmark Quiver, with a GitHub link to this repository. `app.yaml` names the site and keeps the author's controls (**Examples**, **Edit source** and the wasm stamp) on the deployed page.
 
 ## v0.48.1 - 2026-12-03
 
