@@ -1,4 +1,4 @@
-# Deploy the quiver's studio to Pages on every push to main. `quillmark build`
+# Deploy the quiver's app to Pages on every push to main. `quillmark build`
 # writes the arrangement a deploy serves — the client at a root, a built quiver
 # at `quiver/` beneath it — and asserts both halves, so the build is one command
 # and the deploy stays here: nothing outside this repository holds `pages: write`.
@@ -43,7 +43,7 @@ jobs:
       - name: Test
         run: npm test
 
-      - name: Build the studio site
+      - name: Build the app site
         run: npm run build
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

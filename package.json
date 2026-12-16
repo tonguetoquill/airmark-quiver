@@ -17,13 +17,13 @@
   },
   "devDependencies": {
     "@quillmark/quiver": "0.44.0",
-    "@quillmark/wasm": "0.148.0",
-    "quillmark": "0.201.0"
+    "@quillmark/wasm": "0.150.0",
+    "quillmark": "0.204.0"
   },
   "scripts": {
     "test": "quillmark check && node scripts/check.mjs",
     "build": "quillmark build --drafts",
-    "dev": "quillmark studio"
+    "dev": "quillmark serve --watch"
   },
   "keywords": [
     "quillmark",
