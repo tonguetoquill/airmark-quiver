@@ -335,10 +335,7 @@ schema:
 
   in_turn_response:
     title: In turn response
-    description: "One office's response to a memo routed IN TURN. It prints beside that office's line under Memo For, with the office struck through, in place of the fillable box."
-    seed:
-      response:
-        office: ORG/SYMBOL
+    description: "One office's response to a memo routed IN TURN. It prints on that office's Memo For line, with the office struck through, in place of the fillable box."
     fields:
       response:
         type: object
@@ -348,7 +345,7 @@ schema:
             default: ""
             ui:
               compact: true
-            description: "The responding office's symbol, as it reads in Memo For, for example '123 OG/CC'. The response prints on that office's line."
+            description: "The responding office's symbol as it reads in Memo For, for example '123 OG/CC'. The response prints on that office's line."
 
           initials:
             type: text
@@ -369,13 +366,17 @@ schema:
             values:
               - concur
               - nonconcur
-              - comments_attached
             default: ""
             ui:
               compact: true
-            description: "Concur, Nonconcur, or Comments attached when the office answers in a separate memo."
+            description: "Concur or Nonconcur. Leave blank when the office only comments."
 
-          comments_attachment:
-            type: richtext
+          comments:
+            type: enum
+            values:
+              - attached
+              - separate
             default: ""
-            description: "With Comments attached, the office's comments memo, described briefly with its date, for example '123 OG Comments, 21 October 2026'. It's added to the memo's attachments after the memo's own."
+            ui:
+              compact: true
+            description: "Attached when the office's comments memo travels with this memo for the remaining offices to see. Separate when the comments go straight to the last office in Memo For instead. Leave blank for no comments."

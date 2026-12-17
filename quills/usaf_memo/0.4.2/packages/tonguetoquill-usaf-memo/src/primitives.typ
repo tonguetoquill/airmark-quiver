@@ -112,12 +112,11 @@
   align(right)[#display-date(date, memo-style: memo-style)]
 }
 
-// AFMAN 33-326 IN TURN memorandum: the memo goes to each addressee in sequence,
-// with IN TURN in uppercase one line below the last address, aligned with the
-// addresses. Each addressee strikes through its own address and signs or
-// initials and dates beside it, with Concur, Nonconcur or Comments attached. So
-// every address takes a line of its own, with the rest of that line left for
-// its response.
+// AFH 33-337 "IN TURN": "Type 'IN TURN' in uppercase, one line below the last
+// address of the 'MEMORANDUM FOR' element aligned with the addresses." Each
+// recipient strikes through its office and responds beside it, so every
+// address takes a line of its own, with the rest of that line left for its
+// response.
 //
 // `response-field`, given, is called with the address's index and the width
 // left on its line, and returns what fills that space: a fill-in widget for

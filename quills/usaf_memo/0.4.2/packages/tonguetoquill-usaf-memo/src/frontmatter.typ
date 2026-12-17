@@ -23,7 +23,7 @@
   body-font: DEFAULT_BODY_FONTS,
   font-size: 12pt,
   memo-for-cols: 3,
-  // AFMAN 33-326 IN TURN format: the addressees act in sequence, one to a
+  // AFH 33-337 "IN TURN" format: the addressees act in sequence, one to a
   // line, with IN TURN below the last. `memo-for-cols` does not apply.
   in-turn: false,
   // With `in-turn`, called as `(index, width) => content` for each address to

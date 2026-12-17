@@ -28,8 +28,8 @@ response:
   office: 123 OG/CC
   initials: RCR
   date: 2026-10-21
-  decision: comments_attached
-  comments_attachment: 123 OG File Plan Review Results, 21 October 2026
+  decision: nonconcur
+  comments: attached
 ~~~
 
 ~~~
