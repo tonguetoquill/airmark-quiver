@@ -1,6 +1,7 @@
 // Renders a usaf_memo fixture through the real Engine (quillmark) and
-// @quillmark/quiver, the pipeline `quillmark check` uses. With no fixture,
-// renders the document the schema seeds. A `.png` output writes one image per
+// @quillmark/quiver, the pipeline `quillmark check` uses, against the version
+// the fixture's `$quill` names. With no fixture, renders the document
+// `usaf_memo@0.4.0`'s schema seeds. A `.png` output writes one image per
 // page, `<name>-<n>.png`; anything else writes a PDF. A trailing YYYY-MM-DD
 // pins the render date, so `date: today` prints the same day every run.
 //
@@ -27,10 +28,11 @@ if (args.length === 0 || args.length > 2) {
 const [fixturePath, outputPath] = args.length === 1 ? [null, args[0]] : args;
 
 const { Document } = await init();
-const quill = await (await fromDir(repoRoot)).getQuill("usaf_memo@0.4.0");
+const parsed = fixturePath ? Document.parse(readFileSync(resolve(fixturePath), "utf8")) : null;
+const quill = await (await fromDir(repoRoot)).getQuill(parsed?.quillRef ?? "usaf_memo@0.4.0");
 for (const w of quill.warnings ?? []) console.warn(`quill warning: ${w.code}: ${w.message}`);
 
-const doc = fixturePath ? Document.parse(readFileSync(resolve(fixturePath), "utf8")) : quill.seedDocument();
+const doc = parsed ?? quill.seedDocument();
 const png = extname(outputPath) === ".png";
 let result;
 try {
