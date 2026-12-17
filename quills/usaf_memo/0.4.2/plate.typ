@@ -189,16 +189,14 @@
   ..if additional.attachments.len() > 0 { (attachments: additional.attachments) },
 )
 
-// The action line's wording follows the indorsement's place in the chain
-// unless the card's `role` says otherwise: the last indorsement is the approval
+// The action line's wording follows the card's `role`, or with none, the
+// indorsement's place in the chain: the last indorsement is the approval
 // authority and reads Approve / Disapprove, every one before it is a
-// coordinating official and reads Concur / Nonconcur. A chain still being
-// routed has a coordinator as its last card so far, which `role` marks. Only
-// this loop can see whether an indorsement is the last one, so the position is
-// resolved here and passed down. Cards of
-// other kinds may interleave, so the last indorsement is the last card *of
-// this kind*, not the last card. `-1` never matches a real index, which is the
-// wanted result when there are no indorsements at all.
+// coordinating official and reads Concur / Nonconcur. Only this loop can see
+// whether an indorsement is the last one, so the position is resolved here and
+// passed down. Cards of other kinds may interleave, so the last indorsement is
+// the last card *of this kind*, not the last card. `-1` never matches a real
+// index, which is the wanted result when there are no indorsements at all.
 // Parenthesized so the method chain can span lines: in markup, a `#let` whose
 // expression ends at a line break stops there, and the next line's leading
 // `.at(…)` would be read as text.

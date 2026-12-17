@@ -37,7 +37,7 @@ schema:
               123 MSG/CC
 
               123 MDG/CC
-            description: "Each recipient's office symbol, one per line. To address a person, add their rank and name in parentheses, for example 'ORG/SYMBOL (LT COL JANE DOE)'. For a long list, enter 'SEE DISTRIBUTION' and list everyone under Distribution. To have these offices review the memo one after another, add a last line reading IN TURN; each office then strikes through its own line and initials, dates and marks it Concur or Nonconcur as the memo reaches it."
+            description: "Each recipient's office symbol, one per line. To address a person, add their rank and name in parentheses, for example 'ORG/SYMBOL (LT COL JANE DOE)'. For a long list, enter 'SEE DISTRIBUTION' and list everyone under Distribution. To send the memo to these offices one at a time, end the list with a line reading IN TURN. Each office then strikes through its office symbol and adds its initials, the date and Concur or Nonconcur."
 
           memo_from:
             type: richtext
@@ -299,7 +299,7 @@ schema:
             default: ""
             ui:
               compact: true
-            description: "The endorser's decision. The last indorsement prints Approve/Disapprove and earlier ones print Concur/Nonconcur, with the choice underlined. Choose undecided to mark it by hand, or leave blank to omit."
+            description: "The endorser's decision, printed as Approve/Disapprove or Concur/Nonconcur as Role sets, with the choice underlined. Choose undecided to mark it by hand, or leave blank to omit."
 
           role:
             type: enum
@@ -309,7 +309,7 @@ schema:
             default: ""
             ui:
               compact: true
-            description: "Which pair the decision prints. Leave blank to go by place: the last indorsement prints Approve/Disapprove and earlier ones Concur/Nonconcur. Choose coordinating for Concur/Nonconcur on an indorsement that is last only because the next office hasn't added theirs yet, or approving for Approve/Disapprove."
+            description: "Coordinating prints Concur/Nonconcur and approving prints Approve/Disapprove. Leave blank to go by position: the last indorsement approves and earlier ones coordinate. Choose coordinating when more offices will add indorsements after this one."
 
           attachments:
             type: array
@@ -318,7 +318,7 @@ schema:
             default: []
             example:
               - 123 OG File Plan Review Results, 21 October 2026
-            description: "Attachments the endorser adds, in the order the indorsement mentions them. Describe each briefly and include its date. They're listed below the endorser's signature block."
+            description: "Attachments the endorser adds, in the order the indorsement mentions them. Describe each briefly and include its date. They're listed below the signature block."
 
           cc:
             type: richtext

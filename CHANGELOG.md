@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **`usaf_memo@0.4.2` indorsements carry their own attachments and `cc:`.** Each indorsement lists the attachments its endorser adds and its courtesy copies below the endorser's signature block, where an indorsement had neither. A new Role field sets which pair an indorsement's decision prints: coordinating prints Concur/Nonconcur on an indorsement that is last only because the next office hasn't added theirs, and approving prints Approve/Disapprove. Left blank, it goes by place, so the last indorsement still prints Approve/Disapprove. The routing indorsement card is now titled Indorsement, and Memo For's help says how to route a memo IN TURN. Documents pinned to `usaf_memo@0.4` take the new version and print as before.
+- **`usaf_memo@0.4.2` indorsements take attachments, a `cc:` and a role.** Attachments and courtesy copies print below the endorser's signature block. Role sets the decision wording: coordinating prints Concur/Nonconcur and approving prints Approve/Disapprove. Left blank, the last indorsement approves and earlier ones coordinate, as before. The card is now titled Indorsement, and Memo For's help explains IN TURN. Documents pinned to `usaf_memo@0.4` take the new version and print as before.
 
 - **`usaf_memo@0.4.0` and `@0.4.1` read better with a screen reader.** The PDF takes the subject as its title, or Memorandum when the subject is blank, the letterhead seal carries alt text naming the Department of War or Department of Defense seal, and each signature field's tooltip says Signature, Signature of signer 2 and so on, or Indorsement signature, where it read the signature block's help text. The pages print as before.
 
