@@ -45,6 +45,11 @@
 #let cc = lines(additional.cc)
 #let distribution = lines(additional.distribution)
 
+// AFH 33-337 has the originator type IN TURN one line below the last Memo For
+// address, so a last Memo For line reading IN TURN routes the memo in turn:
+// the package sets that line itself, below the addresses, and gives each
+// address a response field.
+//
 // IN TURN responses recorded in the document, by Memo For line. Each
 // `in_turn` card names its office as Memo For reads it; the match
 // ignores case and spacing, and a Memo For line that adds a name in parentheses
@@ -58,8 +63,10 @@
 // "Comments sent by separate correspondence to" next to the date. Comments go
 // directly to the final addressee when the rest need not see them, so that is
 // where separate correspondence is addressed.
-#let memo_for = lines(addressing.memo_for)
 #let plain(value) = upper(if type(value) == str { value } else { qm.str(value) }).replace(regex("\\s+"), " ").trim()
+#let memo_for_lines = lines(addressing.memo_for)
+#let in_turn = memo_for_lines.len() > 1 and plain(memo_for_lines.at(-1)) == "IN TURN"
+#let memo_for = if in_turn { memo_for_lines.slice(0, -1) } else { memo_for_lines }
 #let memo_for_keys = memo_for.map(plain)
 #let in_turn_cards = (
   qm.data
@@ -67,8 +74,8 @@
     .filter(card => card.at("$kind", default: none) == "in_turn")
     .filter(card => plain(card.response.office) != "")
 )
-#if in_turn_cards.len() > 0 and addressing.in_turn != true {
-  panic("An In turn card is on a memo with In turn off. Turn on In turn, or remove the card.")
+#if in_turn_cards.len() > 0 and not in_turn {
+  panic("An In turn card is on a memo not routed IN TURN. Add IN TURN as the last line of Memo For, or remove the card.")
 }
 #let in_turn_line(card) = {
   let office = plain(card.response.office)
@@ -210,7 +217,7 @@
   // that line is a text box for its initials, date and Concur, Nonconcur or
   // Comments attached. The box claims a cap-height, as the date slot does, so
   // the lines keep the stride of the addresses they stand beside.
-  in-turn: addressing.in_turn == true,
+  in-turn: in_turn,
   in-turn-responses: in_turn_responses,
   in-turn-response-field: (index, width) => context box(
     width: width,

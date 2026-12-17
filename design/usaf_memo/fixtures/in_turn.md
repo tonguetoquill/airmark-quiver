@@ -8,7 +8,8 @@ addressing:
     123 MXG/CC
 
     123 WG/CC
-  in_turn: true
+
+    IN TURN
   memo_from: 123 CS/SCX
   subject: Annual Records Management Review
   date: 2026-10-15

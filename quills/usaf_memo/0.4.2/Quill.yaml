@@ -37,14 +37,7 @@ schema:
               123 MSG/CC
 
               123 MDG/CC
-            description: "Each recipient's office symbol, one per line. To address a person, add their rank and name in parentheses, for example 'ORG/SYMBOL (LT COL JANE DOE)'. For a long list, enter 'SEE DISTRIBUTION' and list everyone under Distribution."
-
-          in_turn:
-            type: boolean
-            default: false
-            ui:
-              compact: true
-            description: "Route the memo to the Memo For offices one after another, in the order listed. IN TURN prints below the last office, and each office gets a fillable box beside its line for its initials, date and Concur, Nonconcur or Comments attached. Use it when the last office must see every earlier office's response. To record a response here, add an In turn card; for a signed reply, add an indorsement."
+            description: "Each recipient's office symbol, one per line. To address a person, add their rank and name in parentheses, for example 'ORG/SYMBOL (LT COL JANE DOE)'. For a long list, enter 'SEE DISTRIBUTION' and list everyone under Distribution. To route the memo to these offices one after another, end the list with a line reading IN TURN: each office then gets a fillable box beside its line, and an In turn card records its response."
 
           memo_from:
             type: richtext
@@ -335,7 +328,7 @@ schema:
 
   in_turn:
     title: In turn
-    description: "One office's response to a memo routed IN TURN. It prints on that office's Memo For line, with the office struck through, in place of the fillable box."
+    description: "One office's response to a memo routed IN TURN, which Memo For's last line sets. It prints on that office's Memo For line, with the office struck through, in place of the fillable box."
     fields:
       response:
         type: object
