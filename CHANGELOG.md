@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **`usaf_memo@0.4.2` routes a memo IN TURN.** The new In turn switch prints IN TURN below the last Memo For office, as AFMAN 33-326 sets it out, and puts a fillable box beside each office's line for its initials, date and Concur, Nonconcur or Comments attached. A memo with the switch off prints as before.
+- **`usaf_memo@0.4.2` routes a memo IN TURN.** The new In turn switch prints IN TURN below the last Memo For office, as AFMAN 33-326 sets it out, and puts a fillable box beside each office's line for its initials, date and Concur, Nonconcur or Comments attached. A new In turn response card records an office's response in the document instead: it prints the decision, initials and date beside that office's line and strikes the office through, and an office's comments memo joins the memo's attachments. A memo with the switch off and no response cards prints as before.
 
 - **`usaf_memo@0.4.2` indorsements carry their own attachments and `cc:`.** Each indorsement lists the attachments its endorser adds and its courtesy copies below the endorser's signature block, where an indorsement had neither. A new Role field sets which pair an indorsement's decision prints: coordinating prints Concur/Nonconcur on an indorsement that is last only because the next office hasn't added theirs, and approving prints Approve/Disapprove. Left blank, it goes by place, as before. Documents pinned to `usaf_memo@0.4` take the new version and print as before.
 

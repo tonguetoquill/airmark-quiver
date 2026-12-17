@@ -23,6 +23,25 @@ additional:
 Each office reviews the attached checklist in turn and records its response beside its office symbol.
 
 ~~~
+$kind: in_turn_response
+response:
+  office: 123 OG/CC
+  initials: RCR
+  date: 2026-10-21
+  decision: comments_attached
+  comments_attachment: 123 OG File Plan Review Results, 21 October 2026
+~~~
+
+~~~
+$kind: in_turn_response
+response:
+  office: 123 MXG/CC
+  initials: JQP
+  date: 2026-10-23
+  decision: concur
+~~~
+
+~~~
 $kind: indorsement
 addressing:
   from: 123 OG/CC

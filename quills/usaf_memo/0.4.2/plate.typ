@@ -45,6 +45,43 @@
 #let cc = lines(additional.cc)
 #let distribution = lines(additional.distribution)
 
+// IN TURN responses recorded in the document. Each `in_turn_response` card
+// names its office as Memo For reads it; the match ignores case and spacing,
+// and a Memo For line that adds a name in parentheses after the office still
+// matches. A card naming no listed office prints nothing. Where two cards name
+// one office, the later one stands.
+#let memo_for = lines(addressing.memo_for)
+#let plain(value) = upper(if type(value) == str { value } else { qm.str(value) }).replace(regex("\\s+"), " ").trim()
+#let memo_for_keys = memo_for.map(plain)
+#let in_turn_cards = qm.data.at("$cards").filter(card => card.at("$kind", default: none) == "in_turn_response")
+#let decision_words = (concur: "Concur", nonconcur: "Nonconcur", comments_attached: "Comments attached")
+#let in_turn_responses = memo_for_keys.map(key => {
+  let found = none
+  for card in in_turn_cards {
+    let response = card.response
+    let office = plain(response.office)
+    if office != "" and (key == office or key.starts-with(office + " ")) {
+      let parts = (
+        decision_words.at(response.decision, default: ""),
+        response.initials,
+        qm.ink(response, "date", date-pattern(memo-style: memo_style)),
+      ).filter(part => part != none and part != "")
+      if parts.len() > 0 { found = parts.map(box).join(h(1em)) }
+    }
+  }
+  found
+})
+// A recorded response routes the memo IN TURN even with the switch off.
+#let in_turn = addressing.in_turn == true or in_turn_responses.any(response => response != none)
+// An office that answers in a separate memo has it attached after the memo's own.
+#let in_turn_attachments = (
+  in_turn_cards
+    .filter(card => card.response.decision == "comments_attached")
+    .map(card => card.response.comments_attachment)
+    .filter(value => not (type(value) == str and value.trim() == ""))
+)
+#let attachments = additional.attachments + in_turn_attachments
+
 // Body text size, in points. Also the height of a blank date's fill-in widget.
 #let body_font_size = additional.font_size * 1pt
 
@@ -102,7 +139,7 @@
   date: qm.ink(addressing, "date", date-pattern(memo-style: memo_style)),
   date-field: date_slot("Date", addressing.at("$path") + "date"),
 
-  memo-for: lines(addressing.memo_for),
+  memo-for: memo_for,
 
   // A memo with no FROM line is a Memorandum for Record.
   ..if memo_from.len() > 0 { (memo-from: memo_from) },
@@ -146,7 +183,8 @@
   // that line is a text box for its initials, date and Concur, Nonconcur or
   // Comments attached. The box claims a cap-height, as the date slot does, so
   // the lines keep the stride of the addresses they stand beside.
-  in-turn: addressing.in_turn == true,
+  in-turn: in_turn,
+  in-turn-responses: in_turn_responses,
   in-turn-response-field: (index, width) => context box(
     width: width,
     height: measure[0].height,
@@ -206,7 +244,7 @@
 
   ..if distribution.len() > 0 { (distribution: distribution) },
 
-  ..if additional.attachments.len() > 0 { (attachments: additional.attachments) },
+  ..if attachments.len() > 0 { (attachments: attachments) },
 )
 
 // The action line's wording follows the indorsement's place in the chain

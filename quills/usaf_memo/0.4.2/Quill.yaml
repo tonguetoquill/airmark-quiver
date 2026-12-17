@@ -44,7 +44,7 @@ schema:
             default: false
             ui:
               compact: true
-            description: "Route the memo to the Memo For offices one after another, in the order listed. IN TURN prints below the last office, and each office gets a fillable box beside its line for its initials, date and Concur, Nonconcur or Comments attached. Use it when the last office must see every earlier office's response. For signed replies, add indorsements instead."
+            description: "Route the memo to the Memo For offices one after another, in the order listed. IN TURN prints below the last office, and each office gets a fillable box beside its line for its initials, date and Concur, Nonconcur or Comments attached. Use it when the last office must see every earlier office's response. To record a response here, add an In turn response card; for a signed reply, add an indorsement."
 
           memo_from:
             type: richtext
@@ -332,3 +332,50 @@ schema:
             shape: lines
             default: ""
             description: Offices or people receiving a courtesy copy of this indorsement, one per line.
+
+  in_turn_response:
+    title: In turn response
+    description: "One office's response to a memo routed IN TURN. It prints beside that office's line under Memo For, with the office struck through, in place of the fillable box."
+    seed:
+      response:
+        office: ORG/SYMBOL
+    fields:
+      response:
+        type: object
+        properties:
+          office:
+            type: text
+            default: ""
+            ui:
+              compact: true
+            description: "The responding office's symbol, as it reads in Memo For, for example '123 OG/CC'. The response prints on that office's line."
+
+          initials:
+            type: text
+            default: ""
+            ui:
+              compact: true
+            description: "The responding official's initials."
+
+          date:
+            type: date
+            default: ""
+            ui:
+              compact: true
+            description: "The date of the response."
+
+          decision:
+            type: enum
+            values:
+              - concur
+              - nonconcur
+              - comments_attached
+            default: ""
+            ui:
+              compact: true
+            description: "Concur, Nonconcur, or Comments attached when the office answers in a separate memo."
+
+          comments_attachment:
+            type: richtext
+            default: ""
+            description: "With Comments attached, the office's comments memo, described briefly with its date, for example '123 OG Comments, 21 October 2026'. It's added to the memo's attachments after the memo's own."
