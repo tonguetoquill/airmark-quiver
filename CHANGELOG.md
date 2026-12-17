@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.49.0 - 2026-12-17
+
+- usaf_memo 0.4.2: tighten the indorsement and IN TURN help text
+- usaf_memo 0.4.2: leave IN TURN to the typed Memo For line
+- usaf_memo 0.4.2: drop the In turn card
+- usaf_memo 0.4.2: IN TURN comes from Memo For, not a switch
+- usaf_memo 0.4.2: name the cards Indorsement and In turn
+- usaf_memo 0.4.2: In turn response follows AFH 33-337
+- usaf_memo 0.4.2: In turn response card
+- usaf_memo 0.4.2: IN TURN routing, indorsement attachments, cc and role
+- build: take the quillmark CLI 0.205.0
+- build: take @quillmark/wasm 0.151.0
+- usaf_memo: a PDF title, seal alt text and plain signature tooltips
+- build(deps): quillmark 0.204.0 CLI and @quillmark/wasm 0.150.0; studio is the app (#388)
+- build(deps): quillmark 0.201.0 CLI, @quillmark/wasm 0.148.0 and @quillmark/quiver 0.44.0
+- build(deps): quillkit 0.35.3 and quillmark 0.146.1
+
+
 ## Unreleased
 
 - **`usaf_memo@0.4.2` indorsements take attachments, a `cc:` and a role.** Attachments and courtesy copies print below the endorser's signature block. Role sets the decision wording: coordinating prints Concur/Nonconcur and approving prints Approve/Disapprove. Left blank, the last indorsement approves and earlier ones coordinate, as before. The card is now titled Indorsement, and Memo For's help explains IN TURN. Documents pinned to `usaf_memo@0.4` take the new version and print as before.
