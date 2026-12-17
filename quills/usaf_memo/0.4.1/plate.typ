@@ -48,6 +48,10 @@
 // Body text size, in points. Also the height of a blank date's fill-in widget.
 #let body_font_size = additional.font_size * 1pt
 
+// The subject titles the PDF, which a screen reader announces on opening.
+#let subject_text = qm.str(addressing.subject).trim()
+#set document(title: if subject_text == "" { "Memorandum" } else { subject_text })
+
 // A blank date's fill-in slot: an empty AcroForm text box the signer types the
 // date into, set in the body face, the value flush right in the date line's
 // slot as the printed date would sit. Wide enough for the longest date either
@@ -80,13 +84,11 @@
   letterhead-caption: if letterhead_lines.len() > 1 { letterhead_lines.slice(1) } else { () },
   letterhead-seal-subtitle: letterhead.letterhead_seal_subtitle,
   // A memo has no seal-less state, so the blank takes the default, DoW.
-  letterhead-seal: image(
-    if letterhead.letterhead_seal == "dod" {
-      "assets/dod_seal.png"
-    } else {
-      "assets/dow_seal.png"
-    }
-  ),
+  letterhead-seal: if letterhead.letterhead_seal == "dod" {
+    image("assets/dod_seal.png", alt: "Department of Defense seal")
+  } else {
+    image("assets/dow_seal.png", alt: "Department of War seal")
+  },
 
   // Date. `data.date` is the native `datetime` and would render identically,
   // but its ink would be born inside the package and carry no schema address.
@@ -173,6 +175,7 @@
     if i == 0 { "Signature" } else { "Signature_" + str(i + 1) },
     field: signer.path + "signature_block",
     height: body_font_size * 2.5,
+    tooltip: if i == 0 { "Signature" } else { "Signature of signer " + str(i + 1) },
   ),
 ))
 
@@ -241,6 +244,7 @@
         "Ind_" + str(i) + "_Signature",
         field: card.addressing.at("$path") + "signature_block",
         height: body_font_size * 2.5,
+        tooltip: "Indorsement signature",
       ),
       ..if card.additional.format != "" { (format: card.additional.format) },
       // An omitted date becomes a fill-in slot for the signing date. Built only
