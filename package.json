@@ -18,7 +18,7 @@
   "devDependencies": {
     "@quillmark/quiver": "0.44.0",
     "@quillmark/wasm": "0.151.0",
-    "quillmark": "0.204.0"
+    "quillmark": "0.205.0"
   },
   "scripts": {
     "test": "quillmark check && node scripts/check.mjs",
