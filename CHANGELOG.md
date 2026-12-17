@@ -1,30 +1,14 @@
 # Changelog
 
-## v0.49.0 - 2026-12-17
-
-- usaf_memo 0.4.2: tighten the indorsement and IN TURN help text
-- usaf_memo 0.4.2: leave IN TURN to the typed Memo For line
-- usaf_memo 0.4.2: drop the In turn card
-- usaf_memo 0.4.2: IN TURN comes from Memo For, not a switch
-- usaf_memo 0.4.2: name the cards Indorsement and In turn
-- usaf_memo 0.4.2: In turn response follows AFH 33-337
-- usaf_memo 0.4.2: In turn response card
-- usaf_memo 0.4.2: IN TURN routing, indorsement attachments, cc and role
-- build: take the quillmark CLI 0.205.0
-- build: take @quillmark/wasm 0.151.0
-- usaf_memo: a PDF title, seal alt text and plain signature tooltips
-- build(deps): quillmark 0.204.0 CLI and @quillmark/wasm 0.150.0; studio is the app (#388)
-- build(deps): quillmark 0.201.0 CLI, @quillmark/wasm 0.148.0 and @quillmark/quiver 0.44.0
-- build(deps): quillkit 0.35.3 and quillmark 0.146.1
-
-
 ## Unreleased
+
+## v0.49.0 - 2026-12-17
 
 - **`usaf_memo@0.4.2` indorsements take attachments, a `cc:` and a role.** Attachments and courtesy copies print below the endorser's signature block. Role sets the decision wording: coordinating prints Concur/Nonconcur and approving prints Approve/Disapprove. Left blank, the last indorsement approves and earlier ones coordinate, as before. The card is now titled Indorsement, and Memo For's help explains IN TURN. Documents pinned to `usaf_memo@0.4` take the new version and print as before.
 
 - **`usaf_memo@0.4.0` and `@0.4.1` read better with a screen reader.** The PDF takes the subject as its title, or Memorandum when the subject is blank, the letterhead seal carries alt text naming the Department of War or Department of Defense seal, and each signature field's tooltip says Signature, Signature of signer 2 and so on, or Indorsement signature, where it read the signature block's help text. The pages print as before.
 
-- **The quiver checks against `@quillmark/wasm` 0.150.0, with the `quillmark` CLI 0.204.0 and `@quillmark/quiver` 0.44.0.** The CLI that was quillkit is now `quillmark` on npm, so `npm test` and `npm run build` run `quillmark check` and `quillmark build`, and the engine is `@quillmark/wasm`: a host installs `@airmark/quiver @quillmark/quiver @quillmark/wasm` and imports `Engine` and `init` from `@quillmark/wasm`. A Word export now leaves a fractional spacing such as `v(1fr)` out where it froze its height, so `usace_report@0.0.1`'s page 2 runs on after the text where Word held the gap, and `cyber_career_plan@0.1.0`'s Word export no longer warns `docx::ink_dropped` or `docx::shape_dropped`. The PDFs print as before.
+- **The quiver checks against `@quillmark/wasm` 0.151.0, with the `quillmark` CLI 0.205.0 and `@quillmark/quiver` 0.44.0.** The CLI that was quillkit is now `quillmark` on npm, so `npm test` and `npm run build` run `quillmark check` and `quillmark build`, and the engine is `@quillmark/wasm`: a host installs `@airmark/quiver @quillmark/quiver @quillmark/wasm` and imports `Engine` and `init` from `@quillmark/wasm`. A Word export now leaves a fractional spacing such as `v(1fr)` out where it froze its height, so `usace_report@0.0.1`'s page 2 runs on after the text where Word held the gap, and `cyber_career_plan@0.1.0`'s Word export no longer warns `docx::ink_dropped` or `docx::shape_dropped`. The PDFs print as before.
 
 - **The deployed site is the Quillmark App.** Studio is now the app the CLI serves: `npm run dev` runs `quillmark serve --watch`, which reloads the page on every save, and the Pages and Vercel deploys open each quill on its example under a head named Airmark Quiver, with a GitHub link to this repository. `app.yaml` names the site and keeps the author's controls (**Examples**, **Edit source** and the wasm stamp) on the deployed page.
 
