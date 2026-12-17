@@ -23,7 +23,7 @@ additional:
 Each office reviews the attached checklist in turn and records its response beside its office symbol.
 
 ~~~
-$kind: in_turn_response
+$kind: in_turn
 response:
   office: 123 OG/CC
   initials: RCR
@@ -33,7 +33,7 @@ response:
 ~~~
 
 ~~~
-$kind: in_turn_response
+$kind: in_turn
 response:
   office: 123 MXG/CC
   initials: JQP

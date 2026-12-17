@@ -44,7 +44,7 @@ schema:
             default: false
             ui:
               compact: true
-            description: "Route the memo to the Memo For offices one after another, in the order listed. IN TURN prints below the last office, and each office gets a fillable box beside its line for its initials, date and Concur, Nonconcur or Comments attached. Use it when the last office must see every earlier office's response. To record a response here, add an In turn response card; for a signed reply, add an indorsement."
+            description: "Route the memo to the Memo For offices one after another, in the order listed. IN TURN prints below the last office, and each office gets a fillable box beside its line for its initials, date and Concur, Nonconcur or Comments attached. Use it when the last office must see every earlier office's response. To record a response here, add an In turn card; for a signed reply, add an indorsement."
 
           memo_from:
             type: richtext
@@ -229,7 +229,7 @@ schema:
             description: "Body text size in points. The standard is 12."
 
   indorsement:
-    title: Routing indorsement
+    title: Indorsement
     description: "A reply to the memo, or a forward to the next office. Indorsements are numbered in order: 1st Ind, 2d Ind, and so on."
     seed:
       addressing:
@@ -333,8 +333,8 @@ schema:
             default: ""
             description: Offices or people receiving a courtesy copy of this indorsement, one per line.
 
-  in_turn_response:
-    title: In turn response
+  in_turn:
+    title: In turn
     description: "One office's response to a memo routed IN TURN. It prints on that office's Memo For line, with the office struck through, in place of the fillable box."
     fields:
       response:

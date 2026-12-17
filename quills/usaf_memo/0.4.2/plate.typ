@@ -46,7 +46,7 @@
 #let distribution = lines(additional.distribution)
 
 // IN TURN responses recorded in the document, by Memo For line. Each
-// `in_turn_response` card names its office as Memo For reads it; the match
+// `in_turn` card names its office as Memo For reads it; the match
 // ignores case and spacing, and a Memo For line that adds a name in parentheses
 // after the office still matches. A card with no office yet is being filled in
 // and prints nothing. A card for an office Memo For does not list, a second
@@ -64,11 +64,11 @@
 #let in_turn_cards = (
   qm.data
     .at("$cards")
-    .filter(card => card.at("$kind", default: none) == "in_turn_response")
+    .filter(card => card.at("$kind", default: none) == "in_turn")
     .filter(card => plain(card.response.office) != "")
 )
 #if in_turn_cards.len() > 0 and addressing.in_turn != true {
-  panic("An In turn response card is on a memo with In turn off. Turn on In turn, or remove the card.")
+  panic("An In turn card is on a memo with In turn off. Turn on In turn, or remove the card.")
 }
 #let in_turn_line(card) = {
   let office = plain(card.response.office)
@@ -81,7 +81,7 @@
 #let in_turn_lines = in_turn_cards.map(in_turn_line)
 #for (i, line) in in_turn_lines.enumerate() {
   if in_turn_lines.slice(0, i).contains(line) {
-    panic("Two In turn response cards name " + memo_for_keys.at(line) + ". Keep one.")
+    panic("Two In turn cards name " + memo_for_keys.at(line) + ". Keep one.")
   }
 }
 #let in_turn_text(response) = {
