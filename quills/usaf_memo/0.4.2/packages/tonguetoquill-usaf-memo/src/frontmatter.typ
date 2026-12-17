@@ -23,13 +23,6 @@
   body-font: DEFAULT_BODY_FONTS,
   font-size: 12pt,
   memo-for-cols: 3,
-  // AFH 33-337 "IN TURN" format: the addressees act in sequence, one to a
-  // line, with IN TURN below the last. `memo-for-cols` does not apply.
-  in-turn: false,
-  // With `in-turn`, called as `(index, width) => content` for each address to
-  // fill the rest of its line, where the addressee responds. `none` leaves the
-  // line blank.
-  in-turn-response-field: none,
   classification-level: none,
   dissemination: none,
   cui-controlled-by: none,
@@ -247,7 +240,7 @@
   )) <usaf-memo-config>]
 
   render-date-section(actual-date, memo-style: memo-style)
-  render-for-section(memo-for, memo-for-cols, in-turn: in-turn, response-field: in-turn-response-field)
+  render-for-section(memo-for, memo-for-cols)
   if not falsey(memo-from) { render-from-section(memo-from) }
   // Blank entries are dropped first so a stub `- ` left under `references:`
   // cannot pass as the lone reference and render an empty `()` after the subject.

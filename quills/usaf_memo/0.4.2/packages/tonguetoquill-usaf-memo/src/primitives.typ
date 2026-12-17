@@ -112,56 +112,21 @@
   align(right)[#display-date(date, memo-style: memo-style)]
 }
 
-// AFH 33-337 "IN TURN": "Type 'IN TURN' in uppercase, one line below the last
-// address of the 'MEMORANDUM FOR' element aligned with the addresses." Each
-// recipient strikes through its office and responds beside it, so every
-// address takes a line of its own, with the rest of that line left for its
-// response.
-//
-// `response-field`, given, is called with the address's index and the width
-// left on its line, and returns what fills that space: a fill-in widget for
-// the response. Without it the space is left blank for a pen.
-#let render-in-turn-section(recipients, response-field: none) = {
-  let addresses = ensure-array(recipients).map(upper)
-  let cells = ()
-  for (index, address) in addresses.enumerate() {
-    cells.push(address)
-    cells.push(if response-field == none { [] } else { layout(size => response-field(index, size.width)) })
-  }
-  cells.push("IN TURN")
-  cells.push([])
+// AFH 33-337 "MEMORANDUM FOR": "Place 'MEMORANDUM FOR' on the second line below the date"
+#let render-for-section(recipients, cols) = {
+  blank-line()
   grid(
     columns: (auto, auto, 1fr),
     "MEMORANDUM FOR",
     "  ",
-    grid(
-      columns: (auto, 1fr),
-      column-gutter: spacing.tab,
-      row-gutter: spacing.line,
-      ..cells,
-    ),
+    align(left)[
+      #if type(recipients) == array {
+        create-auto-grid(recipients.map(upper), column-gutter: spacing.tab, cols: cols)
+      } else {
+        upper(recipients)
+      }
+    ],
   )
-}
-
-// AFH 33-337 "MEMORANDUM FOR": "Place 'MEMORANDUM FOR' on the second line below the date"
-#let render-for-section(recipients, cols, in-turn: false, response-field: none) = {
-  blank-line()
-  if in-turn {
-    render-in-turn-section(recipients, response-field: response-field)
-  } else {
-    grid(
-      columns: (auto, auto, 1fr),
-      "MEMORANDUM FOR",
-      "  ",
-      align(left)[
-        #if type(recipients) == array {
-          create-auto-grid(recipients.map(upper), column-gutter: spacing.tab, cols: cols)
-        } else {
-          upper(recipients)
-        }
-      ],
-    )
-  }
 }
 
 // AFH 33-337 "FROM:": "Place 'FROM:' in uppercase, flush with the left margin,

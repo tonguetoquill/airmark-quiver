@@ -11,7 +11,7 @@ Quillmark is pre-1.0. Its [stability statement](https://github.com/birdorbs/quil
 
 | Quill                | Version | Description                                                                      |
 |----------------------|---------|----------------------------------------------------------------------------------|
-| `usaf_memo`          | 0.4.2   | USAF / DAF Official Memorandum (AFH 33-337), with up to four signers and IN TURN |
+| `usaf_memo`          | 0.4.2   | USAF / DAF Official Memorandum (AFH 33-337), with up to four signers             |
 | `usaf_memo`          | 0.4.1   | Previous release, retained so documents pinned to `@0.4.1` keep resolving        |
 | `usaf_memo`          | 0.4.0   | Previous release, retained so documents pinned to `@0.4.0` keep resolving        |
 | `usaf_memo`          | 0.3.0   | Previous release, retained so documents pinned to `@0.3` keep resolving          |

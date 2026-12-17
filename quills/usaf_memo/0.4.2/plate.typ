@@ -45,16 +45,6 @@
 #let cc = lines(additional.cc)
 #let distribution = lines(additional.distribution)
 
-// AFH 33-337 has the originator type IN TURN one line below the last Memo For
-// address, so a last Memo For line reading IN TURN routes the memo in turn:
-// the package sets that line itself, below the addresses, and gives each
-// address a response field.
-
-#let plain(value) = upper(if type(value) == str { value } else { qm.str(value) }).replace(regex("\\s+"), " ").trim()
-#let memo_for_lines = lines(addressing.memo_for)
-#let in_turn = memo_for_lines.len() > 1 and plain(memo_for_lines.at(-1)) == "IN TURN"
-#let memo_for = if in_turn { memo_for_lines.slice(0, -1) } else { memo_for_lines }
-
 // Body text size, in points. Also the height of a blank date's fill-in widget.
 #let body_font_size = additional.font_size * 1pt
 
@@ -112,7 +102,7 @@
   date: qm.ink(addressing, "date", date-pattern(memo-style: memo_style)),
   date-field: date_slot("Date", addressing.at("$path") + "date"),
 
-  memo-for: memo_for,
+  memo-for: lines(addressing.memo_for),
 
   // A memo with no FROM line is a Memorandum for Record.
   ..if memo_from.len() > 0 { (memo-from: memo_from) },
@@ -151,26 +141,6 @@
 
   // One recipient per line; the package's own default is three columns.
   memo-for-cols: 1,
-
-  // IN TURN: each addressee responds beside its own address, so the rest of
-  // that line is a text box for its initials, date and Concur, Nonconcur or
-  // Comments attached. The box claims a cap-height, as the date slot does, so
-  // the lines keep the stride of the addresses they stand beside.
-  in-turn: in_turn,
-  in-turn-response-field: (index, width) => context box(
-    width: width,
-    height: measure[0].height,
-    place(horizon + left, qm.form-field(
-      "In_Turn_" + str(index + 1),
-      type: "text",
-      width: width,
-      height: body_font_size,
-      field: addressing.at("$path") + "memo_for",
-      font: "times",
-      size: body_font_size,
-      align: "left",
-    )),
-  ),
 )
 
 // The body's region needs no recovery step here: the package's render-body

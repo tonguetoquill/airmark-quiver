@@ -4,12 +4,6 @@ $kind: main
 addressing:
   memo_for: |-
     123 OG/CC
-
-    123 MXG/CC
-
-    123 WG/CC
-
-    IN TURN
   memo_from: 123 CS/SCX
   subject: Annual Records Management Review
   date: 2026-10-15
@@ -21,7 +15,7 @@ additional:
   attachments: ["Records Management Self-Inspection Checklist, 1 September 2026"]
 ~~~
 
-Each office reviews the attached checklist in turn and records its response beside its office symbol.
+Please review the attached checklist and return your findings.
 
 ~~~
 $kind: indorsement

@@ -37,7 +37,7 @@ schema:
               123 MSG/CC
 
               123 MDG/CC
-            description: "Each recipient's office symbol, one per line. To address a person, add their rank and name in parentheses, for example 'ORG/SYMBOL (LT COL JANE DOE)'. For a long list, enter 'SEE DISTRIBUTION' and list everyone under Distribution. To route the memo to these offices one after another, end the list with a line reading IN TURN: each office then gets a fillable box beside its line for its response."
+            description: "Each recipient's office symbol, one per line. To address a person, add their rank and name in parentheses, for example 'ORG/SYMBOL (LT COL JANE DOE)'. For a long list, enter 'SEE DISTRIBUTION' and list everyone under Distribution. To have these offices review the memo one after another, add a last line reading IN TURN; each office then strikes through its own line and initials, dates and marks it Concur or Nonconcur as the memo reaches it."
 
           memo_from:
             type: richtext
