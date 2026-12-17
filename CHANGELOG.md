@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **`usaf_memo@0.4.2` indorsements take attachments, a `cc:` and a role.** Attachments and courtesy copies print below the endorser's signature block. Role sets the decision wording: coordinating prints Concur/Nonconcur and approving prints Approve/Disapprove. Left blank, the last indorsement approves and earlier ones coordinate, as before. The card is now titled Indorsement, and Memo For's help explains IN TURN. Documents pinned to `usaf_memo@0.4` take the new version and print as before.
+
 - **`usaf_memo@0.4.0` and `@0.4.1` read better with a screen reader.** The PDF takes the subject as its title, or Memorandum when the subject is blank, the letterhead seal carries alt text naming the Department of War or Department of Defense seal, and each signature field's tooltip says Signature, Signature of signer 2 and so on, or Indorsement signature, where it read the signature block's help text. The pages print as before.
 
 - **The quiver checks against `@quillmark/wasm` 0.150.0, with the `quillmark` CLI 0.204.0 and `@quillmark/quiver` 0.44.0.** The CLI that was quillkit is now `quillmark` on npm, so `npm test` and `npm run build` run `quillmark check` and `quillmark build`, and the engine is `@quillmark/wasm`: a host installs `@airmark/quiver @quillmark/quiver @quillmark/wasm` and imports `Engine` and `init` from `@quillmark/wasm`. A Word export now leaves a fractional spacing such as `v(1fr)` out where it froze its height, so `usace_report@0.0.1`'s page 2 runs on after the text where Word held the gap, and `cyber_career_plan@0.1.0`'s Word export no longer warns `docx::ink_dropped` or `docx::shape_dropped`. The PDFs print as before.
