@@ -37,7 +37,7 @@ schema:
               123 MSG/CC
 
               123 MDG/CC
-            description: "Each recipient's office symbol, one per line. To address a person, add their rank and name in parentheses, for example 'ORG/SYMBOL (LT COL JANE DOE)'. For a long list, enter 'SEE DISTRIBUTION' and list everyone under Distribution. To route the memo to these offices one after another, end the list with a line reading IN TURN: each office then gets a fillable box beside its line, and an In turn card records its response."
+            description: "Each recipient's office symbol, one per line. To address a person, add their rank and name in parentheses, for example 'ORG/SYMBOL (LT COL JANE DOE)'. For a long list, enter 'SEE DISTRIBUTION' and list everyone under Distribution. To route the memo to these offices one after another, end the list with a line reading IN TURN: each office then gets a fillable box beside its line for its response."
 
           memo_from:
             type: richtext
@@ -325,51 +325,3 @@ schema:
             shape: lines
             default: ""
             description: Offices or people receiving a courtesy copy of this indorsement, one per line.
-
-  in_turn:
-    title: In turn
-    description: "One office's response to a memo routed IN TURN, which Memo For's last line sets. It prints on that office's Memo For line, with the office struck through, in place of the fillable box."
-    fields:
-      response:
-        type: object
-        properties:
-          office:
-            type: text
-            default: ""
-            ui:
-              compact: true
-            description: "The responding office's symbol as it reads in Memo For, for example '123 OG/CC'. The response prints on that office's line."
-
-          initials:
-            type: text
-            default: ""
-            ui:
-              compact: true
-            description: "The responding official's initials."
-
-          date:
-            type: date
-            default: ""
-            ui:
-              compact: true
-            description: "The date of the response."
-
-          decision:
-            type: enum
-            values:
-              - concur
-              - nonconcur
-            default: ""
-            ui:
-              compact: true
-            description: "Concur or Nonconcur. Leave blank when the office only comments."
-
-          comments:
-            type: enum
-            values:
-              - attached
-              - separate
-            default: ""
-            ui:
-              compact: true
-            description: "Attached when the office's comments memo travels with this memo for the remaining offices to see. Separate when the comments go straight to the last office in Memo For instead. Leave blank for no comments."

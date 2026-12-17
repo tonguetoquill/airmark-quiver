@@ -49,72 +49,11 @@
 // address, so a last Memo For line reading IN TURN routes the memo in turn:
 // the package sets that line itself, below the addresses, and gives each
 // address a response field.
-//
-// IN TURN responses recorded in the document, by Memo For line. Each
-// `in_turn` card names its office as Memo For reads it; the match
-// ignores case and spacing, and a Memo For line that adds a name in parentheses
-// after the office still matches. A card with no office yet is being filled in
-// and prints nothing. A card for an office Memo For does not list, a second
-// card for one office, or a card on a memo not routed IN TURN stops the render
-// with a message naming the card, where printing would drop the response.
-//
-// AFH 33-337: the recipient strikes through its office, then types, signs or
-// initials, and dates, and types "Concur," "Nonconcur," "Comments attached" or
-// "Comments sent by separate correspondence to" next to the date. Comments go
-// directly to the final addressee when the rest need not see them, so that is
-// where separate correspondence is addressed.
+
 #let plain(value) = upper(if type(value) == str { value } else { qm.str(value) }).replace(regex("\\s+"), " ").trim()
 #let memo_for_lines = lines(addressing.memo_for)
 #let in_turn = memo_for_lines.len() > 1 and plain(memo_for_lines.at(-1)) == "IN TURN"
 #let memo_for = if in_turn { memo_for_lines.slice(0, -1) } else { memo_for_lines }
-#let memo_for_keys = memo_for.map(plain)
-#let in_turn_cards = (
-  qm.data
-    .at("$cards")
-    .filter(card => card.at("$kind", default: none) == "in_turn")
-    .filter(card => plain(card.response.office) != "")
-)
-#if in_turn_cards.len() > 0 and not in_turn {
-  panic("An In turn card is on a memo not routed IN TURN. Add IN TURN as the last line of Memo For, or remove the card.")
-}
-#let in_turn_line(card) = {
-  let office = plain(card.response.office)
-  let line = memo_for_keys.position(key => key == office or key.starts-with(office + " "))
-  if line == none {
-    panic("The In turn response for " + office + " names an office that Memo For does not list.")
-  }
-  line
-}
-#let in_turn_lines = in_turn_cards.map(in_turn_line)
-#for (i, line) in in_turn_lines.enumerate() {
-  if in_turn_lines.slice(0, i).contains(line) {
-    panic("Two In turn cards name " + memo_for_keys.at(line) + ". Keep one.")
-  }
-}
-#let in_turn_text(response) = {
-  let decision = (concur: "Concur", nonconcur: "Nonconcur").at(response.decision, default: none)
-  let comments = (
-    attached: "comments attached",
-    separate: "comments sent by separate correspondence to " + memo_for_keys.at(-1, default: ""),
-  ).at(response.comments, default: none)
-  let answer = if decision != none and comments != none {
-    decision + ", " + comments
-  } else if decision != none {
-    decision
-  } else if comments != none {
-    upper(comments.first()) + comments.slice(1)
-  }
-  let date = qm.ink(response, "date", date-pattern(memo-style: memo_style))
-  let parts = ()
-  if plain(response.initials) != "" { parts.push(box(response.initials)) }
-  if date != none { parts.push(box(date)) }
-  if answer != none { parts.push(answer) }
-  if parts.len() > 0 { parts.join([, ]) }
-}
-#let in_turn_responses = memo_for.enumerate().map(((line, _)) => {
-  let at = in_turn_lines.position(found => found == line)
-  if at == none { none } else { in_turn_text(in_turn_cards.at(at).response) }
-})
 
 // Body text size, in points. Also the height of a blank date's fill-in widget.
 #let body_font_size = additional.font_size * 1pt
@@ -218,7 +157,6 @@
   // Comments attached. The box claims a cap-height, as the date slot does, so
   // the lines keep the stride of the addresses they stand beside.
   in-turn: in_turn,
-  in-turn-responses: in_turn_responses,
   in-turn-response-field: (index, width) => context box(
     width: width,
     height: measure[0].height,

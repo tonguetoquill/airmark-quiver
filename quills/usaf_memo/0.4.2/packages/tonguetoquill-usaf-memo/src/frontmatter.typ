@@ -30,9 +30,6 @@
   // fill the rest of its line, where the addressee responds. `none` leaves the
   // line blank.
   in-turn-response-field: none,
-  // With `in-turn`, each address's recorded response by index, or `none` where
-  // the addressee has not responded and the line keeps its response field.
-  in-turn-responses: none,
   classification-level: none,
   dissemination: none,
   cui-controlled-by: none,
@@ -250,7 +247,7 @@
   )) <usaf-memo-config>]
 
   render-date-section(actual-date, memo-style: memo-style)
-  render-for-section(memo-for, memo-for-cols, in-turn: in-turn, response-field: in-turn-response-field, responses: in-turn-responses)
+  render-for-section(memo-for, memo-for-cols, in-turn: in-turn, response-field: in-turn-response-field)
   if not falsey(memo-from) { render-from-section(memo-from) }
   // Blank entries are dropped first so a stub `- ` left under `references:`
   // cannot pass as the lone reference and render an empty `()` after the subject.

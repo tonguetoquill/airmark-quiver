@@ -121,23 +121,12 @@
 // `response-field`, given, is called with the address's index and the width
 // left on its line, and returns what fills that space: a fill-in widget for
 // the response. Without it the space is left blank for a pen.
-//
-// `responses`, by address index, holds an addressee's recorded response or
-// `none`. A recorded response takes the rest of the line and strikes through
-// its address, as the addressee does on paper.
-#let render-in-turn-section(recipients, response-field: none, responses: none) = {
+#let render-in-turn-section(recipients, response-field: none) = {
   let addresses = ensure-array(recipients).map(upper)
-  let responses = if responses == none { () } else { ensure-array(responses) }
   let cells = ()
   for (index, address) in addresses.enumerate() {
-    let response = responses.at(index, default: none)
-    if response != none {
-      cells.push(strike(address))
-      cells.push(response)
-    } else {
-      cells.push(address)
-      cells.push(if response-field == none { [] } else { layout(size => response-field(index, size.width)) })
-    }
+    cells.push(address)
+    cells.push(if response-field == none { [] } else { layout(size => response-field(index, size.width)) })
   }
   cells.push("IN TURN")
   cells.push([])
@@ -155,10 +144,10 @@
 }
 
 // AFH 33-337 "MEMORANDUM FOR": "Place 'MEMORANDUM FOR' on the second line below the date"
-#let render-for-section(recipients, cols, in-turn: false, response-field: none, responses: none) = {
+#let render-for-section(recipients, cols, in-turn: false, response-field: none) = {
   blank-line()
   if in-turn {
-    render-in-turn-section(recipients, response-field: response-field, responses: responses)
+    render-in-turn-section(recipients, response-field: response-field)
   } else {
     grid(
       columns: (auto, auto, 1fr),

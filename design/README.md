@@ -322,8 +322,8 @@ node design/usaf_memo/render_fixture.mjs design/usaf_memo/fixtures/signers_4.md 
 ```
 
 `in_turn.md` is a `usaf_memo@0.4.2` memorandum routed IN TURN to three offices,
-two of which have responded, one nonconcurring with comments attached, and a
-coordinating indorsement that adds an attachment and a `cc:`. The helper
+each with a fillable response box, and a coordinating indorsement that adds an
+attachment and a `cc:`. The helper
 renders each fixture against the version its `$quill` names.
 
 ```sh

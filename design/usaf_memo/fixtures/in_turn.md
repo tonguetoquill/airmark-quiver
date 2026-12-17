@@ -24,25 +24,6 @@ additional:
 Each office reviews the attached checklist in turn and records its response beside its office symbol.
 
 ~~~
-$kind: in_turn
-response:
-  office: 123 OG/CC
-  initials: RCR
-  date: 2026-10-21
-  decision: nonconcur
-  comments: attached
-~~~
-
-~~~
-$kind: in_turn
-response:
-  office: 123 MXG/CC
-  initials: JQP
-  date: 2026-10-23
-  decision: concur
-~~~
-
-~~~
 $kind: indorsement
 addressing:
   from: 123 OG/CC
