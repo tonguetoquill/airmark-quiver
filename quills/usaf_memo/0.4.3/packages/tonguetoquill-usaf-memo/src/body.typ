@@ -85,21 +85,15 @@
 }
 
 // Word's multilevel numbering for the body: each level's label as
-// `get-paragraph-numbering-format` prints it, and the indent its first
-// paragraph takes. A DAF top-level paragraph counts, restarting its
-// subparagraphs, but prints no number. Word numbers nine levels, so the ninth
-// repeats the eighth as the PDF does.
-#let word-levels = (
-  (format: "decimal", suffix: ".  "),
-  (format: "lower-letter", suffix: ".  "),
-  (format: "decimal", prefix: "(", suffix: ")  "),
-  (format: "lower-letter", prefix: "(", suffix: ")  "),
-  (format: "decimal", suffix: "  ", underline: true),
-  (format: "lower-letter", suffix: "  ", underline: true),
-  (format: "decimal", prefix: "[", suffix: "]  "),
-  (format: "lower-letter", prefix: "[", suffix: "]  "),
-  (format: "lower-letter", prefix: "[", suffix: "]  "),
-)
+// `get-paragraph-numbering-format` prints it, with the two spaces that
+// follow it, and the indent its first paragraph takes. A DAF top-level
+// paragraph counts, restarting its subparagraphs, but prints no number. Word
+// numbers nine levels, so the ninth repeats the eighth as the PDF does.
+#let word-levels = range(9).map(i => {
+  let levels = paragraph-config.levels
+  let level = levels.at(calc.min(i, levels.len() - 1))
+  level + (suffix: level.at("suffix", default: "") + "  ")
+})
 
 /// The `list` hint's levels for a body. Reads layout.
 ///

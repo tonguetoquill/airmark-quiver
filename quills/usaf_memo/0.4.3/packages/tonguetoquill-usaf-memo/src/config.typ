@@ -25,19 +25,36 @@
 // AFH 33-337 "The Text of the Official Memorandum" §2: "Number and letter each
 // paragraph and subparagraph". The handbook divides a paragraph eight deep:
 // 1. / a. / (1) / (a) / an underlined 1 / an underlined a / [1] / [a]. Deeper
-// nesting repeats the last.
+// nesting repeats the last. Each level is what it counts in and the marks
+// around its number, which the PDF's label and Word's numbering both read.
+#let numbering-levels = (
+  (format: "decimal", suffix: "."),
+  (format: "lower-letter", suffix: "."),
+  (format: "decimal", prefix: "(", suffix: ")"),
+  (format: "lower-letter", prefix: "(", suffix: ")"),
+  (format: "decimal", underline: true),
+  (format: "lower-letter", underline: true),
+  (format: "decimal", prefix: "[", suffix: "]"),
+  (format: "lower-letter", prefix: "[", suffix: "]"),
+)
+
+// A level as `numbering` takes it: a pattern, or a function where the number
+// is underlined and the marks around it are not.
+#let level-numbering(level) = {
+  let pattern = if level.format == "decimal" { "1" } else { "a" }
+  let prefix = level.at("prefix", default: "")
+  let suffix = level.at("suffix", default: "")
+  if level.at("underline", default: false) {
+    n => [#prefix#underline(numbering(pattern, n))#suffix]
+  } else {
+    prefix + pattern + suffix
+  }
+}
+
 #let paragraph-config = (
   counter-prefix: "par-counter-",
-  numbering-formats: (
-    "1.",
-    "a.",
-    "(1)",
-    "(a)",
-    n => underline(numbering("1", n)),
-    n => underline(numbering("a", n)),
-    "[1]",
-    "[a]",
-  ),
+  levels: numbering-levels,
+  numbering-formats: numbering-levels.map(level-numbering),
 )
 
 // DAF (Headquarters) memo body: first-line indent for unnumbered paragraphs; nested
