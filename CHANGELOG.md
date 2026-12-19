@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **`usaf_memo@0.4.3` numbers paragraphs as AFH 33-337 does to the eighth level, and starts a continuation page four lines below its page number.** A sixth-level paragraph takes an underlined letter, where it took an underlined number. A seventh reads `[1]` and an eighth `[a]`, where a memorandum nested past the sixth level failed to compile; a deeper one repeats `[a]`. A continuation page's first line sits on the fourth line below the page number, where it sat at the one-inch margin, half an inch below the number, so each continuation page holds a line or two less and a long memorandum can break its pages earlier. In a Word export the first nine levels count in Word's own numbering, which has nine, and a deeper paragraph keeps its label as text. Documents pinned to `usaf_memo@0.4` take the new version: a one-page memorandum with no paragraph past the fifth level prints as before.
+
 ## v0.49.0 - 2026-12-17
 
 - **`usaf_memo@0.4.2` indorsements take attachments, a `cc:` and a role.** Attachments and courtesy copies print below the endorser's signature block. Role sets the decision wording: coordinating prints Concur/Nonconcur and approving prints Approve/Disapprove. Left blank, the last indorsement approves and earlier ones coordinate, as before. The card is now titled Indorsement, and Memo For's help explains IN TURN. Documents pinned to `usaf_memo@0.4` take the new version and print as before.
