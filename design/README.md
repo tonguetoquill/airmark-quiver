@@ -362,6 +362,12 @@ its first line four lines below the page number.
 node design/usaf_memo/render_fixture.mjs design/usaf_memo/fixtures/levels.md /tmp/levels.png 2026-12-19
 ```
 
+`body_blocks.md` is a `usaf_memo@0.4.4` memorandum with a display equation and a code block between paragraphs and inside a bullet. Neither takes a number or letter, and those in the bullet hang under its text.
+
+```sh
+node design/usaf_memo/render_fixture.mjs design/usaf_memo/fixtures/body_blocks.md /tmp/body_blocks.png 2026-12-23
+```
+
 `check_signature_company.mjs` sweeps `usaf_memo@0.4.0` bodies across two pages of lengths, ending on paragraphs, tables, bullets and a block quote, with one and four signers and with an indorsement. It fails when a signature block is alone on its page or a render does not converge.
 
 ```sh
