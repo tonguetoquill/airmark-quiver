@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **The Rebuttal and Appointment Letter templates show their writing guidance.** It sat in Markdown comments, which a document drops when it is read, so nobody saw it. It is now in each template's Editor tips. The pages print as before.
+
 ## v0.50.0 - 2026-12-22
 
 - **An official Air Force biography quill is added.** `usaf_biography@0.0.1` typesets the AFH 33-337 official biography in Liberation Sans, the Arial-metric face. Every page carries the official biography banner and footer rule. The identification line prints in bold blue capitals at 13 points on the left margin, section headings are 11 points, and the body is 9 points on a 12.6-point line, all inside a one-inch margin. Status chooses the page: an officer or enlisted biography prints a rank and ASSIGNMENTS, and a civilian biography prints no rank and CAREER CHRONOLOGY. Joint assignments print only for an officer. Effective dates of promotion print only for an officer or an enlisted member, in Associated Press style, and the Chief Master Sergeant of the Air Force uses the singular heading. A section with nothing filled in does not print. The official photograph is an image field: a PNG or JPEG fills a 3.2 by 4 inch frame flush with the right margin and level with the first line of the narrative, and the text wraps beside it. With no picture attached the frame prints as a blank hairline box for public affairs to fill, or leaves the text at full width when turned off. The USAF Official Biography template pins `@0.0`. The quill is a `0.0.x` draft, packed only with `--drafts`. Contributed by [@nickmarshall3258](https://github.com/nickmarshall3258).
