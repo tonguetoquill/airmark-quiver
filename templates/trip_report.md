@@ -20,14 +20,6 @@ additional:
     - Meeting minutes, 6 November 2026
 ~~~
 
-<!-----------------------------------------------------
-AFH 33-337, 27 May 2015, p. 186.
-Each label leads its paragraph, followed by a colon:
-purpose, travelers, itinerary, discussion, and
-conclusions or recommendations. The memorandum numbers
-the paragraphs.
------------------------------------------------------->
-
 PURPOSE: State why you went. Name the trip in a sentence.
 
 TRAVELER(S): Rank, first name or initial, and surname. Add the position title when the travelers come from different offices.
