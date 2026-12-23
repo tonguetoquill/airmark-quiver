@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **The Rebuttal and Appointment Letter templates show their writing guidance.** It sat in Markdown comments, which a document drops when it is read, so nobody saw it. It is now in each template's Editor tips. The pages print as before.
+- **The Rebuttal and Appointment Letter templates show their writing guidance.** It sat in Markdown comments, which a document drops when it is read, so nobody saw it. It is now in each template's Editor tips. The Formal Trip Report and USAF Personal Letter templates lose the same kind of comment, which repeated their sample text and field help. The pages print as before.
 
 ## v0.50.0 - 2026-12-22
 
