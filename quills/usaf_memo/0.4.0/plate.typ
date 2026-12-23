@@ -1,5 +1,5 @@
 #import "@local/quillmark-helper:0.2.0" as qm
-#import "@local/tonguetoquill-usaf-memo:5.2.0": (
+#import "@local/tonguetoquill-usaf-memo:5.3.2": (
   backmatter, date-pattern, frontmatter, indorsement, mainmatter,
 )
 
@@ -189,14 +189,14 @@
   ..if additional.attachments.len() > 0 { (attachments: additional.attachments) },
 )
 
-// The action line's wording follows the indorsement's place in the chain, not
-// an endorser's choice: the last indorsement is the approval authority and
-// reads Approve / Disapprove, every one before it is a coordinating official
-// and reads Concur / Nonconcur. Only this loop can see whether an indorsement
-// is the last one, so the position is resolved here and passed down. Cards of
-// other kinds may interleave, so the last indorsement is the last card *of
-// this kind*, not the last card. `-1` never matches a real index, which is the
-// wanted result when there are no indorsements at all.
+// The action line's wording follows the card's `role`, or with none, the
+// indorsement's place in the chain: the last indorsement is the approval
+// authority and reads Approve / Disapprove, every one before it is a
+// coordinating official and reads Concur / Nonconcur. Only this loop can see
+// whether an indorsement is the last one, so the position is resolved here and
+// passed down. Cards of other kinds may interleave, so the last indorsement is
+// the last card *of this kind*, not the last card. `-1` never matches a real
+// index, which is the wanted result when there are no indorsements at all.
 // Parenthesized so the method chain can span lines: in markup, a `#let` whose
 // expression ends at a line break stops there, and the next line's leading
 // `.at(…)` would be read as text.
@@ -224,6 +224,7 @@
     // `qm.ink` reads the card's own address, so a per-card call yields a per-card region
     // even though every iteration shares one `card` loop variable, and it
     // returns `none` for a blank date — the fill-in case below.
+    let role = card.additional.role
     let resolved_date = qm.ink(
       card.addressing,
       "date",
@@ -256,7 +257,15 @@
         date_slot("Ind_" + str(i) + "_Date", card.addressing.at("$path") + "date")
       },
       ..if card.additional.action != "" { (action: card.additional.action) },
-      approval-authority: i == last_indorsement_index,
+      approval-authority: if role == "approving" {
+        true
+      } else if role == "coordinating" {
+        false
+      } else {
+        i == last_indorsement_index
+      },
+      ..if card.additional.attachments.len() > 0 { (attachments: card.additional.attachments) },
+      ..if lines(card.additional.cc).len() > 0 { (cc: lines(card.additional.cc)) },
       body_content,
     )
   }

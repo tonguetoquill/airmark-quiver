@@ -1,5 +1,5 @@
 ~~~card-yaml
-$quill: usaf_memo@0.4.4
+$quill: usaf_memo@0.4.0
 $kind: main
 addressing:
   memo_for: 123 OG/CC

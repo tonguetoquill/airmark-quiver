@@ -1,5 +1,5 @@
 {
-  "quills/usaf_memo/0.4.4/packages/tonguetoquill-usaf-memo": {
+  "quills/usaf_memo/0.4.0/packages/tonguetoquill-usaf-memo": {
     "repository": "https://github.com/tonguetoquill/typst-usaf-memo",
     "commit": "c37885d2bdc8d94d3ef7e924376336f8ca290903",
     "sha256": "49d67f4b4dcf5501f06faa35d073e4a512f0b8104ea0a0c491924465f612c0e4"
