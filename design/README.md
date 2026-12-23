@@ -344,7 +344,7 @@ lines start page 2 above the signature block.
 node design/usaf_memo/render_fixture.mjs design/usaf_memo/fixtures/signers_4.md /tmp/s4.png 2026-10-15
 ```
 
-`indorsement_extras.md` is a `usaf_memo@0.4.2` memorandum with a coordinating
+`indorsement_extras.md` is a `usaf_memo@0.4.0` memorandum with a coordinating
 indorsement that adds an attachment and a `cc:`. The helper renders each fixture
 against the version its `$quill` names.
 
@@ -352,7 +352,7 @@ against the version its `$quill` names.
 node design/usaf_memo/render_fixture.mjs design/usaf_memo/fixtures/indorsement_extras.md /tmp/indorsement_extras.png
 ```
 
-`levels.md` is a `usaf_memo@0.4.3` memorandum that nests one paragraph through
+`levels.md` is a `usaf_memo@0.4.0` memorandum that nests one paragraph through
 all eight levels AFH 33-337 names, with subparagraphs under `b.` and under a
 two-digit paragraph, whose text starts at another place than under `a.` and
 under a one-digit one. It runs to four pages, so each continuation page shows
@@ -360,6 +360,12 @@ its first line four lines below the page number.
 
 ```sh
 node design/usaf_memo/render_fixture.mjs design/usaf_memo/fixtures/levels.md /tmp/levels.png 2026-12-19
+```
+
+`body_blocks.md` is a `usaf_memo@0.4.0` memorandum with a display equation and a code block between paragraphs and inside a bullet. Neither takes a number or letter, and those in the bullet hang under its text.
+
+```sh
+node design/usaf_memo/render_fixture.mjs design/usaf_memo/fixtures/body_blocks.md /tmp/body_blocks.png 2026-12-23
 ```
 
 `check_signature_company.mjs` sweeps `usaf_memo@0.4.0` bodies across two pages of lengths, ending on paragraphs, tables, bullets and a block quote, with one and four signers and with an indorsement. It fails when a signature block is alone on its page or a render does not converge.

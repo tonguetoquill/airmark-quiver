@@ -37,7 +37,7 @@ schema:
               123 MSG/CC
 
               123 MDG/CC
-            description: "Each recipient's office symbol, one per line. To address a person, add their rank and name in parentheses, for example 'ORG/SYMBOL (LT COL JANE DOE)'. For a long list, enter 'SEE DISTRIBUTION' and list everyone under Distribution."
+            description: "Each recipient's office symbol, one per line. To address a person, add their rank and name in parentheses, for example 'ORG/SYMBOL (LT COL JANE DOE)'. For a long list, enter 'SEE DISTRIBUTION' and list everyone under Distribution. To send the memo to these offices one at a time, end the list with a line reading IN TURN. Each office then strikes through its office symbol and adds its initials, the date and Concur or Nonconcur."
 
           memo_from:
             type: richtext
@@ -222,7 +222,7 @@ schema:
             description: "Body text size in points. The standard is 12."
 
   indorsement:
-    title: Routing indorsement
+    title: Indorsement
     description: "A reply to the memo, or a forward to the next office. Indorsements are numbered in order: 1st Ind, 2d Ind, and so on."
     seed:
       addressing:
@@ -299,4 +299,29 @@ schema:
             default: ""
             ui:
               compact: true
-            description: "The endorser's decision. The last indorsement prints Approve/Disapprove and earlier ones print Concur/Nonconcur, with the choice underlined. Choose undecided to mark it by hand, or leave blank to omit."
+            description: "The endorser's decision, printed as Approve/Disapprove or Concur/Nonconcur as Role sets, with the choice underlined. Choose undecided to mark it by hand, or leave blank to omit."
+
+          role:
+            type: enum
+            values:
+              - coordinating
+              - approving
+            default: ""
+            ui:
+              compact: true
+            description: "Coordinating prints Concur/Nonconcur and approving prints Approve/Disapprove. Leave blank to go by position: the last indorsement approves and earlier ones coordinate. Choose coordinating when more offices will add indorsements after this one."
+
+          attachments:
+            type: array
+            items:
+              type: richtext
+            default: []
+            example:
+              - 123 OG File Plan Review Results, 21 October 2026
+            description: "Attachments the endorser adds, in the order the indorsement mentions them. Describe each briefly and include its date. They're listed below the signature block."
+
+          cc:
+            type: richtext
+            shape: lines
+            default: ""
+            description: Offices or people receiving a courtesy copy of this indorsement, one per line.

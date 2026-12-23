@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **`usaf_memo@0.4.2` and `@0.4.3` fold into `usaf_memo@0.4.0` and `@0.4.1`.** Both versions now carry what the two added: attachments, a `cc:` and a role on indorsements, numbering to the eighth level, and continuation pages that start four lines below the page number. The two patch directories are gone. A document naming `usaf_memo@0.4`, `@0.4.0` or `@0.4.1` opens, and one naming `@0.4.2` or `@0.4.3` does not resolve: change its `$quill` to `usaf_memo@0.4`. A document naming `@0.4.0` or `@0.4.1` can break its pages earlier than before.
+
+- **`usaf_memo@0.4.0` and `@0.4.1` print a display equation or code block without a paragraph number.** Each took a number or letter of its own on the line above it, which moved the numbers of the paragraphs after it. It now prints unnumbered between them, and under its subparagraph's text inside a bullet.
+
 - **The Rebuttal and Appointment Letter templates show their writing guidance.** It sat in Markdown comments, which a document drops when it is read, so nobody saw it. It is now in each template's Editor tips. The Formal Trip Report and USAF Personal Letter templates lose the same kind of comment, which repeated their sample text and field help. The pages print as before.
 
 ## v0.50.0 - 2026-12-22

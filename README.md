@@ -11,10 +11,8 @@ Quillmark is pre-1.0. Its [stability statement](https://github.com/birdorbs/quil
 
 | Quill                | Version | Description                                                                      |
 |----------------------|---------|----------------------------------------------------------------------------------|
-| `usaf_memo`          | 0.4.3   | USAF / DAF Official Memorandum (AFH 33-337), with up to four signers             |
-| `usaf_memo`          | 0.4.2   | Previous release, retained so documents pinned to `@0.4.2` keep resolving        |
-| `usaf_memo`          | 0.4.1   | Previous release, retained so documents pinned to `@0.4.1` keep resolving        |
-| `usaf_memo`          | 0.4.0   | Previous release, retained so documents pinned to `@0.4.0` keep resolving        |
+| `usaf_memo`          | 0.4.1   | USAF / DAF Official Memorandum (AFH 33-337), with up to four signers             |
+| `usaf_memo`          | 0.4.0   | The same quill as 0.4.1, retained so documents pinned to `@0.4.0` keep resolving |
 | `usaf_memo`          | 0.3.0   | Previous release, retained so documents pinned to `@0.3` keep resolving          |
 | `usaf_memo`          | 0.2.0   | Previous release, retained so documents pinned to `@0.2` keep resolving          |
 | `usaf_letter`        | 0.1.0   | USAF / DAF Personal Letter (AFH 33-337)                                          |
@@ -216,6 +214,16 @@ reviewed by downloading the artifact and serving the directory with any static
 server, or with `npx quillmark serve <dir>/quiver`, which serves the packed
 quills in the CLI's own app. The app does not open the templates; `npm test` is
 what gates them.
+
+### A package another repository owns
+
+`usaf_memo`'s Typst package is edited in [`typst-usaf-memo`](https://github.com/tonguetoquill/typst-usaf-memo), and from `0.4.0` the quill carries a copy of a commit there. [`mirrors.json`](mirrors.json) records the commit and a hash of the copy, and `npm test` fails when the copy is edited here or a newer version carries a package with no record. To take a new package version, point the quill's plate at it and mirror over the copy, in a new quill version where documents would open or print differently in a way their authors did not ask for:
+
+```bash
+node scripts/mirror.mjs quills/usaf_memo/<x.y.z>/packages/tonguetoquill-usaf-memo
+```
+
+It copies `main` unless a branch, tag or full commit follows the path.
 
 `main` is deployed to GitHub Pages by `.github/workflows/studio.yml`, which runs
 that same command and keeps the deploy here: nothing outside this repository

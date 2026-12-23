@@ -4,7 +4,8 @@
 // - an example that renders with a warning;
 // - templates/templates.json naming no publisher, an entry missing a field,
 //   a repeated id or file, a template file no entry names, and a template that
-//   fails to render or renders with a warning.
+//   fails to render or renders with a warning;
+// - a package mirrors.json records whose copy was edited here.
 // A `typst::pdf_ua` warning does not fail: the render exports a tagged PDF that
 // makes no PDF/UA-1 claim.
 // Each also renders to Word where its quill does. A `docx::` warning fails unless
@@ -18,6 +19,8 @@ import { fileURLToPath } from "node:url";
 
 import { Engine, init } from "@quillmark/wasm";
 import { fromDir } from "@quillmark/quiver/node";
+
+import { mirrorFailures } from "./mirror.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const templatesDir = join(repoRoot, "templates");
@@ -43,6 +46,8 @@ const WORD_KNOWN = {};
 
 const failures = [];
 const fail = (what, message) => failures.push(`${what}: ${message}`);
+
+for (const [path, message] of mirrorFailures()) fail(path, message);
 
 const { Document } = await init();
 const quiver = await fromDir(repoRoot);
