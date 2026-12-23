@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- **`usaf_memo@0.4.1`, `@0.4.2` and `@0.4.3` fold into `usaf_memo@0.4.0`.** Version 0.4.0 now carries what they added: attachments, a `cc:` and a role on indorsements, numbering to the eighth level, and continuation pages that start four lines below the page number. The three patch directories are gone. A document naming `usaf_memo@0.4` or `@0.4.0` opens, and one naming `@0.4.1`, `@0.4.2` or `@0.4.3` does not resolve: change its `$quill` to `usaf_memo@0.4`. A document naming `@0.4.0` can break its pages earlier than before.
+- **`usaf_memo@0.4.2` and `@0.4.3` fold into `usaf_memo@0.4.0` and `@0.4.1`.** Both versions now carry what the two added: attachments, a `cc:` and a role on indorsements, numbering to the eighth level, and continuation pages that start four lines below the page number. The two patch directories are gone. A document naming `usaf_memo@0.4`, `@0.4.0` or `@0.4.1` opens, and one naming `@0.4.2` or `@0.4.3` does not resolve: change its `$quill` to `usaf_memo@0.4`. A document naming `@0.4.0` or `@0.4.1` can break its pages earlier than before.
 
-- **`usaf_memo@0.4.0` prints a display equation or code block without a paragraph number.** Each took a number or letter of its own on the line above it, which moved the numbers of the paragraphs after it. It now prints unnumbered between them, and under its subparagraph's text inside a bullet.
+- **`usaf_memo@0.4.0` and `@0.4.1` print a display equation or code block without a paragraph number.** Each took a number or letter of its own on the line above it, which moved the numbers of the paragraphs after it. It now prints unnumbered between them, and under its subparagraph's text inside a bullet.
 
 ## v0.50.0 - 2026-12-22
 
