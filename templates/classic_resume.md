@@ -1,5 +1,5 @@
 ~~~yaml
-$quill: classic_resume@0.2
+$quill: classic_resume@0.3
 name: Philip J. Fry
 contacts:
   - fry@planetexpress.example
@@ -11,7 +11,7 @@ font_size: 11.5
 margin: 0.5
 ~~~
 
-# summary ::
+# summary :: Summary
 
 Delivery boy with a thousand years of experience, most of it frozen. Brings 20th-century know-how to 31st-century problems and has saved Earth more than once. Wants to keep delivering anywhere, ideally with fewer space bees.
 
@@ -26,7 +26,7 @@ items:
   - Food Handler's Permit, New York
 ~~~
 
-# skills ::
+# skills :: Skills
 
 ~~~yaml
 columns: 2
@@ -65,7 +65,7 @@ jobs:
     details: "- Delivered pizza across New York City until a prank order to Applied Cryogenics ran 1,000 years late."
 ~~~
 
-# education ::
+# education :: Education
 
 ~~~yaml
 schools:

@@ -1,5 +1,5 @@
 ~~~yaml
-$quill: classic_resume@0.2.0
+$quill: classic_resume@0.3.0
 name: John Doe
 contacts:
   - john.doe@example.com
@@ -23,7 +23,7 @@ items:
 - GIAC Machine Learning Engineer (GMLE)
 ~~~
 
-# skills ::
+# skills :: Skills
 
 ~~~yaml
 columns: 2
@@ -38,7 +38,7 @@ skills:
   items: AWS EC2/S3, Helm, Docker, Serverless
 ~~~
 
-# experience ::
+# experience :: Work Experience
 
 ~~~yaml
 jobs:
@@ -75,7 +75,7 @@ jobs:
     - Awarded the Raynor's Star and Mar Sara Defense Medal for meritorious service against the Swarm.
 ~~~
 
-# education ::
+# education :: Education
 
 ~~~yaml
 schools:
@@ -119,7 +119,7 @@ entries:
     - Took first place against rival Army, Navy, and Coast Guard service academy teams.
 ~~~
 
-# projects ::
+# projects :: Projects
 
 ~~~yaml
 projects:

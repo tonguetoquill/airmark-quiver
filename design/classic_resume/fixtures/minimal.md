@@ -1,5 +1,5 @@
 ~~~yaml
-$quill: classic_resume@0.2.0
+$quill: classic_resume@0.3.0
 name: Jane Q. Roe
 contacts:
   - Portland, OR
@@ -35,7 +35,7 @@ jobs:
 - company: Winner, Regional CCDC
 ~~~
 
-# certifications ::
+# certifications :: Certifications
 
 ~~~yaml
 columns: 3
@@ -45,7 +45,7 @@ items:
 - CISSP, *lapsed*
 ~~~
 
-# projects ::
+# projects :: Projects
 
 ~~~yaml
 projects:

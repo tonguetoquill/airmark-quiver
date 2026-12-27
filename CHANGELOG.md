@@ -6,7 +6,9 @@
 
 - **The templates are in Quillmark's new file form.** A title and each card stand on a `#` line, `# document :: Talking Paper` or `# experience :: Experience`, over a `~~~yaml` block of fields. A host on Quillmark 0.155 or older cannot read a titled one. Every template prints as before. The USAF Memo's Editor tip on indorsements names the editor's # Indorsement button, where it named Add Card.
 
-- **A blank section heading in `classic_resume@0.1.0` and `@0.2.0` prints the section's usual one.** Quillmark prints a kind's default for a blank title, so a heading left blank to hide it comes back as Summary, Skills and so on. The field help says so, where it said a blank heading was left out.
+- **The field help on `classic_resume@0.1.0` and `@0.2.0` says that a blank section heading prints the usual one.** It said a blank heading was left out, which holds up to Quillmark 0.154 and in `@0.3.0`.
+
+- **`classic_resume@0.3.0` prints no heading over a section whose heading is blank.** In `@0.1.0` and `@0.2.0` a blank heading hides it only up to Quillmark 0.154: 0.155 prints the usual one, such as Summary, in its place. A new section still starts with its usual heading. A section that carries no heading at all prints none, where `@0.2.0` printed the usual one, so write the heading in when moving a resume to `@0.3`. The Classic Resume template pins `@0.3` and prints as before.
 
 - **`cyber_career_plan@0.1.0` keeps its spacing on Quillmark 0.154 and later.** Those releases print a blank name and three spaces the chart had set as nothing, which moved the page down and widened the record's rows until one could wrap. The chart prints as it did. Its Word export warns `docx::font_weight_flattened`, since Word holds a regular and a bold of its face and the chart uses weights between.
 

@@ -27,7 +27,8 @@ Quillmark is pre-1.0. Its [stability statement](https://github.com/birdorbs/quil
 | `daf1206`            | 0.1.0   | DAF Form 1206 — Nomination for Award                                             |
 | `daf4392`            | 0.1.0   | DAF Form 4392 — Pre-Departure Safety Briefing (Page 2)                           |
 | `afmc_moa`           | 0.0.1   | DoD Memorandum of Agreement (DoDI 4000.19)                                       |
-| `classic_resume`     | 0.2.0   | Classic single-page resume                                                       |
+| `classic_resume`     | 0.3.0   | Classic single-page resume                                                       |
+| `classic_resume`     | 0.2.0   | Previous release, retained so documents pinned to `@0.2` keep resolving          |
 | `classic_resume`     | 0.1.0   | Previous release, retained so documents pinned to `@0.1` keep resolving          |
 | `cyber_career_plan`  | 0.1.0   | 17X Cyber Operations Officer career plan: current assignment, vectors and record |
 | `usace_report`       | 0.0.1   | USACE technical memorandum, report (MMR, MRR, EDR, DDR, Feasibility Study, Phase 1A) or report appendix (Portland District ENC; draft) |
