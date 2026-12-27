@@ -9,6 +9,7 @@ contacts:
 
 ~~~
 $kind: experience
+title: Work Experience
 jobs:
 - company: Northwind Analytics
   dates: 2021 – Present

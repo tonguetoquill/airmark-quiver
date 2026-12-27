@@ -41,6 +41,7 @@ jobs:
 
 ~~~
 $kind: certifications
+title: Certifications
 columns: 3
 items:
 - GCIA
@@ -50,6 +51,7 @@ items:
 
 ~~~
 $kind: projects
+title: Projects
 projects:
 - name: Internal detection corpus
   details: |

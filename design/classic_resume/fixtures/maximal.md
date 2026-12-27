@@ -26,6 +26,7 @@ items:
 
 ~~~
 $kind: skills
+title: Skills
 columns: 2
 skills:
 - label: Programming
@@ -40,6 +41,7 @@ skills:
 
 ~~~
 $kind: experience
+title: Work Experience
 jobs:
 - company: Templar Archives Research Division
   dates: August 2024 – Present
@@ -76,6 +78,7 @@ jobs:
 
 ~~~
 $kind: education
+title: Education
 schools:
 - school: Carnegie Mellon University
   dates: December 2025
@@ -119,6 +122,7 @@ entries:
 
 ~~~
 $kind: projects
+title: Projects
 projects:
 - name: TongueToQuill
   link: https://www.tonguetoquill.com
