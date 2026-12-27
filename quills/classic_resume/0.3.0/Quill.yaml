@@ -89,7 +89,6 @@ schema:
       example: Experience
       description: &title_description "The section heading. Leave blank to omit it."
     description: "Your jobs, most recent first."
-    body:
     seed:
       $title: Work Experience
       jobs:
@@ -152,7 +151,6 @@ schema:
       example: Education
       description: *title_description
     description: "Your schools, most recent first."
-    body:
     seed:
       $title: Education
       schools:
@@ -193,7 +191,6 @@ schema:
       example: Skills
       description: *title_description
     description: "Your skills, in labeled groups."
-    body:
     seed:
       $title: Skills
       skills:
@@ -236,7 +233,6 @@ schema:
       example: Projects
       description: *title_description
     description: "Your projects, each with an optional link."
-    body:
     seed:
       $title: Projects
       projects:
@@ -272,7 +268,6 @@ schema:
       example: Certifications
       description: *title_description
     description: "A short list in columns. Rename it for awards, languages, clearances, or similar."
-    body:
     seed:
       $title: Certifications
       items:
