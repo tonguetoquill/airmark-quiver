@@ -2,13 +2,14 @@ quill:
   name: usaf_memo
   version: 0.2.0
   backend: typst
+  requires: ">=0.156"
   description: U.S. Air Force and Space Force Official Memorandum
 
 typst:
   plate_file: plate.typ
 
 schema:
-  main:
+  document:
     description: Top-level body paragraphs are numbered and nested bullets lettered automatically; do not number them by hand.
     body:
       example: |-

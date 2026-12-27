@@ -1,7 +1,7 @@
-~~~
+# document :: Bullet Background Paper
+
+~~~yaml
 $quill: usaf_paper@0.1
-$kind: main
-title: Bullet Background Paper
 subject: Personnel Records Migration
 contact: SSgt Hines-Davis
 office_symbol: SOC/ES

@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: usaf_memo@0.4
-$kind: main
 addressing:
   memo_for: ORG/SYM
   memo_from: ORG/SYMBOL

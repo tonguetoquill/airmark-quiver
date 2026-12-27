@@ -1,4 +1,4 @@
-~~~
+~~~yaml
 $quill: army_memo@0.1
 addressing:
   memo_for:

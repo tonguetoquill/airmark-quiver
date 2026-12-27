@@ -2,13 +2,14 @@ quill:
   name: usaf_memo
   version: 0.4.0
   backend: typst
+  requires: ">=0.156"
   description: U.S. Air Force and Space Force Official Memorandum
 
 typst:
   plate_file: plate.typ
 
 schema:
-  main:
+  document:
     description: "Write the body as plain paragraphs. They're numbered for you, and bullets become lettered subparagraphs. Use a block quote for lines that shouldn't be numbered, like a list of names."
     body:
       example: |-

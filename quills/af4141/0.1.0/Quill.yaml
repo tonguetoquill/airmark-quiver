@@ -2,13 +2,14 @@ quill:
   name: af4141
   version: 0.1.0
   backend: typst
+  requires: ">=0.156"
   description: "AF Form 4141 — Individual's Record of Duties and Experience, Ground Environment Personnel"
 
 typst:
   plate_file: plate.typ
 
 schema:
-  main:
+  document:
     fields:
       name:
         type: text

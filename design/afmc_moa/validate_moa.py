@@ -27,36 +27,34 @@ from collections import defaultdict
 import pymupdf as fitz
 import yaml
 
-# A Quillmark document is a sequence of `~~~`-fenced card-yaml blocks, each
-# followed by that card's markdown body. The first block is the root card
-# (`$quill` + `$kind: main`); the rest are `$kind: <kind>` section cards.
-CARD_FENCE_RE = re.compile(r"^~~~\n(.*?)\n~~~\n?", re.MULTILINE | re.DOTALL)
+# Each card opens on a `# <kind> :: <title>` line, optional on the document
+# card. Under it stand its `~~~yaml` block of fields and its Markdown body.
+CARD_LINE_RE = re.compile(r"^# ([a-z][a-z0-9_]*) ::(?: (.*))?$", re.MULTILINE)
+FIELDS_RE = re.compile(r"\s*^~~~yaml\n(.*?)\n~~~$", re.MULTILINE | re.DOTALL)
 
 
 def load_fixture(fixture_path):
     text = open(fixture_path, encoding="utf-8").read()
 
-    blocks = []
-    for m in CARD_FENCE_RE.finditer(text):
-        fields = yaml.safe_load(m.group(1)) or {}
-        body_start = m.end()
-        next_m = CARD_FENCE_RE.search(text, body_start)
-        body = text[body_start : next_m.start() if next_m else len(text)]
-        blocks.append((fields, body.strip()))
+    # `split` answers the text above the first card line, then a kind, a title
+    # and the text below it for each.
+    head, *rest = CARD_LINE_RE.split(text)
+    parts = [("document", None, head)] if head.strip() else []
+    parts += zip(rest[::3], rest[1::3], rest[2::3])
 
-    if not blocks:
-        raise SystemExit(f"{fixture_path}: no `~~~` card blocks found")
+    cards = []
+    for kind, title, source in parts:
+        m = FIELDS_RE.match(source)
+        fields = (yaml.safe_load(m.group(1)) if m else None) or {}
+        data = {k: v for k, v in fields.items() if not k.startswith("$")}
+        if title:
+            data["title"] = title
+        cards.append((kind, data, source[m.end() if m else 0 :].strip()))
 
-    root_fields, body = blocks[0]
-    if root_fields.get("$kind") != "main":
-        raise SystemExit(f"{fixture_path}: first card must be `$kind: main`")
-
-    data = {k: v for k, v in root_fields.items() if not k.startswith("$")}
-    cards = [
-        (fields.get("$kind"), {k: v for k, v in fields.items() if not k.startswith("$")}, card_body)
-        for fields, card_body in blocks[1:]
-    ]
-    return data, body, cards
+    if not cards or cards[0][0] != "document":
+        raise SystemExit(f"{fixture_path}: the document card must come first")
+    _, data, body = cards[0]
+    return data, body, cards[1:]
 
 
 def extract_text(pdf_path):
@@ -121,7 +119,7 @@ def validate(fixture_path, pdf_path):
     # on "ATTACHMENT <letter>" markers before checking chain contiguity —
     # otherwise attachments' restarted "1." would look like a numbering gap
     # in the main body's sequence.
-    # The main card declares no `body:`, so it takes no prose: every standard section is its
+    # The document card declares no `body:`, so it takes no prose: every standard section is its
     # own card, spliced into the body by the plate. So check each section
     # card's text made it into the render, rather than the (always empty)
     # root-card body.

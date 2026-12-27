@@ -1,14 +1,14 @@
-~~~
+~~~yaml
 $quill: classic_resume@0.2.0
-$kind: main
 name: Pat Doe
 contacts:
   - pat.doe@example.org
   - Ann Arbor, MI
 ~~~
 
-~~~
-$kind: experience
+# experience ::
+
+~~~yaml
 jobs:
 - company: Northwind Analytics
   dates: 2021 – Present
@@ -18,9 +18,9 @@ jobs:
     - Built the evaluation harness the team still runs.
 ~~~
 
-~~~
-$kind: other
-title: Publications
+# other :: Publications
+
+~~~yaml
 entries:
 - heading: Peer-reviewed publications
   details: |
@@ -90,9 +90,9 @@ entries:
     - Doe, P., and R. Roe (2015). A study of thing number 64, and what came of it. *Journal of Things* 30(2), 1–20.
 ~~~
 
-~~~
-$kind: certifications
-title: Awards
+# certifications :: Awards
+
+~~~yaml
 items:
 - Best Paper, Conference on Things 2023
 ~~~

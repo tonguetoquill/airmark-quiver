@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: usace_report@0.0
-$kind: main
 $ext:
   editor:
     tips:

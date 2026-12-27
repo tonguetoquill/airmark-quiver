@@ -1,7 +1,7 @@
-~~~
+# document :: Point Paper
+
+~~~yaml
 $quill: usaf_paper@0.1
-$kind: main
-title: Point Paper
 subject: Consolidating Squadron Vehicle Maintenance, Fuel Accountability, and Driver Training Under One Flight
 contact: TSgt Okafor
 office_symbol: 123 LRS/LGRV

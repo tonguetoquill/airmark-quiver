@@ -2,13 +2,14 @@ quill:
   name: daf4392
   version: 0.1.0
   backend: typst
+  requires: ">=0.156"
   description: "DAF Form 4392 - Pre-Departure Safety Briefing (Page 2)"
 
 typst:
   plate_file: plate.typ
 
 schema:
-  main:
+  document:
     fields:
       transportation_mode:
         type: enum

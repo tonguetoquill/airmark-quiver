@@ -2,7 +2,7 @@ quill:
   name: usaf_biography
   version: 0.0.1
   backend: typst
-  requires: ">=0.149"
+  requires: ">=0.156"
   description: "Official U.S. Air Force biography (AFH 33-337)"
 
 typst:
@@ -12,7 +12,7 @@ typst:
 # narrative with a photograph frame, then fixed sections. A section with
 # nothing filled in does not print, which is how the template says to delete it.
 schema:
-  main:
+  document:
     description: "Do not name family members anywhere, and leave a forward operating base off the page: name a main operating base, or a general area such as Southwest Asia. Sections follow the official biography, and a section with nothing in it does not print. A finished biography runs no more than two pages."
     fields:
       identification:

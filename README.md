@@ -63,9 +63,8 @@ const root = dirname(createRequire(import.meta.url).resolve('@airmark/quiver/pac
 const quiver = await fromDir(root);
 const engine = new Engine();
 
-const doc = Document.parse(`~~~
+const doc = Document.parse(`~~~yaml
 $quill: usaf_memo@0.4
-$kind: main
 addressing:
   memo_for: ORG/SYMBOL
   memo_from: |-

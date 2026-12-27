@@ -1,7 +1,7 @@
-~~~
+# document :: Talking Paper
+
+~~~yaml
 $quill: usaf_paper@0.1
-$kind: main
-title: Talking Paper
 subject: Exercise Planning Update
 contact: Maj Delgado
 office_symbol: 55 OG/OGX

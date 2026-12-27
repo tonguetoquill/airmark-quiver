@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: usaf_memo@0.4.0
-$kind: main
 addressing:
   memo_for: |-
     123 OG/CC
@@ -17,8 +16,9 @@ additional:
 
 Please review the attached checklist and return your findings.
 
-~~~
-$kind: indorsement
+# indorsement ::
+
+~~~yaml
 addressing:
   from: 123 OG/CC
   for: 123 CS/SCX

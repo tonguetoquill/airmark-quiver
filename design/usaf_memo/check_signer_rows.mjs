@@ -26,7 +26,7 @@ let bad = [], warn = [], n = 0;
 for (const count of [3, 4]) {
   const extra = names.slice(1, count).map(name => `    - signature_block: ${block(name)}`).join("\n");
   for (let k = 0; k <= 120; k++) {
-    const md = `~~~\n$quill: ${ref}\n$kind: main\naddressing:\n  memo_for: 123 OG/CC\n  memo_from: 123 CS/SCX\n  subject: Sweep\n  date: 2026-11-12\n  signature_block: ${block(names[0])}\nadditional:\n  additional_signers:\n${extra}\n~~~\n\n${lead(k)}\n\nNotional closing text ends the body.\n`;
+    const md = `~~~yaml\n$quill: ${ref}\naddressing:\n  memo_for: 123 OG/CC\n  memo_from: 123 CS/SCX\n  subject: Sweep\n  date: 2026-11-12\n  signature_block: ${block(names[0])}\nadditional:\n  additional_signers:\n${extra}\n~~~\n\n${lead(k)}\n\nNotional closing text ends the body.\n`;
     const r = await engine.render(quill, Document.parse(md), { format: "pdf" }, "2026-11-13");
     const id = `${count}-signers-${k}`;
     if ((r.warnings ?? []).some(w => /converge|stabilize/.test(w.message))) warn.push(id);

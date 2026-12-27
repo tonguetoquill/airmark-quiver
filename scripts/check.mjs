@@ -42,7 +42,10 @@ const WORD_TOLERATED = new Set([
   "docx::toc_frozen",
 ]);
 
-const WORD_KNOWN = {};
+const WORD_KNOWN = {
+  // The chart sets text in medium, semibold and extra bold, and Word holds a regular and a bold.
+  "cyber_career_plan@0.1.0 example": ["docx::font_weight_flattened"],
+};
 
 const failures = [];
 const fail = (what, message) => failures.push(`${what}: ${message}`);

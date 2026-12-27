@@ -2,13 +2,14 @@ quill:
   name: usaf_paper
   version: 0.1.1
   backend: typst
+  requires: ">=0.156"
   description: U.S. Air Force Paper
 
 typst:
   plate_file: plate.typ
 
 schema:
-  main:
+  document:
     description: "A heading prints in capitals, flush left. A bulleted list prints dashes, one more per level. A numbered list prints 1., a., (1), (a). Plain paragraphs print as written."
     body:
       example: |-

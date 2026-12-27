@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: usaf_biography@0.0.1
-$kind: main
 identification:
   status:
     value: enlisted

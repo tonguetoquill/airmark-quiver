@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: usaf_envelope@0.0.1
-$kind: main
 return:
   lines:
     - 123 exs/cc

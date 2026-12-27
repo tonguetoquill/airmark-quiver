@@ -2,6 +2,7 @@ quill:
   name: classic_resume
   version: 0.2.0
   backend: typst
+  requires: ">=0.156"
   description: Classic single-page resume
 
 typst:
@@ -11,10 +12,10 @@ typst:
 # heading, optional prose under it, and the rows that section holds. The rows
 # are the section's own, so an entry cannot land under the wrong heading.
 schema:
-  main:
+  document:
     description: "Your name and contact details go at the top. Add a card for each section, in the order you want them."
-    # Everything prints under a section heading, so main carries no body: a
-    # summary is a Summary card.
+    # Everything prints under a section heading, so the document card
+    # carries no body: a summary is a Summary card.
     ui:
       groups:
         identity: {}
@@ -69,8 +70,7 @@ schema:
 
 
   # Each kind opens with the heading it prints. Its `default:` is the usual one,
-  # so a new card shows the heading it will print, and an authored "" prints
-  # none.
+  # which a card with no heading of its own prints.
   summary:
     title: Summary
     description: "A few lines on who you are and the work you want next. Rename it for any section that's just text, such as an objective."
@@ -82,7 +82,7 @@ schema:
       title:
         type: richtext
         default: Summary
-        description: "The section heading. Leave blank to omit it; a summary at the top then sits right under your name."
+        description: "The section heading. Left blank, it prints Summary."
 
   experience:
     title: Experience
@@ -101,7 +101,7 @@ schema:
         type: richtext
         default: Work Experience
         example: Experience
-        description: &title_description "The section heading. Leave blank to omit it."
+        description: &title_description "The section heading. Left blank, the usual one prints."
       jobs:
         type: array
         items:

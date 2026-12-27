@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Every quill needs Quillmark 0.156, and calls its first card `document:`.** Each version's `Quill.yaml` declares `document:` under `schema:`, where it declared `main:`, and `requires: ">=0.156"`, so an older host refuses the quill by name. Released versions change in place, with no new version: a document saved on an earlier Quillmark opens and prints as before. An address in an error or a link reads `document.subject`, where it read `main.subject`. A save writes a newer storage version than 0.153 did, which a host on `@quillmark/wasm` 0.154 or older cannot open: upgrade every reader of a store before any writer.
+
+- **The templates are in Quillmark's new file form.** A title and each card stand on a `#` line, `# document :: Talking Paper` or `# experience :: Experience`, over a `~~~yaml` block of fields. A host on Quillmark 0.155 or older cannot read a titled one. Every template prints as before.
+
+- **A blank section heading in `classic_resume@0.1.0` and `@0.2.0` prints the section's usual one.** Quillmark prints a kind's default for a blank title, so a heading left blank to hide it comes back as Summary, Skills and so on. The field help says so, where it said a blank heading was left out.
+
+- **`cyber_career_plan@0.1.0` keeps its spacing on Quillmark 0.154 and later.** Those releases print a blank name and three spaces the chart had set as nothing, which moved the page down and widened the record's rows until one could wrap. The chart prints as it did. Its Word export warns `docx::font_weight_flattened`, since Word holds a regular and a bold of its face and the chart uses weights between.
+
 - **`usaf_memo@0.4.2` and `@0.4.3` fold into `usaf_memo@0.4.0` and `@0.4.1`.** Both versions now carry what the two added: attachments, a `cc:` and a role on indorsements, numbering to the eighth level, and continuation pages that start four lines below the page number. The two patch directories are gone. A document naming `usaf_memo@0.4`, `@0.4.0` or `@0.4.1` opens, and one naming `@0.4.2` or `@0.4.3` does not resolve: change its `$quill` to `usaf_memo@0.4`. A document naming `@0.4.0` or `@0.4.1` can break its pages earlier than before.
 
 - **`usaf_memo@0.4.0` and `@0.4.1` print a display equation or code block without a paragraph number.** Each took a number or letter of its own on the line above it, which moved the numbers of the paragraphs after it. It now prints unnumbered between them, and under its subparagraph's text inside a bullet.
