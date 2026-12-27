@@ -12,6 +12,8 @@
 
 - **`cyber_career_plan@0.1.0` keeps its spacing on Quillmark 0.154 and later.** Those releases print a blank name and three spaces the chart had set as nothing, which moved the page down and widened the record's rows until one could wrap. The chart prints as it did. Its Word export warns `docx::font_weight_flattened`, since Word holds a regular and a bold of its face and the chart uses weights between.
 
+- **The quiver checks against `@quillmark/wasm` 0.156.0, with the `quillmark` CLI 0.213.0 and `@quillmark/quiver` 0.45.0.** The deployed site runs on the same versions.
+
 - **`usaf_memo@0.4.2` and `@0.4.3` fold into `usaf_memo@0.4.0` and `@0.4.1`.** Both versions now carry what the two added: attachments, a `cc:` and a role on indorsements, numbering to the eighth level, and continuation pages that start four lines below the page number. The two patch directories are gone. A document naming `usaf_memo@0.4`, `@0.4.0` or `@0.4.1` opens, and one naming `@0.4.2` or `@0.4.3` does not resolve: change its `$quill` to `usaf_memo@0.4`. A document naming `@0.4.0` or `@0.4.1` can break its pages earlier than before.
 
 - **`usaf_memo@0.4.0` and `@0.4.1` print a display equation or code block without a paragraph number.** Each took a number or letter of its own on the line above it, which moved the numbers of the paragraphs after it. It now prints unnumbered between them, and under its subparagraph's text inside a bullet.
