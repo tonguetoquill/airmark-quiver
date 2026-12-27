@@ -1,7 +1,7 @@
 # document :: Talking Paper
 
 ~~~yaml
-$quill: usaf_paper@0.1
+$quill: usaf_paper@0.2
 subject: ""
 contact: TSgt Okafor
 office_symbol: 123 LRS/LGRV

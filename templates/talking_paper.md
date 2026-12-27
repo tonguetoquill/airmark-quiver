@@ -1,7 +1,7 @@
 # document :: Talking Paper
 
 ~~~yaml
-$quill: usaf_paper@0.1
+$quill: usaf_paper@0.2
 subject: Subject of the Paper
 contact: Rank Last
 office_symbol: ORG/SYMBOL

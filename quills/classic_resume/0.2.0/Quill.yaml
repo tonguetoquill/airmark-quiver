@@ -70,7 +70,8 @@ schema:
 
 
   # Each kind opens with the heading it prints. `seed:` gives a new card the usual
-  # one. Its `default:` is blank, since a blank title prints the default.
+  # one. `default:` never prints: it fills in the heading of a card stored by
+  # Quillmark 0.154 or older that never set one.
   summary:
     title: Summary
     description: "A few lines on who you are and the work you want next. Rename it for any section that's just text, such as an objective."
@@ -82,7 +83,7 @@ schema:
     fields:
       title:
         type: richtext
-        default: ""
+        default: Summary
         example: Summary
         description: "The section heading. Leave blank to omit it; a summary at the top then sits right under your name."
 
@@ -102,7 +103,7 @@ schema:
     fields:
       title:
         type: richtext
-        default: ""
+        default: Work Experience
         example: Experience
         description: &title_description "The section heading. Leave blank to omit it."
       jobs:
@@ -165,7 +166,7 @@ schema:
     fields:
       title:
         type: richtext
-        default: ""
+        default: Education
         example: Education
         description: *title_description
       schools:
@@ -206,7 +207,7 @@ schema:
     fields:
       title:
         type: richtext
-        default: ""
+        default: Skills
         example: Skills
         description: *title_description
       skills:
@@ -253,7 +254,7 @@ schema:
     fields:
       title:
         type: richtext
-        default: ""
+        default: Projects
         example: Projects
         description: *title_description
       projects:
@@ -288,7 +289,7 @@ schema:
     fields:
       title:
         type: richtext
-        default: ""
+        default: Certifications
         example: Certifications
         description: *title_description
       items:

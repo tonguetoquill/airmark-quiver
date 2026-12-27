@@ -1,5 +1,5 @@
 ~~~yaml
-$quill: classic_resume@0.2
+$quill: classic_resume@0.3
 name: Philip J. Fry
 contacts:
   - fry@planetexpress.example

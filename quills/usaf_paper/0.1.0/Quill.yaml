@@ -46,6 +46,7 @@ schema:
       title:
         type: text
         default: Talking Paper
+        example: Talking Paper
         ui:
           group: paper
         description: "The kind of paper, for example 'Talking Paper'. It prints in capitals at the top, above ON."
