@@ -2,13 +2,14 @@ quill:
   name: daf1206
   version: 0.1.0
   backend: typst
+  requires: ">=0.156"
   description: "DAF Form 1206 — Nomination for Award"
 
 typst:
   plate_file: plate.typ
 
 schema:
-  main:
+  document:
     description: List the nominee's specific accomplishments in the body, one bullet each.
     body:
       example: |-

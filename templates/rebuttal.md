@@ -1,6 +1,5 @@
-~~~card-yaml
+~~~yaml
 $quill: usaf_memo@0.4
-$kind: main
 addressing:
   memo_for: Issuer's Rank FIRST M. LAST, USAF
   memo_from: Subject's ORG/SYMBOL

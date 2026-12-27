@@ -2,13 +2,14 @@ quill:
   name: usace_report
   version: 0.0.1
   backend: typst
+  requires: ">=0.156"
   description: USACE Portland District ENC technical memorandum, report (MMR, MRR, EDR, DDR, Feasibility Study, Phase 1A) or report appendix
 
 typst:
   plate_file: plate.typ
 
 schema:
-  main:
+  document:
     description: "What the body's headings print depends on the document. Technical Memorandum: The four standard sections are Heading 1s: Purpose, Summary (optional), Discussion, Recommendation, then References. They print like the ENC template's Heading 2: 12 pt bold capitals, numbered 1.1, no page break. Headings 1 to 3 appear in CONTENTS. Heading 5 is bold underlined; Heading 6 is underlined. Caption a table, figure, or equation above it. Notes are paragraphs that start with Note., not footnotes. Report: Each Heading 1 starts a page as SECTION 1 - TITLE, centered, and its pages number 1-1, 1-2. Heading 2 is 1.1 in bold capitals, Heading 3 is 1.1.1 bold, Heading 4 is 1.1.1.1 bold italic. Headings 1 to 3 appear in CONTENTS. Heading 5 is bold underlined; Heading 6 is underlined. Tables and display equations number by section above them (Table 1-1, Equation 1-1). Notes are paragraphs that start with Note., not footnotes. Report Appendix: The appendix heading, APPENDIX A - TITLE, prints from the letter and title fields. Heading 1s in the body are its sections, numbered A.1 in 12 pt bold capitals; Heading 2 is A.1.1 and Heading 3 is A.1.1.1 in bold italic. Headings 1 and 2 appear in CONTENTS. Heading 5 is bold underlined; Heading 6 is underlined. Pages number A-1, A-2. Caption a table or equation above it; captions number Table A-1, Equation A-1. Notes are paragraphs that start with Note., not footnotes."
     body:
       example: |-

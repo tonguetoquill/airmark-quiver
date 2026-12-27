@@ -1,6 +1,5 @@
-~~~
-$quill: classic_resume@0.2.0
-$kind: main
+~~~yaml
+$quill: classic_resume@0.3.0
 name: Jane Q. Roe
 contacts:
   - Portland, OR
@@ -10,19 +9,16 @@ font_size: 11
 margin: 0.75
 ~~~
 
-~~~
-$kind: summary
-title: ""
-~~~
+# summary ::
 
 An engineer. Likes climbing rocks and making useful things.
 
 - Cleared: TS/SCI, current.
 - Reads and writes Go, Python, and enough Rust to be dangerous.
 
-~~~
-$kind: experience
-title: Selected Experience
+# experience :: Selected Experience
+
+~~~yaml
 jobs:
 - company: Northwind Analytics
   dates: 2021 – Present
@@ -39,9 +35,9 @@ jobs:
 - company: Winner, Regional CCDC
 ~~~
 
-~~~
-$kind: certifications
-title: Certifications
+# certifications :: Certifications
+
+~~~yaml
 columns: 3
 items:
 - GCIA
@@ -49,9 +45,9 @@ items:
 - CISSP, *lapsed*
 ~~~
 
-~~~
-$kind: projects
-title: Projects
+# projects :: Projects
+
+~~~yaml
 projects:
 - name: Internal detection corpus
   details: |

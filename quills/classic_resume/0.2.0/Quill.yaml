@@ -2,6 +2,7 @@ quill:
   name: classic_resume
   version: 0.2.0
   backend: typst
+  requires: ">=0.156"
   description: Classic single-page resume
 
 typst:
@@ -11,10 +12,10 @@ typst:
 # heading, optional prose under it, and the rows that section holds. The rows
 # are the section's own, so an entry cannot land under the wrong heading.
 schema:
-  main:
+  document:
     description: "Your name and contact details go at the top. Add a card for each section, in the order you want them."
-    # Everything prints under a section heading, so main carries no body: a
-    # summary is a Summary card.
+    # Everything prints under a section heading, so the document card
+    # carries no body: a summary is a Summary card.
     ui:
       groups:
         identity: {}
@@ -69,7 +70,8 @@ schema:
 
 
   # Each kind opens with the heading it prints. `seed:` gives a new card the usual
-  # one. Its `default:` is blank, since a blank title prints the default.
+  # one. `default:` never prints: it fills in the heading of a card stored by
+  # Quillmark 0.154 or older that never set one.
   summary:
     title: Summary
     description: "A few lines on who you are and the work you want next. Rename it for any section that's just text, such as an objective."
@@ -81,7 +83,7 @@ schema:
     fields:
       title:
         type: richtext
-        default: ""
+        default: Summary
         example: Summary
         description: "The section heading. Leave blank to omit it; a summary at the top then sits right under your name."
 
@@ -101,7 +103,7 @@ schema:
     fields:
       title:
         type: richtext
-        default: ""
+        default: Work Experience
         example: Experience
         description: &title_description "The section heading. Leave blank to omit it."
       jobs:
@@ -164,7 +166,7 @@ schema:
     fields:
       title:
         type: richtext
-        default: ""
+        default: Education
         example: Education
         description: *title_description
       schools:
@@ -205,7 +207,7 @@ schema:
     fields:
       title:
         type: richtext
-        default: ""
+        default: Skills
         example: Skills
         description: *title_description
       skills:
@@ -252,7 +254,7 @@ schema:
     fields:
       title:
         type: richtext
-        default: ""
+        default: Projects
         example: Projects
         description: *title_description
       projects:
@@ -287,7 +289,7 @@ schema:
     fields:
       title:
         type: richtext
-        default: ""
+        default: Certifications
         example: Certifications
         description: *title_description
       items:

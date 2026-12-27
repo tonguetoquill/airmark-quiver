@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: usaf_envelope@0.0.1
-$kind: main
 return:
   lines:
     - ROOM-4E1000-SUITE-200-ATTENTION-DIRECTORATE-OF-MANPOWER-AND-PERSONNEL-AND-READINESS-OFFICE

@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: army_memo@0.1
-$kind: main
 addressing:
   memo_for:
     - Commander, U.S. Army Garrison Fort Bliss (IMBL-ZA/Ms. Jane Doe), Fort Bliss, TX  79916-6812

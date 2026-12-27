@@ -359,7 +359,7 @@
   row-gutter: 3pt,
   align: (_, y) => if y == 0 { bottom } else { top },
   // Raised clear of the line under it by the depth of its descenders.
-  qm.region("name", pad(bottom: 3pt, text(size: display, weight: 800, tracking: -0.3pt)[#officer])),
+  qm.region("name", pad(bottom: 3pt, if officer != "" { text(size: display, weight: 800, tracking: -0.3pt, officer) })),
   ..facts.map(((name, field, ..)) => qm.region(field, eyebrow(name))),
   identity,
   ..facts.map(((_, field, value, note)) => qm.region(field, stack(
@@ -587,7 +587,7 @@
   )#if not blank(detail) [#h(2pt)#text(size: micro, style: "italic", fill: mute, trim(detail))]
 ])
 #let members-row(rows) = {
-  (rows.filter(m => m.held) + rows.filter(m => not m.held)).map(member).join([#h(10pt) ])
+  (rows.filter(m => m.held) + rows.filter(m => not m.held)).map(member).join(h(10pt))
 }
 
 // A table, so each rater's column reads down the years. With no Higher Level
@@ -676,8 +676,7 @@
   columns: (rail, 1fr),
   rail-label[Discussed with],
   text(size: micro, fill: mute)[
-    #box(width: 2.5in, stroke: (bottom: 0.4pt + mute))[]
-    #h(12pt) on #box(width: 1.2in, stroke: (bottom: 0.4pt + mute))[]
+    #box(width: 2.5in, stroke: (bottom: 0.4pt + mute))[]#h(12pt)on #box(width: 1.2in, stroke: (bottom: 0.4pt + mute))[]
   ],
 )
 #let signature-gap = 8pt

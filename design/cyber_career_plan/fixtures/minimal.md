@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: cyber_career_plan@0.1.0
-$kind: main
 name: 2d Lt Dana R. Reyes
 duty_title: UCT Student
 move_year: 2026

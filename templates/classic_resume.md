@@ -1,6 +1,5 @@
-~~~
-$quill: classic_resume@0.2
-$kind: main
+~~~yaml
+$quill: classic_resume@0.3
 name: Philip J. Fry
 contacts:
   - fry@planetexpress.example
@@ -12,16 +11,13 @@ font_size: 11.5
 margin: 0.5
 ~~~
 
-~~~
-$kind: summary
-title: Summary
-~~~
+# summary :: Summary
 
 Delivery boy with a thousand years of experience, most of it frozen. Brings 20th-century know-how to 31st-century problems and has saved Earth more than once. Wants to keep delivering anywhere, ideally with fewer space bees.
 
-~~~
-$kind: certifications
-title: Certifications
+# certifications :: Certifications
+
+~~~yaml
 columns: 2
 items:
   - "Career Chip: Delivery Boy"
@@ -30,9 +26,9 @@ items:
   - Food Handler's Permit, New York
 ~~~
 
-~~~
-$kind: skills
-title: Skills
+# skills :: Skills
+
+~~~yaml
 columns: 2
 skills:
   - label: Logistics
@@ -45,8 +41,9 @@ skills:
     items: Cryogenic sleep, 100 cups of coffee
 ~~~
 
-~~~
-$kind: experience
+# experience :: Experience
+
+~~~yaml
 jobs:
   - company: Planet Express
     dates: December 2999 – Present
@@ -66,12 +63,11 @@ jobs:
     role: Delivery Boy
     location: New York, NY
     details: "- Delivered pizza across New York City until a prank order to Applied Cryogenics ran 1,000 years late."
-title: Experience
 ~~~
 
-~~~
-$kind: education
-title: Education
+# education :: Education
+
+~~~yaml
 schools:
   - school: Mars University
     dates: September 3000
@@ -79,9 +75,9 @@ schools:
     location: Mars
 ~~~
 
-~~~
-$kind: other
-title: Planetary Defense
+# other :: Planetary Defense
+
+~~~yaml
 entries:
   - heading: Saved Earth from the Brainspawn
     details: "- Held the line as the only human immune to the Brainspawn, thanks to a missing Delta brainwave."
@@ -94,9 +90,9 @@ entries:
     details: "- Helped knock it off course with a second ball of garbage, built on 20th-century expertise."
 ~~~
 
-~~~
-$kind: projects
-title: Projects
+# projects :: Projects
+
+~~~yaml
 projects:
   - name: Quillmark
     link: github.com/birdorbs/quillmark

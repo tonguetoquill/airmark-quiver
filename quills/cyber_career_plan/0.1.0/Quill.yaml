@@ -2,6 +2,7 @@ quill:
   name: cyber_career_plan
   version: 0.1.0
   backend: typst
+  requires: ">=0.156"
   description: "17X Cyber Operations Officer career plan: current assignment, vectors and record"
 
 typst:
@@ -12,7 +13,7 @@ typst:
 # vectors branching from it over the years the boards and schools fall in. The
 # bottom half is the record that makes the plan credible.
 schema:
-  main:
+  document:
     # The chart's one piece of prose. It is set on the ruled notes area at the
     # foot of the page, and a rater goes on writing below it during the discussion.
     description: "What you want from this discussion: goals, preferences, assignments you'd turn down, questions for your rater. Put constraints that end in a known year under Constraints instead, so they show on the timeline."

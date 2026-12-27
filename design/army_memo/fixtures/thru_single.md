@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: army_memo@0.1
-$kind: main
 addressing:
   memo_thru:
     - Commander, 2d Brigade Combat Team, 1st Armored Division, Fort Bliss, TX  79916-6812

@@ -1,6 +1,5 @@
-~~~card-yaml
+~~~yaml
 $quill: usaf_letter@0.1
-$kind: main
 letterhead_title:
   - DEPARTMENT OF THE AIR FORCE
   - YOUR SQUADRON HERE
