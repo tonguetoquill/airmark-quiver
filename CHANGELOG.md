@@ -4,7 +4,7 @@
 
 - **Every quill needs Quillmark 0.156, and calls its first card `document:`.** Each version's `Quill.yaml` declares `document:` under `schema:`, where it declared `main:`, and `requires: ">=0.156"`, so an older host refuses the quill by name. Released versions change in place, with no new version: a document saved on an earlier Quillmark opens and prints as before. An address in an error or a link reads `document.subject`, where it read `main.subject`. A save writes a newer storage version than 0.153 did, which a host on `@quillmark/wasm` 0.154 or older cannot open: upgrade every reader of a store before any writer.
 
-- **The templates are in Quillmark's new file form.** A title and each card stand on a `#` line, `# document :: Talking Paper` or `# experience :: Experience`, over a `~~~yaml` block of fields. A host on Quillmark 0.155 or older cannot read a titled one. Every template prints as before.
+- **The templates are in Quillmark's new file form.** A title and each card stand on a `#` line, `# document :: Talking Paper` or `# experience :: Experience`, over a `~~~yaml` block of fields. A host on Quillmark 0.155 or older cannot read a titled one. Every template prints as before. The USAF Memo's Editor tip on indorsements names the editor's # Indorsement button, where it named Add Card.
 
 - **A blank section heading in `classic_resume@0.1.0` and `@0.2.0` prints the section's usual one.** Quillmark prints a kind's default for a blank title, so a heading left blank to hide it comes back as Summary, Skills and so on. The field help says so, where it said a blank heading was left out.
 

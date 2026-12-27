@@ -15,7 +15,7 @@ letterhead:
 $ext:
   editor:
     tips:
-      - Click "Add Card" below to add an indorsement.
+      - Click "# Indorsement" below to add an indorsement.
       - Type `/` for bullets, tables, and more.
       - Deeply customize the document in form fields above the body.
 ~~~
