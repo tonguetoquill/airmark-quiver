@@ -1,5 +1,5 @@
 ~~~
-$quill: classic_resume@0.2.0
+$quill: classic_resume@0.3.0
 $kind: main
 name: Pat Doe
 contacts:
@@ -9,6 +9,7 @@ contacts:
 
 ~~~
 $kind: experience
+title: Work Experience
 jobs:
 - company: Northwind Analytics
   dates: 2021 – Present

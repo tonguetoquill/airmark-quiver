@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **`classic_resume@0.3.0` prints no heading over a section whose heading is blank.** In `@0.1.0` and `@0.2.0` a blank heading hides it only up to Quillmark 0.154: 0.155 prints the usual one, such as Summary, in its place. A new section still starts with its usual heading. A section that carries no heading at all prints none, where `@0.2.0` printed the usual one, so write the heading in when moving a resume to `@0.3`. The Classic Resume template pins `@0.3` and prints as before.
+
 - **`usaf_memo@0.4.2` and `@0.4.3` fold into `usaf_memo@0.4.0` and `@0.4.1`.** Both versions now carry what the two added: attachments, a `cc:` and a role on indorsements, numbering to the eighth level, and continuation pages that start four lines below the page number. The two patch directories are gone. A document naming `usaf_memo@0.4`, `@0.4.0` or `@0.4.1` opens, and one naming `@0.4.2` or `@0.4.3` does not resolve: change its `$quill` to `usaf_memo@0.4`. A document naming `@0.4.0` or `@0.4.1` can break its pages earlier than before.
 
 - **`usaf_memo@0.4.0` and `@0.4.1` print a display equation or code block without a paragraph number.** Each took a number or letter of its own on the line above it, which moved the numbers of the paragraphs after it. It now prints unnumbered between them, and under its subparagraph's text inside a bullet.

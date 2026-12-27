@@ -1,5 +1,5 @@
 ~~~
-$quill: classic_resume@0.2.0
+$quill: classic_resume@0.3.0
 $kind: main
 name: Jane Q. Roe
 contacts:
@@ -41,6 +41,7 @@ jobs:
 
 ~~~
 $kind: certifications
+title: Certifications
 columns: 3
 items:
 - GCIA
@@ -50,6 +51,7 @@ items:
 
 ~~~
 $kind: projects
+title: Projects
 projects:
 - name: Internal detection corpus
   details: |

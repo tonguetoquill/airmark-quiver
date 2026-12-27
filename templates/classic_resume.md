@@ -1,5 +1,5 @@
 ~~~
-$quill: classic_resume@0.2
+$quill: classic_resume@0.3
 $kind: main
 name: Philip J. Fry
 contacts:
@@ -14,6 +14,7 @@ margin: 0.5
 
 ~~~
 $kind: summary
+title: Summary
 ~~~
 
 Delivery boy with a thousand years of experience, most of it frozen. Brings 20th-century know-how to 31st-century problems and has saved Earth more than once. Wants to keep delivering anywhere, ideally with fewer space bees.
@@ -31,6 +32,7 @@ items:
 
 ~~~
 $kind: skills
+title: Skills
 columns: 2
 skills:
   - label: Logistics
@@ -69,6 +71,7 @@ title: Experience
 
 ~~~
 $kind: education
+title: Education
 schools:
   - school: Mars University
     dates: September 3000
