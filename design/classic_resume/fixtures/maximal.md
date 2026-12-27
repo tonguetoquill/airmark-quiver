@@ -1,5 +1,5 @@
 ~~~yaml
-$quill: classic_resume@0.3.0
+$quill: classic_resume@0.2.0
 name: John Doe
 contacts:
   - john.doe@example.com
