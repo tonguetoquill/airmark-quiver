@@ -62,7 +62,10 @@ jobs:
       - name: Install the measuring tools
         run: |
           sudo apt-get install -y --no-install-recommends poppler-utils
-          pip install pymupdf==2.3 pyyaml==6.0.3
+          # The checks run under `python3 -I`, which skips the user site pip falls back to.
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install pymupdf==2.3 pyyaml==6.0.3
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
 
       - name: Released versions stay
         run: npm run test:released
