@@ -22,6 +22,8 @@
   },
   "scripts": {
     "test": "quillmark check && node scripts/check.mjs",
+    "test:design": "node scripts/check-design.mjs",
+    "test:released": "node scripts/check-released.mjs",
     "build": "quillmark build --drafts",
     "dev": "quillmark serve --watch"
   },

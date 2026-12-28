@@ -27,8 +27,8 @@ const lead = k => Array(k).fill("Lead filler words fill the page.").join(" ");
 const tails = {
   para20: Array(30).fill("Notional closing text ends the body.").join(" "),
   para8: Array(12).fill("Notional closing text ends the body.").join(" "),
-  table8: "| Item | Detail |\n|---|---|\n" + Array.from({length: 8}, (_, i) => `| Row ${i} | Notional cell text\\\nsecond line |`).join("\n"),
-  table14: "| Item | Detail |\n|---|---|\n" + Array.from({length: 14}, (_, i) => `| Row ${i} | Notional cell text\\\nsecond line |`).join("\n"),
+  table8: "| Item | Detail |\n|---|---|\n" + Array.from({length: 8}, (_, i) => `| Row ${i} | Notional cell text<br>second line |`).join("\n"),
+  table14: "| Item | Detail |\n|---|---|\n" + Array.from({length: 14}, (_, i) => `| Row ${i} | Notional cell text<br>second line |`).join("\n"),
   bullets: "Notional intro.\n\n" + Array.from({length: 6}, () => "- " + Array(5).fill("Notional bullet text runs on.").join(" ")).join("\n\n"),
   quote: "> " + Array.from({length: 22}, (_, i) => `NOTIONAL NAME ${i}, Capt, USAF`).join("\\\n> "),
 };

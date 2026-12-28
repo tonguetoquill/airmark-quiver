@@ -31,20 +31,21 @@ For the two-year CLP cycle that began on 1 October 2026 and ends on 30 September
 
 The below recommended training can be considered as continued professional development opportunities to enhance the knowledge and skills of the BUS-FM Functional Area and support the technical areas highlighted above.
 
-<qm-table widths="6 2 3 4 7">
-
-| Course/Types of Activities | # CLPs | Course Location | Technical Area | Link |
-|---|:---:|:---:|:---:|:---:|
-| Society of Defense Financial Management (SDFM) Professional Development Institute | Varies | Varies | All | Home - SDFM |
-| SDFM Local Chapter Mini-PDI/ Workshops | Varies | Varies | All | Home - SDFM |
-| BCF 221 – Intermediate Financial Management Concepts | 30 | WBT | Laws and Policy of Budget Formulation and Execution | Home \| https://www.waru.edu/ |
-| BFM 1000 – Fundamental of Acquisition Financial Management | 9 | WBT | Laws and Policy of Budget Formulation and Execution | Home \| https://www.waru.edu/ |
-| Data-Driven Decision Making (Management Concepts) | 16 | Online | Decision Support | https://www.managementconcepts.com |
-| Budget Formulation (Management Concepts) | 24 | Varies | Various | https://www.managementconcepts.com/ |
-| Data Driven Leadership (DDL) LTC/GS14 (or higher) | 40 | CMU – Heinz College | Decision Support | https://www.atrrs.army.mil/Aitas/ |
-| CBFM 005: Data Analysis and Acquisition Reporting Credential | Varies | Varies | Decision Support | https://www.waru.edu/credentials |
-| Syracuse Short Course(s) | Varies | Varies | Various | https://www.asafm.army.mil/WDT/#syracuse-short-courses |
-
-</qm-table>
+<table widths="6 2 3 4 7" aligns="left center center center center">
+<thead>
+<tr><th>Course/Types of Activities</th><th># CLPs</th><th>Course Location</th><th>Technical Area</th><th>Link</th></tr>
+</thead>
+<tbody>
+<tr><td>Society of Defense Financial Management (SDFM) Professional Development Institute</td><td>Varies</td><td>Varies</td><td>All</td><td>Home - SDFM</td></tr>
+<tr><td>SDFM Local Chapter Mini-PDI/ Workshops</td><td>Varies</td><td>Varies</td><td>All</td><td>Home - SDFM</td></tr>
+<tr><td>BCF 221 – Intermediate Financial Management Concepts</td><td>30</td><td>WBT</td><td>Laws and Policy of Budget Formulation and Execution</td><td>Home | https://www.waru.edu/</td></tr>
+<tr><td>BFM 1000 – Fundamental of Acquisition Financial Management</td><td>9</td><td>WBT</td><td>Laws and Policy of Budget Formulation and Execution</td><td>Home | https://www.waru.edu/</td></tr>
+<tr><td>Data-Driven Decision Making (Management Concepts)</td><td>16</td><td>Online</td><td>Decision Support</td><td>https://www.managementconcepts.com</td></tr>
+<tr><td>Budget Formulation (Management Concepts)</td><td>24</td><td>Varies</td><td>Various</td><td>https://www.managementconcepts.com/</td></tr>
+<tr><td>Data Driven Leadership (DDL) LTC/GS14 (or higher)</td><td>40</td><td>CMU – Heinz College</td><td>Decision Support</td><td>https://www.atrrs.army.mil/Aitas/</td></tr>
+<tr><td>CBFM 005: Data Analysis and Acquisition Reporting Credential</td><td>Varies</td><td>Varies</td><td>Decision Support</td><td>https://www.waru.edu/credentials</td></tr>
+<tr><td>Syracuse Short Course(s)</td><td>Varies</td><td>Varies</td><td>Various</td><td>https://www.asafm.army.mil/WDT/#syracuse-short-courses</td></tr>
+</tbody>
+</table>
 
 Thank you for the work that you do every day to support the Army Warfighter and to grow the capabilities of the BUS-FM Functional Area.
