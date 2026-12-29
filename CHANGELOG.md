@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **An AFTO Form 22 quill is added.** `afto22@0.0.1` fills the Technical Manual Change Recommendation and Reply (TO 00-5-1). The fields follow the form's blocks 1 through 28, with the header LCN first; that LCN also prints beside LCN on page 2. Priority, change type, disposition, and each approved or disapproved pair are one choice. Dates are dates. The Click to sign blocks stay signature fields, and the Freeze Data and ATTACH buttons do not print. The example leaves every box blank. The OMB number is the form's own.
+
 ## v0.51.0 - 2026-12-29
 
 - **Every quill needs Quillmark 0.156, and calls its first card `document:`.** Each version's `Quill.yaml` declares `document:` under `schema:`, where it declared `main:`, and `requires: ">=0.156"`, so an older host refuses the quill by name. Released versions change in place, with no new version: a document a host stored on Quillmark 0.154 or older opens and prints as before, but for the `usaf_memo` changes below. An address in an error or a link reads `document.subject`, where it read `main.subject`. A save writes a newer storage version than 0.153 did, which a host on `@quillmark/wasm` 0.154 or older cannot open: upgrade every reader of a store before any writer.

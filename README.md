@@ -27,6 +27,7 @@ Quillmark is pre-1.0. Its [stability statement](https://github.com/birdorbs/quil
 | `af4141`             | 0.1.0   | AF Form 4141 — Individual's Record of Duties and Experience (Ground Environment) |
 | `daf1206`            | 0.1.0   | DAF Form 1206 — Nomination for Award                                             |
 | `daf4392`            | 0.1.0   | DAF Form 4392 — Pre-Departure Safety Briefing (Page 2)                           |
+| `afto22`             | 0.0.1   | AFTO Form 22 — Technical Manual Change Recommendation and Reply                  |
 | `afmc_moa`           | 0.0.1   | DoD Memorandum of Agreement (DoDI 4000.19)                                       |
 | `classic_resume`     | 0.3.0   | Classic single-page resume                                                       |
 | `classic_resume`     | 0.2.0   | Previous release, retained so documents pinned to `@0.2` keep resolving          |
