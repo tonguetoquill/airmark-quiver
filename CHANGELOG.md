@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Draft `usaf_mou@0.0.1`: memorandums of understanding in AFH 33-337 memo format.** The heading line reads MEMORANDUM OF UNDERSTANDING BETWEEN the parties. Any number of signers print in AFH 33-337 dual-signature rows, junior at the left margin and senior at 4.5 inches, each with its own digital signature field and an optional date line for MOUs that follow DoDI 4000.19. The sample is instructions for filling the memorandum, in place of a fictional unit: parties, subject, the usual sections, a reference, and two signature blocks. A new document is blank. Signature blocks are added and removed in the form, and nothing prints until one is added. A block added in the form starts with the name and duty-title lines. Closes #311.
+
 ## v0.51.0 - 2026-12-29
 
 - **Every quill needs Quillmark 0.156, and calls its first card `document:`.** Each version's `Quill.yaml` declares `document:` under `schema:`, where it declared `main:`, and `requires: ">=0.156"`, so an older host refuses the quill by name. Released versions change in place, with no new version: a document a host stored on Quillmark 0.154 or older opens and prints as before, but for the `usaf_memo` changes below. An address in an error or a link reads `document.subject`, where it read `main.subject`. A save writes a newer storage version than 0.153 did, which a host on `@quillmark/wasm` 0.154 or older cannot open: upgrade every reader of a store before any writer.

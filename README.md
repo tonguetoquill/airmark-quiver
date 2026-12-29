@@ -15,6 +15,7 @@ Quillmark is pre-1.0. Its [stability statement](https://github.com/birdorbs/quil
 | `usaf_memo`          | 0.4.0   | The same quill as 0.4.1, retained so documents pinned to `@0.4.0` keep resolving |
 | `usaf_memo`          | 0.3.0   | Previous release, retained so documents pinned to `@0.3` keep resolving          |
 | `usaf_memo`          | 0.2.0   | Previous release, retained so documents pinned to `@0.2` keep resolving          |
+| `usaf_mou`           | 0.0.1   | USAF Memorandum of Understanding (AFH 33-337 memo format, any number of signers) |
 | `usaf_letter`        | 0.1.0   | USAF / DAF Personal Letter (AFH 33-337)                                          |
 | `usaf_envelope`      | 0.0.1   | USAF / DAF envelope (AFH 33-337, chapter 22; draft)                              |
 | `usaf_paper`         | 0.2.0   | Point, talking, bullet background, background, and position papers (AFH 33-337) |
