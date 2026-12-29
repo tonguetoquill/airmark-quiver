@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: cyber_career_plan@0.1.0
-$kind: main
 name: Capt Maria L. Ortiz
 afsc: 17D3
 duty_title: Flight Commander

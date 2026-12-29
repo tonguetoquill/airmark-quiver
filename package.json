@@ -1,31 +1,29 @@
 {
   "name": "@airmark/quiver",
-  "version": "0.42.1",
-  "description": "Airmark Quiver — Air Force, DAF and Army document Quills for Quillmark.",
+  "version": "0.50.0",
+  "description": "Airmark Quiver — Air Force, DAF, Army and USACE document Quills for Quillmark.",
   "type": "module",
   "exports": {
-    "./Quiver.yaml": "./Quiver.yaml",
     "./quills/*": "./quills/*",
     "./templates/*": "./templates/*",
     "./package.json": "./package.json"
   },
   "files": [
     "quills",
-    "templates",
-    "Quiver.yaml"
+    "templates"
   ],
   "engines": {
     "node": ">=24"
   },
   "devDependencies": {
-    "@quillmark/quiver": "0.39.0",
-    "@quillmark/wasm": "0.133.0",
-    "quillkit": "0.21.0"
+    "@quillmark/quiver": "0.45.0",
+    "@quillmark/wasm": "0.156.0",
+    "quillmark": "0.213.0"
   },
   "scripts": {
-    "test": "quillkit check && node scripts/check-examples.mjs && node scripts/check-templates.mjs",
-    "build": "quillkit build --drafts",
-    "dev": "quillkit serve"
+    "test": "quillmark check && node scripts/check.mjs",
+    "build": "quillmark build --drafts",
+    "dev": "quillmark serve --watch"
   },
   "keywords": [
     "quillmark",
@@ -34,6 +32,7 @@
     "usaf",
     "daf",
     "army",
+    "usace",
     "airmark"
   ],
   "license": "Apache-2.0",

@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: army_memo@0.1
-$kind: main
 addressing:
   memo_for:
     - ACQUISITION WORKFORCE MEMBERS OF THE BUSINESS – FINANCIAL MANAGEMENT ACQUISITION FUNCTIONAL AREA

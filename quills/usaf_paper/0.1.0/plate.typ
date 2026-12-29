@@ -1,5 +1,5 @@
 #import "@local/quillmark-helper:0.2.0" as qm
-#import "@local/tonguetoquill-usaf-paper:0.1.0": date-pattern as paper-date-pattern, paper
+#import "@local/tonguetoquill-usaf-paper:0.1.1": date-pattern as paper-date-pattern, paper
 
 #let body-font-size = qm.data.font_size * 1pt
 
@@ -50,6 +50,7 @@
   font-size: body-font-size,
   classification-level: qm.data.classification.value,
   dissemination: qm.data.dissemination,
+  hints: qm.hints,
   ..if qm.data.classification.value == "CUI" {
     (
       cui-controlled-by: qm.data.classification.controlled_by,

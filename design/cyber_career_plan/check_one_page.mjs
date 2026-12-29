@@ -3,7 +3,7 @@
 // of the width, and a mark that wrapped as they narrowed would make the timeline
 // taller. And the typed notes, which the ruled notes area has to hold along with
 // the line they are signed on (`long_notes.md`).
-// `quillkit test` renders the near-empty seed and never sees it, so
+// `quillmark check` renders the near-empty seed and never sees it, so
 // this sweeps every fixture across every window the schema recommends.
 //
 // Usage: node design/cyber_career_plan/check_one_page.mjs
@@ -39,7 +39,7 @@ for (const fixture of ["maximal.md", "minimal.md", "current.md", "long_notes.md"
   console.log(fixture);
   for (const years of windows) {
     const md = source.replace(windowLine, `timeline_years: ${years}`);
-    const doc = Document.fromMarkdown(md);
+    const doc = Document.parse(md);
     let result;
     try {
       // PNG, not PDF: a PDF is one artifact however many pages it holds, so
