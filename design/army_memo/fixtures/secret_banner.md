@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: army_memo@0.1
-$kind: main
 classification:
   level: SECRET
 addressing:

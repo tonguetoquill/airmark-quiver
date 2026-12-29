@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: army_memo@0.1
-$kind: main
 addressing:
   memo_for:
     - Commander, 1st Armored Division

@@ -1,7 +1,7 @@
-~~~
-$quill: usaf_paper@0.1
-$kind: main
-title: Talking Paper
+# document :: Talking Paper
+
+~~~yaml
+$quill: usaf_paper@0.2
 subject: ""
 contact: TSgt Okafor
 office_symbol: 123 LRS/LGRV

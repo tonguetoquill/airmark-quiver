@@ -1,6 +1,5 @@
-~~~card-yaml
+~~~yaml
 $quill: usaf_letter@0.1
-$kind: main
 letterhead_title:
   - DEPARTMENT OF THE AIR FORCE
   - YOUR SQUADRON HERE
@@ -29,15 +28,6 @@ $ext:
       - Spell out the rank in the address lines (Major, not Maj) and write the salutation with no punctuation after the name.
       - Paragraphs are not numbered; write them as plain prose.
 ~~~
-
-<!--------------
-In the data above, edit:
-  - Letterhead (your unit's full name below the first line)
-  - From (your rank, name, duty title, and mailing address)
-  - For (the recipient's rank, name, duty title, and mailing address)
-  - Salutation (for example, "Dear Major Smith")
-  - Signature block (your name in uppercase, grade, and service; no duty title)
----------------->
 
 Open with the reason you are writing. A personal letter conveys official information in a personal manner, so write as you would speak to the reader.
 

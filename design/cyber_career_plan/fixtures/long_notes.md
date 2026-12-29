@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: cyber_career_plan@0.1.0
-$kind: main
 name: Capt Priya K. Raman
 afsc: 17S3
 duty_title: Mission Commander
