@@ -110,7 +110,7 @@
           dy: +.5in,
           block(
             width: 100%,
-            align(right, text(12pt)[#counter(page).display()]),
+            align(right, text(12pt)[#pdf.artifact(kind: "page-number", counter(page).display())]),
           ),
         )
       }

@@ -1,0 +1,5 @@
+name: Airmark Quiver
+description: Air Force, DAF, Army and USACE document Quills for Quillmark.
+web:
+  author_controls: true
+  links: { GitHub: https://github.com/tonguetoquill/airmark-quiver }
