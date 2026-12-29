@@ -2,6 +2,7 @@ quill:
   name: classic_resume
   version: 0.1.0
   backend: typst
+  requires: ">=0.156"
   description: Classic single-page resume
 
 typst:
@@ -11,10 +12,10 @@ typst:
 # heading, optional prose under it, and the rows that section holds. The rows
 # are the section's own, so an entry cannot land under the wrong heading.
 schema:
-  main:
+  document:
     description: "Your name and contact details go at the top. Add a card for each section, in the order you want them."
-    # Everything prints under a section heading, so main carries no body: a
-    # summary is a Summary card.
+    # Everything prints under a section heading, so the document card
+    # carries no body: a summary is a Summary card.
     ui:
       groups:
         identity: {}
@@ -68,13 +69,14 @@ schema:
         description: "Margin in inches on all sides. Below about 0.4, printers may clip the edges."
 
 
-  # Each kind opens with the heading it prints. Its `default:` is the usual one,
-  # so a new card shows the heading it will print, and an authored "" prints
-  # none.
+  # Each kind opens with the heading it prints. `seed:` gives a new card the usual
+  # one. `default:` never prints: it fills in the heading of a card stored by
+  # Quillmark 0.154 or older that never set one.
   summary:
     title: Summary
     description: "A few lines on who you are and the work you want next. Rename it for any section that's just text, such as an objective."
     seed:
+      title: Summary
       $body: An engineer. Likes climbing rocks and making useful things.
     body:
       example: Delivery boy with a thousand years of experience, most of it frozen. Brings 20th-century know-how to 31st-century problems and has saved Earth more than once. Wants to keep delivering anywhere, ideally with fewer space bees.
@@ -82,6 +84,7 @@ schema:
       title:
         type: text
         default: Summary
+        example: Summary
         description: "The section heading. Leave blank to omit it; a summary at the top then sits right under your name."
 
   experience:
@@ -89,6 +92,7 @@ schema:
     description: "Your jobs, most recent first."
     body:
     seed:
+      title: Work Experience
       jobs:
         - company: Employer
           dates: Month YYYY – Present
@@ -153,6 +157,7 @@ schema:
     description: "Your schools, most recent first."
     body:
     seed:
+      title: Education
       schools:
         - school: School
           dates: Month YYYY
@@ -162,6 +167,7 @@ schema:
       title:
         type: text
         default: Education
+        example: Education
         description: *title_description
       schools:
         type: array
@@ -194,6 +200,7 @@ schema:
     description: "Your skills, in labeled groups."
     body:
     seed:
+      title: Skills
       skills:
         - label: Category
           items: Skill, Skill, Skill
@@ -201,6 +208,7 @@ schema:
       title:
         type: text
         default: Skills
+        example: Skills
         description: *title_description
       skills:
         type: array
@@ -237,6 +245,7 @@ schema:
     description: "Your projects, each with an optional link."
     body:
     seed:
+      title: Projects
       projects:
         - name: Project
           link: github.com/you/project
@@ -246,6 +255,7 @@ schema:
       title:
         type: text
         default: Projects
+        example: Projects
         description: *title_description
       projects:
         type: array
@@ -273,12 +283,14 @@ schema:
     description: "A short list in columns. Rename it for awards, languages, clearances, or similar."
     body:
     seed:
+      title: Certifications
       items:
         - Certification (ABBREVIATION)
     fields:
       title:
         type: text
         default: Certifications
+        example: Certifications
         description: *title_description
       items:
         type: array

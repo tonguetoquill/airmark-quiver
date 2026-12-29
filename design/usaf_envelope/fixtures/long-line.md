@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: usaf_envelope@0.0.1
-$kind: main
 return:
   lines:
     - DEPARTMENT OF THE AIR FORCE 123D EXAMPLE SQUADRON AND A VERY LONG OFFICE NAME

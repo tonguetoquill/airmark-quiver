@@ -2,13 +2,14 @@ quill:
   name: afmc_moa
   version: 0.0.1
   backend: typst
+  requires: ">=0.156"
   description: DoD Memorandum of Agreement (DoDI 4000.19)
 
 typst:
   plate_file: plate.typ
 
 schema:
-  main:
+  document:
     description: "Add a card for each section of the agreement. Sections print in DoDI 4000.19 order, whatever order you add them in."
     ui:
       groups:

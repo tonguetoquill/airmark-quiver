@@ -2,13 +2,14 @@ quill:
   name: usaf_letter
   version: 0.1.0
   backend: typst
+  requires: ">=0.156"
   description: U.S. Air Force and Space Force Personal Letter
 
 typst:
   plate_file: plate.typ
 
 schema:
-  main:
+  document:
     description: "Write the letter as plain paragraphs; they aren't numbered. Use a block quote for lines that should stay as written, like an address. You can close with your phone number and email."
     body:
       example: |-

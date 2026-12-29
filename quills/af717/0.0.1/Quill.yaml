@@ -2,11 +2,11 @@ quill:
   name: af717
   version: 0.0.1
   backend: acroform
-  requires: ">=0.127"
+  requires: ">=0.156"
   description: "AF Form 717 — Performance Objectives and Feedback Form (AFI 36-2406)"
 
 schema:
-  main:
+  document:
     title: AF Form 717
     description: "The Performance Objectives and Feedback Form, which documents formal feedback between a rater and a ratee at every grade under AFI 36-2406. The ratee fills the self assessment, Getting to Know You and Ratee Expectations; the rater fills the rest. Both sign the printed or digital copy."
     fields:

@@ -11,6 +11,7 @@ Usage:
   python3 design/usaf_envelope/validate_envelope.py <fixture.md|seed> <file.pdf>
 """
 
+import re
 import sys
 from pathlib import Path
 
@@ -44,8 +45,8 @@ def load_fields(spec):
             "size": "number-10",
         }
     text = Path(spec).read_text()
-    fence = text.split("~~~", 2)
-    data = yaml.safe_load(fence[1]) or {}
+    fence = re.search(r"^~~~yaml\n(.*?)^~~~$", text, re.M | re.S)
+    data = yaml.safe_load(fence.group(1)) or {}
     ret = data.get("return") or {}
     delivery = data.get("delivery") or {}
     envelope = data.get("envelope") or {}

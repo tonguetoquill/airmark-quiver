@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: army_memo@0.1
-$kind: main
 addressing:
   office_symbol: AFZC-SC
   record_number: 25-50a

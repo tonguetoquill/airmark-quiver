@@ -2,13 +2,14 @@ quill:
   name: usaf_envelope
   version: 0.0.1
   backend: typst
+  requires: ">=0.156"
   description: "U.S. Air Force and Space Force envelope (AFH 33-337, chapter 22)"
 
 typst:
   plate_file: plate.typ
 
 schema:
-  main:
+  document:
     description: "The face of an official envelope, from AFH 33-337 chapter 22. Fill the return address, then the delivery address in the order it prints. Both print in capitals, in Courier at 12 point. The upper right stays clear for postage, and the lower right stays clear for the barcode."
     fields:
       return:

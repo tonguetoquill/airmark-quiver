@@ -1,7 +1,7 @@
-~~~
-$quill: usaf_paper@0.1
-$kind: main
-title: Background Paper
+# document :: Background Paper
+
+~~~yaml
+$quill: usaf_paper@0.2
 subject: Transition of Base Network Operations to the Enterprise Service Desk
 contact: Capt Nguyen
 office_symbol: 12 CS/SCO

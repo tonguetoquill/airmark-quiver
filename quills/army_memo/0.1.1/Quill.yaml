@@ -2,13 +2,14 @@ quill:
   name: army_memo
   version: 0.1.1
   backend: typst
+  requires: ">=0.156"
   description: U.S. Army Memorandum
 
 typst:
   plate_file: plate.typ
 
 schema:
-  main:
+  document:
     description: "Write the body as plain paragraphs, without typing their numbers or letters. They're numbered for you, and bullets become lettered subparagraphs. Use a block quote for lines that shouldn't be numbered. End with a paragraph naming the point of contact by grade or civilian prefix and name, with their position, office address, phone and email."
     body:
       example: |-

@@ -156,7 +156,7 @@ what was typed and the line it is signed on, on the one page.
 
 A career plan is a one-page leave-behind, and two levers can cost it that page:
 `timeline_years` — more years narrow the columns, and a mark that wrapped to
-fit one would make the timeline taller — and the typed notes. `quillkit test`
+fit one would make the timeline taller — and the typed notes. `quillmark check`
 renders the near-empty seed and never sees either, so the check sweeps every
 fixture across the windows the schema recommends:
 
@@ -179,10 +179,10 @@ node design/classic_resume/render_fixture.mjs /tmp/seed.pdf
 `maximal.md` is the package's own example resume, so its render is comparable
 against `thumbnail.png` upstream. At 12pt it runs onto a second page, which is
 where the running head is exercised. `minimal.md` is the one the gate cannot
-reach: a4 at 11pt, a contact with nothing to link, a Summary with an empty
-title whose body is prose and a list, a retitled section, a Certifications list
-at three columns, a project with nothing to link, a job whose details are a
-sentence rather than a list, and a job at each of the four fills of its second
+reach: a4 at 11pt, a contact with nothing to link, a Summary with no title,
+which prints no heading, over prose and a list, a retitled section, a
+Certifications list at three columns, a project with nothing to link, a job
+whose details are a sentence rather than a list, and a job at each of the four fills of its second
 line — both halves, each half alone, and neither, which is the fill that prints
 no second line at all.
 
@@ -264,12 +264,35 @@ header ends PHASE 1A.
 summary: under 2. RECOMMENDED PLAN they print 2.1, 2.1.1 and 2.2 in bold as
 typed, and the next Heading 1 prints 3.
 
+## usaf_biography
+
+Fixtures and a render helper for the `usaf_biography` quill.
+
+```sh
+# render a fixture to PDF (run from the repo root)
+node design/usaf_biography/render_fixture.mjs design/usaf_biography/fixtures/wrapping.md /tmp/bio.pdf
+
+# with no fixture, renders the document the schema seeds
+node design/usaf_biography/render_fixture.mjs /tmp/seed.pdf
+```
+
+`minimal.md` is a civilian name and nothing else, so the page is the
+identification line alone. `civilian.md` fills joint assignments and
+promotions that must stay off the page, and prints CAREER CHRONOLOGY, the
+earlier paragraphs, and a deployment. `enlisted.md` is the promotion dates
+in Associated Press style, including a frocked rank with no date, a flight
+block, and a joint assignment that must stay off the page. `cmsaf.md` prints
+the singular heading EFFECTIVE DATE OF PROMOTION. `wrapping.md` is a general
+officer with every section filled, a deployment note that holds two
+parentheticals, and enough sections that the text continues at full width
+under the photograph, which it draws from `photo.jpg` beside it. `civilian.md` prints the blank frame.
+
 ## usaf_memo
 
 A check that `#show: mainmatter` and `#mainmatter[…]` typeset the same
 memorandum. The show rule is handed the closing sections along with the body,
 and `split-closing` is what keeps them out of the body's rebuild pass; the
-plates call the function form, so `quillkit test` never exercises the show rule.
+plates call the function form, so `quillmark check` never exercises the show rule.
 
 ```sh
 # run from the repo root; needs a typst binary
@@ -287,7 +310,7 @@ it leaves, per AFH 33-337. The note is due only across the narrow band of body
 lengths where the section above stays behind and the section itself moves, so
 the check sweeps each combination of attachments, `cc:` and `DISTRIBUTION:`
 across that band rather than asserting on one fixture — one body length sits on
-a side of the band and passes either way. `quillkit test` renders each plate
+a side of the band and passes either way. `quillmark check` renders each plate
 once and cannot see it.
 
 ```sh
@@ -321,6 +344,30 @@ lines start page 2 above the signature block.
 node design/usaf_memo/render_fixture.mjs design/usaf_memo/fixtures/signers_4.md /tmp/s4.png 2026-10-15
 ```
 
+`indorsement_extras.md` is a `usaf_memo@0.4.0` memorandum with a coordinating
+indorsement that adds an attachment and a `cc:`. The helper renders each fixture
+against the version its `$quill` names.
+
+```sh
+node design/usaf_memo/render_fixture.mjs design/usaf_memo/fixtures/indorsement_extras.md /tmp/indorsement_extras.png
+```
+
+`levels.md` is a `usaf_memo@0.4.0` memorandum that nests one paragraph through
+all eight levels AFH 33-337 names, with subparagraphs under `b.` and under a
+two-digit paragraph, whose text starts at another place than under `a.` and
+under a one-digit one. It runs to four pages, so each continuation page shows
+its first line four lines below the page number.
+
+```sh
+node design/usaf_memo/render_fixture.mjs design/usaf_memo/fixtures/levels.md /tmp/levels.png 2026-12-19
+```
+
+`body_blocks.md` is a `usaf_memo@0.4.0` memorandum with a display equation and a code block between paragraphs and inside a bullet. Neither takes a number or letter, and those in the bullet hang under its text.
+
+```sh
+node design/usaf_memo/render_fixture.mjs design/usaf_memo/fixtures/body_blocks.md /tmp/body_blocks.png 2026-12-23
+```
+
 `check_signature_company.mjs` sweeps `usaf_memo@0.4.0` bodies across two pages of lengths, ending on paragraphs, tables, bullets and a block quote, with one and four signers and with an indorsement. It fails when a signature block is alone on its page or a render does not converge.
 
 ```sh
@@ -352,7 +399,7 @@ python3 design/usaf_envelope/validate_envelope.py design/usaf_envelope/fixtures/
 
 `validate_envelope.py` needs `pymupdf` and `pyyaml`.
 
-`quillkit test` renders the seed and the example and never reads where a line
+`quillmark check` renders the seed and the example and never reads where a line
 sits. The check reads the OCR read area, the barcode clear area, the two-line
 gap under the return address, and that a line does not land on another.
 
@@ -391,7 +438,7 @@ python3 design/usaf_letter/validate_letter.py design/usaf_letter/fixtures/maxima
 `validate_letter.py` needs `pymupdf` and `pyyaml`.
 
 AFH 33-337 places every element of a personal letter a stated number of lines
-below the one before it, and `quillkit test` renders the seed without reading a
+below the one before it, and `quillmark check` renders the seed without reading a
 single one of those offsets. The check reads them off the rendered baselines, in
 lines rather than points: the line is the stride of the sender's address block,
 a run of consecutive single-spaced lines, so a letter set at another
@@ -428,7 +475,7 @@ node design/usaf_paper/render_fixture.mjs design/usaf_paper/fixtures/cui.md /tmp
 node design/usaf_paper/render_fixture.mjs /tmp/seed.pdf
 ```
 
-`quillkit test` renders the one-page example and the templates, none of which
+`quillmark check` renders the one-page example and the templates, none of which
 wraps a subject, leaves a page, or carries a banner. The fixtures, by what each
 reaches that the others do not:
 

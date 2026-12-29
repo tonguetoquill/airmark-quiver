@@ -1,10 +1,11 @@
-// What `quillkit check` passes and this gate does not:
+// What `quillmark check` passes and this gate does not:
 // - a quill version that declares no example, its fields' `example:` and its
 //   kinds' `body.example`;
 // - an example that renders with a warning;
 // - templates/templates.json naming no publisher, an entry missing a field,
 //   a repeated id or file, a template file no entry names, and a template that
-//   fails to render or renders with a warning.
+//   fails to render or renders with a warning;
+// - a package mirrors.json records whose copy was edited here.
 // A `typst::pdf_ua` warning does not fail: the render exports a tagged PDF that
 // makes no PDF/UA-1 claim.
 // Each also renders to Word where its quill does. A `docx::` warning fails unless
@@ -16,8 +17,10 @@ import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { Engine, init } from "quillmark";
+import { Engine, init } from "@quillmark/wasm";
 import { fromDir } from "@quillmark/quiver/node";
+
+import { mirrorFailures } from "./mirror.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const templatesDir = join(repoRoot, "templates");
@@ -35,16 +38,19 @@ const WORD_TOLERATED = new Set([
   "docx::list_marker_replaced",
   "docx::page_number_frozen",
   "docx::rasterized",
-  "docx::spacing_frozen",
+  "docx::spacing_dropped",
   "docx::toc_frozen",
 ]);
 
 const WORD_KNOWN = {
-  "cyber_career_plan@0.1.0 example": ["docx::ink_dropped", "docx::shape_dropped"],
+  // The chart sets text in medium, semibold and extra bold, and Word holds a regular and a bold.
+  "cyber_career_plan@0.1.0 example": ["docx::font_weight_flattened"],
 };
 
 const failures = [];
 const fail = (what, message) => failures.push(`${what}: ${message}`);
+
+for (const [path, message] of mirrorFailures()) fail(path, message);
 
 const { Document } = await init();
 const quiver = await fromDir(repoRoot);

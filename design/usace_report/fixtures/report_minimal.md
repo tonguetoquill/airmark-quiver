@@ -1,4 +1,4 @@
-~~~
+~~~yaml
 $quill: usace_report@0.0.1
 cui:
   marking: "off"

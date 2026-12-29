@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: usaf_envelope@0.0
-$kind: main
 return:
   lines:
     - ORG/SYMBOL

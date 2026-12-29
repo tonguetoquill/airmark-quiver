@@ -180,7 +180,7 @@ def node(args):
 
 def seed():
     script = (
-        'import { init } from "quillmark"; import { fromDir } from "@quillmark/quiver/node";'
+        'import { init } from "@quillmark/wasm"; import { fromDir } from "@quillmark/quiver/node";'
         "await init(); const q = await (await fromDir(process.cwd())).getQuill('army_memo@0.1.0');"
         "process.stdout.write(q.seedDocument().toMarkdown());"
     )
@@ -192,7 +192,7 @@ def seed():
 
 def load_fixture(arg):
     text = seed() if arg == "seed" else Path(arg).read_text(encoding="utf8")
-    m = re.match(r"~~~\n(.*?)\n~~~\n?(.*)", text, re.S)
+    m = re.match(r"~~~yaml\n(.*?)\n~~~\n?(.*)", text, re.S)
     data = yaml.safe_load(m.group(1)) or {}
     return data, m.group(2), text
 
@@ -1493,9 +1493,9 @@ def validate(fixture_arg, pdf_path, today):
         if overflow:
             want_w = []
             if len(memo.memo_for) > 5:
-                want_w.append("main.addressing.memo_for")
+                want_w.append("document.addressing.memo_for")
             if len(memo.letterhead) > 5:
-                want_w.append("main.letterhead.letterhead_title")
+                want_w.append("document.letterhead.letterhead_title")
             got_w = sorted(re.sub(r"^.*?at (\S+):.*$", r"\1", w) for w in other if "validation::cardinality" in w)
             rep.expect("C57", got_w == sorted(want_w) and len(got_w) == len(other), f"warnings {other}")
             rows = address_rows[1:] if memo.memo_for else []

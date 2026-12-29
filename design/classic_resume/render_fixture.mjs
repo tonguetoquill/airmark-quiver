@@ -1,5 +1,5 @@
 // render_fixture.mjs — render a classic_resume fixture to PDF through the real
-// `Engine` (quillmark) and @quillmark/quiver, the pipeline `quillkit test`
+// `Engine` (@quillmark/wasm) and @quillmark/quiver, the pipeline `quillmark check`
 // uses. With no fixture, renders the document the schema seeds.
 //
 // Usage: node design/classic_resume/render_fixture.mjs [fixture.md] <output.pdf>
@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
-import { Engine, init } from "quillmark";
+import { Engine, init } from "@quillmark/wasm";
 import { fromDir } from "@quillmark/quiver/node";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -27,7 +27,7 @@ const { Document } = await init();
 
 const quiver = await fromDir(repoRoot);
 const engine = new Engine();
-const quill = await quiver.getQuill("classic_resume@0.2.0");
+const quill = await quiver.getQuill("classic_resume@0.3.0");
 
 const doc = fixturePath
   ? Document.parse(readFileSync(resolve(fixturePath), "utf8"))

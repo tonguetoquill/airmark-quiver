@@ -7,7 +7,7 @@
 // the foot of a page, so each ending (long and short paragraphs, tables under
 // and over the relocation budget, bullets, a block quote) is swept across two
 // pages of body lengths, with one and four signers and with an indorsement.
-// `quillkit test` renders each example once and sees neither.
+// `quillmark check` renders each example once and sees neither.
 //
 // Usage (from the repo root): node design/usaf_memo/check_signature_company.mjs
 //
@@ -17,7 +17,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
-import { Engine, init } from "quillmark";
+import { Engine, init } from "@quillmark/wasm";
 import { fromDir } from "@quillmark/quiver/node";
 const { Document } = await init();
 const quill = await (await fromDir(process.cwd())).getQuill("usaf_memo@0.4.0");
@@ -44,8 +44,8 @@ let bad = [], warn = [], n = 0;
 for (const [tn, tail] of Object.entries(tails)) for (const [sn, sg] of Object.entries(signers)) for (const ind of [false, true]) {
   if (ind && sn === "four") continue;
   for (let k = 0; k <= 150; k += 2) {
-    let md = `~~~\n$quill: usaf_memo@0.4.0\n$kind: main\naddressing:\n  memo_for: 123 OG/CC\n  memo_from: 123 CS/SCX\n  subject: Sweep\n  date: 2026-11-12\n  signature_block: "MARY E. BROWN, Maj, USAF\\\\\\nCommander"\n${sg}\n~~~\n\n${lead(k)}\n\n${tail}\n`;
-    if (ind) md += `\n~~~\n$kind: indorsement\naddressing:\n  from: 123 OG/CC\n  for: 123 CS/SCX\n  signature_block: "INDO R. SER, Col, USAF\\\\\\nCommander"\n~~~\n\n${lead(k)}\n\n${tail}\n`;
+    let md = `~~~yaml\n$quill: usaf_memo@0.4.0\naddressing:\n  memo_for: 123 OG/CC\n  memo_from: 123 CS/SCX\n  subject: Sweep\n  date: 2026-11-12\n  signature_block: "MARY E. BROWN, Maj, USAF\\\\\\nCommander"\n${sg}\n~~~\n\n${lead(k)}\n\n${tail}\n`;
+    if (ind) md += `\n# indorsement ::\n\n~~~yaml\naddressing:\n  from: 123 OG/CC\n  for: 123 CS/SCX\n  signature_block: "INDO R. SER, Col, USAF\\\\\\nCommander"\n~~~\n\n${lead(k)}\n\n${tail}\n`;
     const doc = Document.parse(md);
     const r = await engine.render(quill, doc, { format: "pdf" }, "2026-11-13");
     if ((r.warnings??[]).some(w => /converge|stabilize/.test(w.message))) warn.push(`${tn}-${sn}-${ind?"ind":"memo"}-${k}`);

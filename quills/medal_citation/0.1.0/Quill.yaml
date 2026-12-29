@@ -2,13 +2,14 @@ quill:
   name: medal_citation
   version: 0.1.0
   backend: typst
+  requires: ">=0.156"
   description: "Air and Space Achievement, Meritorious Service, and Air and Space Commendation Medal citations"
 
 typst:
   plate_file: plate.typ
 
 schema:
-  main:
+  document:
     description: "The certificate. Medal picks which. The accomplishments paragraph is 1350 characters, including spaces."
     fields:
       medal:
