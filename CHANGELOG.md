@@ -2,16 +2,291 @@
 
 ## Unreleased
 
-- **A draft DAF Form 1800 quill is added.** `daf1800@0.0.1` fills the
-  Operator's Inspection Guide and Trouble Report (DAFI 24-302). The sheets
-  stay in the fold-over order: page 3 of 3 beside page 1 of 3, then page 2 of
-  3. The fields follow the way an operator fills the form: the header, the 39
-  items to be checked, the daily sign-offs for days 1 through 31, the monthly
-  checks, and the discrepancy and maintenance report. The monthly and
-  discrepancy dates are dates. The header date stays Month/Year, which is
-  what that box asks for. Each row's status code is one choice of CT, CP,
-  DP, DM, W or N. The signature line stays a signature field. The example
-  leaves every box blank.
+- **A draft DAF Form 1800 quill is added.** `daf1800@0.0.1` fills the Operator's Inspection Guide and Trouble Report (DAFI 24-302). The sheets stay in the fold-over order: page 3 of 3 beside page 1 of 3, then page 2 of 3. The fields follow the way an operator fills the form: the header, the 39 items to be checked, the daily sign-offs for days 1 through 31, the monthly checks, and the discrepancy and maintenance report. The monthly and discrepancy dates are dates. The header date stays Month/Year, which is what that box asks for. Each row's status code is one choice of CT, CP, DP, DM, W or N. The signature line stays a signature field. The example leaves every box blank.
+
+- **Every quill needs Quillmark 0.156, and calls its first card `document:`.** Each version's `Quill.yaml` declares `document:` under `schema:`, where it declared `main:`, and `requires: ">=0.156"`, so an older host refuses the quill by name. Released versions change in place, with no new version: a document saved on Quillmark 0.154 or older opens and prints as before. An address in an error or a link reads `document.subject`, where it read `main.subject`. A save writes a newer storage version than 0.153 did, which a host on `@quillmark/wasm` 0.154 or older cannot open: upgrade every reader of a store before any writer.
+
+- **The templates are in Quillmark's new file form.** A title and each card stand on a `#` line, `# document :: Talking Paper` or `# experience :: Experience`, over a `~~~yaml` block of fields. A host on Quillmark 0.155 or older cannot read a titled one. Every template prints as before. The USAF Memo's Editor tip on indorsements names the editor's # Indorsement button, where it named Add Card.
+
+- **A blank title prints nothing, in every quill.** Quillmark 0.156 never prints a title's default. `classic_resume@0.3.0` and `usaf_paper@0.2.0` are new versions that hold their titles in the document's own title, with no default, and otherwise print as the versions before them, less the text under a heading that the next entry names. A new resume section starts with its usual heading written in, and clearing it hides it. A new paper has no kind of paper until someone types it, and one without it leaves out ON as well. The Classic Resume template pins `@0.3`, the five paper templates pin `@0.2`, and all six write their titles out and print as before.
+
+- **`classic_resume@0.3.0` takes text under the heading on Summary and Other section alone.** Experience, Education, Skills, Projects and Certifications hold their entries and nothing else, where a resume on `@0.1` or `@0.2` can print a paragraph above them. A resume moved from those versions keeps such a paragraph and does not print it, and its render warns `validation::body_disabled`. Move the text to the entry's details or to a Summary.
+
+- **Resumes and papers saved on the older versions keep their titles.** `classic_resume@0.1.0` and `@0.2.0`, and `usaf_paper@0.1.0` and `@0.1.1`, still declare the usual heading or Talking Paper as a default, which 0.156 reads for one purpose: a document stored by Quillmark 0.154 or older that never set a title is given it. A title cleared on purpose stays blank. A host must call `quill.conform(doc)` with the document's own version before it stores the document again or moves it to `classic_resume@0.3` or `usaf_paper@0.2`, or the title is lost. A new section on the older resumes starts with its heading written in too.
+
+- **`cyber_career_plan@0.1.0` keeps its spacing on Quillmark 0.154 and later.** Those releases print a blank name and three spaces the chart had set as nothing, which moved the page down and widened the record's rows until one could wrap. The chart prints as it did. Its Word export warns `docx::font_weight_flattened`, since Word holds a regular and a bold of its face and the chart uses weights between.
+
+- **The quiver checks against `@quillmark/wasm` 0.156.0, with the `quillmark` CLI 0.213.0 and `@quillmark/quiver` 0.45.0.** The deployed site runs on the same versions.
+
+- **`usaf_memo@0.4.2` and `@0.4.3` fold into `usaf_memo@0.4.0` and `@0.4.1`.** Both versions now carry what the two added: attachments, a `cc:` and a role on indorsements, numbering to the eighth level, and continuation pages that start four lines below the page number. The two patch directories are gone. A document naming `usaf_memo@0.4`, `@0.4.0` or `@0.4.1` opens, and one naming `@0.4.2` or `@0.4.3` does not resolve: change its `$quill` to `usaf_memo@0.4`. A document naming `@0.4.0` or `@0.4.1` can break its pages earlier than before.
+
+- **`usaf_memo@0.4.0` and `@0.4.1` print a display equation or code block without a paragraph number.** Each took a number or letter of its own on the line above it, which moved the numbers of the paragraphs after it. It now prints unnumbered between them, and under its subparagraph's text inside a bullet.
+
+- **The Rebuttal and Appointment Letter templates show their writing guidance.** It sat in Markdown comments, which a document drops when it is read, so nobody saw it. It is now in each template's Editor tips. The Formal Trip Report and USAF Personal Letter templates lose the same kind of comment, which repeated their sample text and field help. The pages print as before.
+
+## v0.50.0 - 2026-12-22
+
+- **An official Air Force biography quill is added.** `usaf_biography@0.0.1` typesets the AFH 33-337 official biography in Liberation Sans, the Arial-metric face. Every page carries the official biography banner and footer rule. The identification line prints in bold blue capitals at 13 points on the left margin, section headings are 11 points, and the body is 9 points on a 12.6-point line, all inside a one-inch margin. Status chooses the page: an officer or enlisted biography prints a rank and ASSIGNMENTS, and a civilian biography prints no rank and CAREER CHRONOLOGY. Joint assignments print only for an officer. Effective dates of promotion print only for an officer or an enlisted member, in Associated Press style, and the Chief Master Sergeant of the Air Force uses the singular heading. A section with nothing filled in does not print. The official photograph is an image field: a PNG or JPEG fills a 3.2 by 4 inch frame flush with the right margin and level with the first line of the narrative, and the text wraps beside it. With no picture attached the frame prints as a blank hairline box for public affairs to fill, or leaves the text at full width when turned off. The USAF Official Biography template pins `@0.0`. The quill is a `0.0.x` draft, packed only with `--drafts`. Contributed by [@nickmarshall3258](https://github.com/nickmarshall3258).
+
+- **`usaf_memo@0.4.3` numbers paragraphs as AFH 33-337 does to the eighth level, and starts a continuation page four lines below its page number.** A sixth-level paragraph takes an underlined letter, where it took an underlined number. A seventh reads `[1]` and an eighth `[a]`, where a memorandum nested past the sixth level failed to compile; a deeper one repeats `[a]`. A continuation page's first line sits on the fourth line below the page number, where it sat at the one-inch margin, half an inch below the number, so each continuation page holds a line or two less and a long memorandum can break its pages earlier. In a Word export the first nine levels count in Word's own numbering, which has nine, and a deeper paragraph keeps its label as text. Documents pinned to `usaf_memo@0.4` take the new version: a one-page memorandum with no paragraph past the fifth level prints as before.
+
+- **The quiver checks against `@quillmark/wasm` 0.153.0, with the `quillmark` CLI 0.206.0, and its app takes a picture.** An image field, such as the biography's photograph, has a picker for a PNG or JPEG with alt text beside it, and the preview, Download PDF and Download Word draw the picture. The deployed site keeps a picture until its page is reloaded, as it keeps the rest of a document. 0.153 saves a document under a newer storage version, which a host on an earlier `@quillmark/wasm` cannot open: upgrade every reader of a store before any writer. Every quill prints as before.
+
+## v0.49.0 - 2026-12-17
+
+- **`usaf_memo@0.4.2` indorsements take attachments, a `cc:` and a role.** Attachments and courtesy copies print below the endorser's signature block. Role sets the decision wording: coordinating prints Concur/Nonconcur and approving prints Approve/Disapprove. Left blank, the last indorsement approves and earlier ones coordinate, as before. The card is now titled Indorsement, and Memo For's help explains IN TURN. Documents pinned to `usaf_memo@0.4` take the new version and print as before.
+
+- **`usaf_memo@0.4.0` and `@0.4.1` read better with a screen reader.** The PDF takes the subject as its title, or Memorandum when the subject is blank, the letterhead seal carries alt text naming the Department of War or Department of Defense seal, and each signature field's tooltip says Signature, Signature of signer 2 and so on, or Indorsement signature, where it read the signature block's help text. The pages print as before.
+
+- **The quiver checks against `@quillmark/wasm` 0.151.0, with the `quillmark` CLI 0.205.0 and `@quillmark/quiver` 0.44.0.** The CLI that was quillkit is now `quillmark` on npm, so `npm test` and `npm run build` run `quillmark check` and `quillmark build`, and the engine is `@quillmark/wasm`: a host installs `@airmark/quiver @quillmark/quiver @quillmark/wasm` and imports `Engine` and `init` from `@quillmark/wasm`. A Word export now leaves a fractional spacing such as `v(1fr)` out where it froze its height, so `usace_report@0.0.1`'s page 2 runs on after the text where Word held the gap, and `cyber_career_plan@0.1.0`'s Word export no longer warns `docx::ink_dropped` or `docx::shape_dropped`. The PDFs print as before.
+
+- **The deployed site is the Quillmark App.** Studio is now the app the CLI serves: `npm run dev` runs `quillmark serve --watch`, which reloads the page on every save, and the Pages and Vercel deploys open each quill on its example under a head named Airmark Quiver, with a GitHub link to this repository. `app.yaml` names the site and keeps the author's controls (**Examples**, **Edit source** and the wasm stamp) on the deployed page.
+
+## v0.48.1 - 2026-12-03
+
+- **`usaf_memo@0.4.1`, `army_memo@0.1.1` and `usaf_paper@0.1.1` are back.** v0.48.0 removed them, though v0.46.0 and v0.47.0 had shipped them, so a document naming one of them did not resolve; it opens again. Each prints as it did in v0.47.0, with its running page number tagged as a page number like `@0.4.0` and `@0.1.0`. A document naming `@0.4`, `@0.1` or no version takes the patch version again, as it did before v0.48.0.
+
+- **`usace_report@0.0.1` prints its lists, tables and equations as it did before v0.48.0, and keeps their PDF/UA-1 tags.** v0.48.0 moved them: an appendix's tables sat at the left margin and its numbered items lost the space between them and their indents, a memo's tables and equations sat lower, a caption sat further from its table or equation in a report and an appendix, and nested items and roman numerals sat a little off. Each is back where it was. A table that outgrows a page now breaks across pages with its rows intact, where it ran off the page. Two things still differ from before v0.48.0: an item's text wraps under its own first line rather than back to the margin, and the items of one list start their text at one column, set by the list's widest number, so the text of i) lines up with ii) and of 1) with 10).
+
+## v0.48.0 - 2026-12-02
+
+- **The quiver checks against `quillmark` 0.146.0, with quillkit 0.35.0 and `@quillmark/quiver` 0.42.0.** A card kind takes body prose only where it declares `body:`, so the `body: { enabled: false }` blocks in `af4141@0.1.0`, `afmc_moa@0.0.1`, `classic_resume@0.1.0` and `@0.2.0`, `daf4392@0.1.0`, `medal_citation@0.1.0` and `usaf_envelope@0.0.1` are gone, and those kinds still take no body. `Quiver.yaml` is gone too, with its export: a host resolves `@airmark/quiver/package.json` to find the quills, and `npm run dev` runs `quillkit studio`. A built quiver is format 4, which a host reads with `@quillmark/quiver` 0.42 or later.
+
+- **`usace_report@0.0.1` tags its numbered lists and tables for PDF/UA-1.** A numbered list is Typst's own list, numbered 1), a), i) by level as before, and a table's caption sits above it outside the table, so the example exports PDF/UA-1, and its Word export no longer warns `docx::ink_dropped`. The pages print as before.
+
+- **`classic_resume@0.1.0` and `@0.2.0` declare `body:` on each section card that carries prose.** Quillmark 0.146 gives a card kind a body only where it declares one, and these cards relied on the old default, so they keep their bullets.
+
+- **`usaf_memo@0.4.1`, `army_memo@0.1.1` and `usaf_paper@0.1.1` fold into `usaf_memo@0.4.0`, `army_memo@0.1.0` and `usaf_paper@0.1.0`.** Their Word paragraph numbering, dashes and hints now ship under the version the web app already pins, and the three patch directories are gone; their schemas were the same. A document naming `@0.4`, `@0.1` or the full `0.4.0` or `0.1.0` opens as before; one naming `@0.4.1` or `@0.1.1` does not resolve.
+
+- **Each quill tags its running page number as a page number.** `usaf_memo@0.4.0`, `usaf_paper@0.1.0`, `army_memo@0.1.0`, `classic_resume@0.2.0`, `usaf_letter@0.1.0` and `usace_report@0.0.1` wrap the number in `pdf.artifact(kind: "page-number", ..)`, so the PDF marks it as a page number and a Word export writes it as a live `PAGE` field without inferring it from how it is spelt. The pages print as before.
+
+## v0.47.0 - 2026-11-29
+
+- **`classic_resume@0.1.0` and `@0.2.0` load under Quillmark 0.142.** The education entry's `details` field spells its schema out, where it merged it from the experience entry's with `<<`, which YAML 1.2 reads as an ordinary key. Both versions load the schema they loaded before, in place, with no new version.
+
+- **`cyber_career_plan@0.1.0` names each IDE and SDE look in full.** The eligibility windows read IDE 1st Look, IDE 2nd Look, IDE 3rd Look and IDE Last Look, and the same for SDE, where they read IDE 1st, 2nd, 3rd and final. On a wide timeline each name breaks after IDE or SDE to fit its year. Every document saved against the quill opens as before.
+
+- **`cyber_career_plan@0.1.0` puts Cyber 200 at 6 to 8 years of service.** The chart marks Cyber 200 at YG+6, where it marked YG+3, and a chart whose timeline starts past YG+6 with Cyber 200 unticked lists it before the window as due at YG+8. A chart that ticks Cyber 200 prints it struck at YG+6. Every document saved against the quill opens as before.
+
+- **The resume template's sample links point at `github.com/birdorbs`.** The `classic_resume` example values and `templates/classic_resume.md` name the Quillmark repository at its new GitHub organization, where they named `borb-sh`. The resumes print as before but for that link.
+
+- **The package carries its license.** `LICENSE` holds the Apache License 2.0 text the package declares, and the repository's `CONTRIBUTING.md` says how a contribution is licensed. The quills print as before.
+
+- **The three USACE drafts are one quill, `usace_report@0.0.1`.** Its Document field chooses a Technical Memorandum, a Report or a Report Appendix, and each prints as `usace_tech_memo@0.0.1`, `usace_major_report@0.0.1` and `usace_report_appendix@0.0.1` printed it: a Report is an MMR, MRR, EDR, DDR, Feasibility Study or Phase 1A report by its report type, and a Report Appendix is a standardized or Feasibility Study appendix by its appendix type. A new document is a Report. Those three quills are gone, and a document that names one needs `$quill: usace_report@0.0` and its fields moved under `document`: `value` names the document, and the memo's `memo` and `front_matter` become `memo` and `memo_front_matter`, the report's `report` and `front_matter` become `report` and `report_front_matter`, and the appendix's `appendix` stays `appendix`. `cui` stays where it was. The USACE templates write the new shape and render as before.
+
+## v0.46.0 - 2026-11-21
+
+- **`usaf_memo@0.4.1`, `army_memo@0.1.1` and `usaf_paper@0.1.1` take Quillmark's Word hints from the plate.** Each package has a `hints` argument (`frontmatter` in the Air Force memo, `mainmatter` in the Army memo, `paper` in the paper) that the plate sets to `qm.hints`, where each package carried its own copy of Quillmark's `hints.typ`. A package used without Quillmark leaves it out and marks nothing. The PDF and the Word file come out as before.
+
+- **Every quill declares its cards in one `schema:` block, and needs Quillmark 0.140.** `main` and each card kind sit side by side under `schema:`, where `main:` and `card_kinds:` were top-level sections. Released versions change in place, with no new version: documents name their kinds as before and every quill renders as before.
+
+- **`usaf_paper@0.1.1` numbers its paragraphs live in Word.** A background or position paper exported to Word numbers its paragraphs and subparagraphs with Word's own multilevel list, one paragraph style per level named Paper Paragraph 1 to 9, where each paragraph showed its number twice, once from Word and once as typed text ("1. 1. State the purpose"). The levels print 1., a., (1) and (a), as in the PDF, and Tab and Shift+Tab move a paragraph between them. A numbered list that starts past 1 after other text keeps its numbers as typed text. The PDF prints as before. Documents pinned to `usaf_paper@0.1` take the new version.
+
+- **`usaf_paper@0.1.1` keeps its dashes in Word.** A bulleted list in a paper exported to Word prints -, --, and so on, one more per level, as in the PDF, where each item carried a bullet. The PDF prints as before.
+
+- **`classic_resume@0.2.0` keeps its square bullets in Word.** A list in a resume exported to Word prints ■ as its bullet, the square the PDF draws, where each item carried a round bullet. The PDF prints as before.
+
+- **`usaf_memo@0.4.1` and `army_memo@0.1.1` number their paragraphs live in Word.** A memo exported to Word numbers its paragraphs and subparagraphs with Word's own multilevel list, one paragraph style per level named Memo Paragraph 1 to 9, where the numbers were typed text. Tab and Shift+Tab move a paragraph between levels, and the numbers follow an added, removed or moved paragraph. Each indorsement's paragraphs restart at 1. In the DAF style, a top-level paragraph is a level that counts but prints no number. The PDF prints as before. Documents pinned to `usaf_memo@0.4` or `army_memo@0.1` take the new version.
+
+- **`usaf_memo@0.4.1` names Copperplate Gothic Bold for its letterhead in Word.** A memo exported to Word sets the letterhead in Copperplate Gothic Bold, which Office ships, and keeps Copperplate CC as the font's alternate name, with Quillmark versions that read the quill's font hint. The PDF prints as before.
+
+- **`usaf_memo@0.4.0` keeps every signer on one page.** With three or four signers the block prints in two rows, and the first row now moves to the next page with the second when the second does not fit, so the most senior signer never starts a page alone, as AFH 33-337 requires. A memo whose signers already shared a page prints as before.
+
+- **`cyber_career_plan@0.1.0` lists CCMD under Staff & functional.** An officer who served at a Combatant Command ticks CCMD, after Joint Staff, and names the command in its detail, for example USCYBERCOM or USSTRATCOM. A chart that doesn't tick it prints CCMD as an open box beside the other staff tours; every document saved against the quill opens and renders as before.
+
+## v0.45.1 - 2026-11-14
+
+- **The USSF template's letterhead reads `Space Delta X`.** It read `Space Delta [X]`, and a bracket in a field is respelled `\[X\]` the first time the document is saved.
+
+## v0.45.0 - 2026-11-14
+
+- **Every quill declares `shape` where it declared `multiline`, and needs Quillmark 0.138.** A `text` field of several lines is `shape: lines` and a `richtext` field that holds lists or headings is `shape: blocks`; nothing a document holds changes. Quillmark 0.138 prints a newline inside a paragraph as a line break, so a paragraph wrapped across source lines in a document prints its wraps until the lines are joined.
+
+- **`usaf_memo@0.4.0` takes its lists of lines as rich text lines.** Memo For, From, the letterhead, cc, Distribution and every signature block, the memo's own, each additional signer's and each indorsement's, are one `richtext` field of `shape: lines`, where each was a list of lines. Each line of the field prints as one line: Enter and Shift+Enter both start a new one, and a blank line prints nothing. A line that opens like a list item or a heading, such as `1. Alpha`, prints as typed. A document that writes one of these as a list needs it written as text, one line each. References and attachments stay lists, one entry each. The `usaf_memo` templates write the new shape and render as before.
+
+- **`usaf_memo@0.4.0` takes its own signature block, and anyone else who signs under Additional.** `addressing.signature_block` and `addressing.authority_line` are the memo's own signer, as `usaf_memo@0.3.0` had them, and `additional.additional_signers` lists up to three more, each with a `signature_block` and an optional `authority_line`. A memo with nobody added prints as before. With more, everyone prints in pairs, most junior first, starting with the memo's own signature block. `signers` is gone: a document that writes it needs its first entry moved to `addressing` and the rest to `additional.additional_signers`. The `usaf_memo` templates write their signer this way and render as before.
+
+- **An Air Force envelope quill is added.** `usaf_envelope@0.0.1` typesets the face of an official envelope from AFH 33-337 chapter 22. The return address prints in capitals in the upper left, and OFFICIAL BUSINESS two lines below it unless the writer turns that off. The delivery address prints in 12-point Courier, blocked left near the middle of the barcode reader's area, and it is at most five lines: an optional account or mail stop, an optional attention line, the office symbol or the recipient, the street or post office box, and the city, state, and ZIP+4. A country prints alone as the last of those five; when every line above it is filled too, the account or mail stop does not print. A line longer than its area is cut off at the margin instead of wrapping onto the line below. The upper right stays clear for postage and the lower right stays clear for the barcode. `envelope.size` is a number-10, a monarch, a 6x9, a 9x12, or a 10x13, long edge across, and a number-10 is what a new document prints. Non-machineable prints NON-MACHINEABLE above the address when the sealed envelope is thicker than 1/4 inch. It is a `0.0.x` draft, packed only with `--drafts`. The USAF Envelope template pins `@0.0`.
+
+- **`usaf_memo@0.4.0` never leaves a signature block alone on a page.** When the body's last paragraph, table or block quote ends at the foot of a page, its last two lines, or a table's last row, now move to the next page with the signature block, as AFH 33-337 requires. This holds for the memo's own signature block and for each indorsement's. Before, the signature block could start the next page alone.
+
+## v0.44.0 - 2026-11-11
+
+- **`usaf_memo@0.4.0` takes up to four signers.** `signers` replaces
+  `signature_block` and `authority_line`: each signer has their own
+  `signature_block` and an optional `authority_line`. One signer prints as
+  `usaf_memo@0.3.0` printed its signature block. Two or more print in pairs,
+  most junior first: the junior at the left margin and the senior at 4.5
+  inches, with a second pair on a new row and, with three, the most senior
+  alone on the last row. Each signer gets their own digital signature field,
+  `Signature` for the first and `Signature_2` through `Signature_4` after it.
+  Documents pinned to `usaf_memo@0.3` render as before.
+
+- **`usaf_memo@0.4.0` nests its fields under their groups.** A document
+  writes the memo's fields under `addressing`, `letterhead`, `classification`
+  and `additional`, and an indorsement's under `addressing` and
+  `additional`, where `usaf_memo@0.3.0` took them flat. `classification` is
+  `classification.level`, beside `classification.dissemination`.
+
+- **`usaf_memo@0.4.0` shows links as links.** A Markdown link prints underlined in Word's hyperlink blue and stays clickable in the PDF.
+
+- **`usaf_memo@0.2.0` and `usaf_memo@0.3.0` show links as links.** A Markdown link prints underlined in Word's hyperlink blue and stays clickable in the PDF, where it printed as plain text.
+
+- **The `usaf_memo` templates use `usaf_memo@0.4`.** `usaf-default`,
+  `ussf-default`, `trip-report`, `rebuttal` and `appointment-letter` write
+  their fields under the 0.4 groups and their signer under `signers`. Each
+  renders as it did on `usaf_memo@0.3`.
+
+- **Every classic_resume text field takes Markdown, so any of them can hold a link.** `classic_resume@0.2.0` makes each field that was `text` a one-line `richtext`: the name, contacts, section titles, and every entry, project and skill field. `[Acme](https://acme.example)` prints as a live link and `*…*` or `**…**` style it; links print like the text around them. The PDF's title and author take the name's text without its formatting, and contacts and project links still become links on their own. Documents pinned to `@0.1` keep rendering on 0.1.0; the Classic Resume template now pins `@0.2`. A value written for 0.1 that holds `*`, `_`, `[` or a `<…>` tag reads as Markdown under 0.2.
+
+## v0.43.0 - 2026-11-08
+
+- **The quiver builds and checks against `@quillmark/wasm` 0.135.** Every quill, example and template renders unchanged under it with no warning. The README's Node example parses with `Document.parse`, the 0.135 name for `Document.fromMarkdown`.
+- **A USACE report appendix quill is added.** `usace_report_appendix@0.0.1`
+  typesets the Portland District ENC standardized report appendix: a purple
+  Standard Form 901 (11-18) CUI cover sheet, CONTENTS, TABLES, FIGURES and
+  EQUATIONS on roman pages, then APPENDIX A - TITLE from the letter and title
+  fields. `appendix.appendix_type` picks the Word template: a Standardized
+  Report Appendix uses the letter and title typed in, and each Feasibility
+  Study appendix (A Engineering to G Public Involvement) sets its own letter
+  and title, with FS Appendix B printing no executive summary. CONTENTS lists those front headings, indented with roman page
+  numbers, ahead of the appendix sections. `appendix.executive_summary`,
+  when filled, prints on page i before CONTENTS under a centered EXECUTIVE
+  SUMMARY, its headings numbered in bold capitals (1. INTRODUCTION) and
+  its subheadings numbered 1.1, as in the Feasibility Study appendix
+  templates. Left blank, the page is omitted. Heading 1s are its sections,
+  numbered A.1 in bold capitals, pages
+  number A-1, A-2, and tables and equations number Table A-1 and Equation A-1,
+  captioned above. The running header carries the project name under the CUI
+  banner. The face is Liberation Sans, an Arial metric-compatible. Under the
+  CUI designation block the cover prints the full DoDI 5230.24 distribution
+  statement (B to F) from the statement, up to three reasons, the date of
+  determination, and the referral office, and the export-control warning when
+  a reason is Export Controlled. A statement and reasons that DoDI 5230.24
+  Table 1 does not allow print a red CHECK DISTRIBUTION STATEMENT note.
+  Export Controlled outside statements B–E prints that note once. Statement
+  F with no referral office and no controlling office prints a note telling
+  the writer to fill in the office, and does not print the statement
+  sentence. `cui.marking` is `off`, `banners`, or `banners_and_cover`. Off,
+  the default, prints no banners and no cover. Banners puts the designation
+  block, statement and warning at the bottom right of the first page. It is
+  a `0.0.x` draft, packed only with `--drafts`. The USACE Report Appendix
+  template pins `@0.0`, as do seven USACE Feasibility Study Appendix
+  templates, A Engineering to G Public Involvement. Each carries its Word
+  template's executive summary guidance and page count (Cost Engineering's
+  template has none) and the template's skeleton sections.
+
+- **CUI markings are one choice and default to off.** `cui.marking` replaces
+  `cui_enabled` and `printing.cui_cover`. `off` prints no banners and no
+  Standard Form 901 cover, which is what a new document does. `banners`
+  prints the banners only. `banners_and_cover` prints the banners and the
+  cover, and the cover cannot print without the banners. `cui.distribution`
+  defaults to blank. When markings are on and it is blank, the page prints
+  a note telling the writer to choose a distribution and does not print one
+  for them. Fields in the CUI group drop the `cui_` prefix, so a `cui:`
+  block copies onto the technical memorandum and the major report as-is.
+
+- **A USACE Portland District ENC report quill is added.**
+  `usace_major_report@0.0.1` typesets the major maintenance report (MMR),
+  major rehabilitation report (MRR), engineering documentation report (EDR),
+  design documentation report (DDR), feasibility study and Phase 1A report: a
+  purple Standard Form 901 (11-18) CUI cover sheet, a title page with the
+  report number, the stacked location block, the project name, the design
+  stage and the month and year, then roman front matter: the executive
+  summary, whose headings print as 1. INTRODUCTION and 4.1 Plan Components,
+  CONTENTS, TABLES, FIGURES and EQUATIONS, APPENDICES, PERTINENT DATA,
+  PREVIOUS AND PLANNED REPORTS, and ACRONYMS AND ABBREVIATIONS. Each Heading 1
+  starts a page as SECTION 1 - TITLE, its pages number 1-1, 1-2, and its
+  tables and equations number Table 1-1 and Equation 1-1, captioned above.
+  Heading 2 prints as 1.1 in bold capitals; Heading 5 is bold underlined and
+  Heading 6 is underlined; numbered lists are 1) a) i). The report type prints
+  on the title page (MAJOR MAINTENANCE REPORT NO.) and, abbreviated, after the
+  design stage (30 Percent MMR, 30 Percent Feasibility Study) and in the
+  running header, which carries the project name and the stage in capitals
+  (PROJECT NAME 30% FEASIBILITY STUDY) under the CUI banner. A Phase 1A report
+  prints no number and no design stage: its title page prints Phase 1A Report
+  under the project name and Prepared By: US Army Corps of Engineers, Portland
+  District above the date, and its running header ends PHASE 1A. The face is
+  Liberation Sans, an Arial metric-compatible. Under the CUI designation block
+  the cover prints the full DoDI 5230.24 distribution statement (B to F) from
+  the statement, up to three reasons, the date of determination, and the
+  referral office, and the export-control warning when a reason is Export
+  Controlled. A statement and reasons that DoDI 5230.24 Table 1 does not allow
+  print a red CHECK DISTRIBUTION STATEMENT note. Export Controlled outside
+  statements B–E prints that note once. Statement F with no referral office
+  and no controlling office prints a note telling the writer to fill in the
+  office, and does not print the statement sentence. `cui.marking` is `off`,
+  `banners`, or `banners_and_cover`. Off, the default, prints no banners and
+  no cover. Banners puts the designation block, statement and warning at the
+  bottom right of the title page. It is a `0.0.x` draft, packed only with
+  `--drafts`. The USACE Major Maintenance Report, Major Rehabilitation Report,
+  Engineering Documentation Report, Design Documentation Report, Feasibility
+  Study and Phase 1A Report templates pin `@0.0`, each with its Word
+  template's executive summary headings, sections and appendices.
+
+- **CUI markings are one choice and default to off.** `cui.marking` replaces
+  `cui_enabled` and `printing.cui_cover`. `off` prints no banners and no
+  Standard Form 901 cover, which is what a new document does. `banners`
+  prints the banners only. `banners_and_cover` prints the banners and the
+  cover, and the cover cannot print without the banners. `cui.distribution`
+  defaults to blank. When markings are on and it is blank, the page prints
+  a note telling the writer to choose a distribution and does not print one
+  for them. Fields in the CUI group drop the `cui_` prefix, so a `cui:`
+  block copies onto the technical memorandum and the report appendix as-is.
+  `cover.typ` matches the technical memorandum, including the Statement F
+  fix and the single Export Controlled error.
+
+- **A USACE technical memorandum quill is added.** `usace_tech_memo@0.0.1`
+  typesets a Portland District ENC technical memorandum: a purple Standard
+  Form 901 (11-18) CUI cover sheet, a title page with the stacked location
+  block, roman front matter (CONTENTS through ACRONYMS), and a body whose
+  Heading 1s are Purpose, Summary, Discussion, Recommendation and
+  References. Captions sit above tables, figures and equations and number
+  straight through (Table 1, Figure 1, Equation 1). Typesetting follows the
+  Portland District ENC Word template: the title page puts the memorandum
+  number and location at the right and the study, subject, prepared-for/by
+  and date in the center; CONTENTS, TABLES, FIGURES and EQUATIONS share
+  roman pages; APPENDICES through ACRONYMS each start a page; Heading 1s
+  are the template's Heading 2 (12 pt bold capitals, 1.1 numbering, no
+  page break); Heading 5 is bold underlined and Heading 6 is underlined;
+  numbered lists are 1) a) i). Front matter uses roman page numbers; the
+  body uses 1-1. CUI banners print at the top and bottom of front-matter
+  and body pages when markings are on. Under the CUI designation block the
+  cover prints the full DoDI 5230.24 distribution statement (B to F) from
+  the statement, up to three reasons (full category headings), date of
+  determination, and referral office, and the export-control warning when
+  a reason is Export Controlled. Fields are grouped as the memorandum,
+  CUI, and front matter, and the example lives on the fields. `cui.marking`
+  is `off`, `banners`, or `banners_and_cover`. Off, the default, prints no
+  banners and no cover. Banners prints the banners and puts the designation
+  block, statement and warning at the bottom right of the title page.
+  Banners and cover prints the banners and the SF 901 cover. Prepared by
+  and the acronym list default to blank, so a
+  new document omits that title-page line and the ACRONYMS page. Invalid
+  letter/reason combinations and Statement A with CUI print a red check
+  note. Export Controlled outside statements B–E prints one note.
+  Statement F with no referral office and no controlling office prints a
+  note telling the writer to fill in the office, and does not print the
+  statement sentence. The face is Liberation Sans, an Arial
+  metric-compatible, because Arial itself cannot ship in the quiver. It
+  is a `0.0.x` draft, packed only with `--drafts`. The USACE Technical
+  Memorandum template pins `@0.0`.
+
+- **CUI markings are one choice and default to off.** `cui.marking` replaces
+  `cui_enabled` and `printing.cui_cover`. `off` prints no banners and no
+  Standard Form 901 cover, which is what a new document does. `banners`
+  prints the banners only. `banners_and_cover` prints the banners and the
+  cover, and the cover cannot print without the banners. `cui.distribution`
+  defaults to blank. When markings are on and it is blank, the page prints
+  a note telling the writer to choose a distribution and does not print one
+  for them. Fields in the CUI group drop the `cui_` prefix, so a `cui:`
+  block copies onto the report appendix and the major report as-is.
+
+- **The templates are published under Airmark.** `templates/templates.json`
+  is an object, `{ "publisher": "Airmark", "templates": [...] }`, where it was
+  the bare array of entries: `publisher` names the author a template library
+  shows on each template, and `templates` holds the entries unchanged. A
+  consumer that reads the manifest reads its entries from `templates`.
 
 ## v0.42.1 - 2026-10-30
 
@@ -20,6 +295,12 @@
   dropped a family run spanning an entire paragraph, list item, continuation
   or heading, and the paragraph drew in the body font. In `usaf_memo`, a
   code span or a strikethrough across a whole paragraph is kept too.
+
+- **A single reference wraps with the subject in `usaf_memo@0.3.0`.** The
+  subject and its parenthesized reference fill the line and wrap at the word
+  that no longer fits. A reference too long for the rest of the line no longer
+  drops whole to the next one, and a wrapped subject no longer pushes the
+  reference onto a line of its own.
 
 - **Bold renders in the `usaf_memo@0.3.0` tag line.** The quill bundles
   Spectral SC Bold, so a bold run in the tag line no longer draws in the
@@ -1024,7 +1305,7 @@ for the signer instead of the compile date.
   `quillkit test` renders agree. Nothing in a quill moves for either.
 
 - **`usaf_memo@0.3.0` drops the `box` around its date claim.**
-  [borb-sh/quillmark#1375](https://github.com/borb-sh/quillmark/pull/1375)
+  [birdorbs/quillmark#1375](https://github.com/birdorbs/quillmark/pull/1375)
   makes a `field-region` claim around inline content layout-neutral: each of the
   helper's two markers had trailed a space into the inline flow, 5.43pt across
   the pair at 12pt. `usaf_memo@0.3.0`'s date claim needed a `box` to absorb that,

@@ -1,29 +1,23 @@
-~~~card-yaml
-$quill: usaf_memo@0.3
-$kind: main
-letterhead_title:
-  - DEPARTMENT OF THE AIR FORCE
-  - YOUR SQUADRON HERE
-memo_for:
-  - ORG/SYM
-memo_from:
-  - ORG/SYMBOL
-subject: Trip Report, Destination, 4-6 November 2026
-date: today
-signature_block:
-  - FIRST M. LAST, Rank, USAF
-  - Duty Title
-attachments:
-  - Meeting minutes, 6 November 2026
-~~~
+~~~yaml
+$quill: usaf_memo@0.4
+addressing:
+  memo_for: ORG/SYM
+  memo_from: ORG/SYMBOL
+  subject: Trip Report, Destination, 4-6 November 2026
+  date: today
+  signature_block: |-
+    FIRST M. LAST, Rank, USAF
 
-<!-----------------------------------------------------
-AFH 33-337, 27 May 2015, p. 186.
-Each label leads its paragraph, followed by a colon:
-purpose, travelers, itinerary, discussion, and
-conclusions or recommendations. The memorandum numbers
-the paragraphs.
------------------------------------------------------->
+    Duty Title
+letterhead:
+  letterhead_title: |-
+    DEPARTMENT OF THE AIR FORCE
+
+    YOUR SQUADRON HERE
+additional:
+  attachments:
+    - Meeting minutes, 6 November 2026
+~~~
 
 PURPOSE: State why you went. Name the trip in a sentence.
 

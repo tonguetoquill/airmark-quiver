@@ -1,7 +1,7 @@
 // A U.S. Army memorandum per AR 25-50, "Preparing and Managing
 // Correspondence".
 //
-// #import "@local/tonguetoquill-army-memo:0.1.0": backmatter, frontmatter, mainmatter
+// #import "@local/tonguetoquill-army-memo:0.1.1": backmatter, frontmatter, mainmatter
 //
 // #show: frontmatter.with(
 //   office-symbol: "AFZC-SC",

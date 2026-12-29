@@ -1,6 +1,5 @@
-~~~card-yaml
+~~~yaml
 $quill: medal_citation@0.1
-$kind: main
 medal: Air and Space Achievement Medal
 recipient: Rank First M. Last
 reason: Outstanding Achievement

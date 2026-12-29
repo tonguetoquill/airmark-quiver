@@ -1,6 +1,6 @@
 // render_fixture.mjs — render an MOA fixture markdown file to PDF using the
 // real `Engine` (@quillmark/wasm) and @quillmark/quiver, the same
-// pipeline `npx quillkit test` uses.
+// pipeline `npx quillmark check` uses.
 //
 // Usage: node design/afmc_moa/render_fixture.mjs <fixture.md> <output.pdf>
 //
@@ -29,7 +29,7 @@ const quiver = await fromDir(repoRoot);
 const engine = new Engine();
 const quill = await quiver.getQuill("afmc_moa@0.0.1");
 
-const doc = Document.fromMarkdown(readFileSync(resolve(fixturePath), "utf8"));
+const doc = Document.parse(readFileSync(resolve(fixturePath), "utf8"));
 let result;
 try {
   result = await engine.render(quill, doc);

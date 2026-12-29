@@ -1,6 +1,5 @@
-~~~
-$quill: classic_resume@0.1.0
-$kind: main
+~~~yaml
+$quill: classic_resume@0.3.0
 name: John Doe
 contacts:
   - john.doe@example.com
@@ -13,9 +12,9 @@ font_size: 12
 margin: 0.5
 ~~~
 
-~~~
-$kind: certifications
-title: Active Certifications
+# certifications :: Active Certifications
+
+~~~yaml
 columns: 2
 items:
 - Offensive Security Certified Professional (OSCP)
@@ -24,8 +23,9 @@ items:
 - GIAC Machine Learning Engineer (GMLE)
 ~~~
 
-~~~
-$kind: skills
+# skills :: Skills
+
+~~~yaml
 columns: 2
 skills:
 - label: Programming
@@ -38,8 +38,9 @@ skills:
   items: AWS EC2/S3, Helm, Docker, Serverless
 ~~~
 
-~~~
-$kind: experience
+# experience :: Work Experience
+
+~~~yaml
 jobs:
 - company: Templar Archives Research Division
   dates: August 2024 – Present
@@ -74,8 +75,9 @@ jobs:
     - Awarded the Raynor's Star and Mar Sara Defense Medal for meritorious service against the Swarm.
 ~~~
 
-~~~
-$kind: education
+# education :: Education
+
+~~~yaml
 schools:
 - school: Carnegie Mellon University
   dates: December 2025
@@ -99,9 +101,9 @@ schools:
   location: Remote
 ~~~
 
-~~~
-$kind: other
-title: Cyber Competition
+# other :: Cyber Competition
+
+~~~yaml
 entries:
 - heading: 1st in SANS Academy Cup 2024
   details: |
@@ -117,8 +119,9 @@ entries:
     - Took first place against rival Army, Navy, and Coast Guard service academy teams.
 ~~~
 
-~~~
-$kind: projects
+# projects :: Projects
+
+~~~yaml
 projects:
 - name: TongueToQuill
   link: https://www.tonguetoquill.com
@@ -133,7 +136,7 @@ projects:
   details: |
     - An asynchronous scraping and enrichment library to automate cybersecurity research.
 - name: ADSBLookup
-  link: <closed source>
+  link: (closed source)
   details: |
     - Reversed the internal API of a popular ADSB web service to pull comprehensive live ADSB datasets; ported and exposed attributes in a user-friendly, Pandas-compatible Python library for data scientists.
 ~~~

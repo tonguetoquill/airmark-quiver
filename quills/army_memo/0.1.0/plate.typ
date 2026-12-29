@@ -1,5 +1,5 @@
 #import "@local/quillmark-helper:0.2.0" as qm
-#import "@local/tonguetoquill-army-memo:0.1.0": backmatter, date-pattern, frontmatter, mainmatter, render-task
+#import "@local/tonguetoquill-army-memo:0.1.1": backmatter, date-pattern, frontmatter, mainmatter, render-task
 
 #let addressing = qm.data.addressing
 #let letterhead = qm.data.letterhead
@@ -96,7 +96,7 @@
   font-size: body_font_size,
 )
 
-#mainmatter(references: additional.references)[
+#mainmatter(references: additional.references, hints: qm.hints)[
   #qm.data.at("$body")
 ]
 
