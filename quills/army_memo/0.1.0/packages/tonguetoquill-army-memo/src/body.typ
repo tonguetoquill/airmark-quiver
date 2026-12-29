@@ -162,6 +162,26 @@
 
 #let designator-indent(level) = INDENT_STEP * calc.min(level, INDENT_LEVELS)
 
+// Word's multilevel numbering for the body: each level's designator as
+// `label-for` prints it, and its indent.
+#let word-levels = (
+  (format: "decimal", suffix: ".  "),
+  (format: "lower-letter", suffix: ".  "),
+  (format: "decimal", prefix: "(", suffix: ")  "),
+  (format: "lower-letter", prefix: "(", suffix: ")  "),
+  (format: "decimal", suffix: "  ", underline: true),
+  (format: "decimal", suffix: "  ", underline: true),
+  (format: "lower-roman", suffix: ".  "),
+  (format: "lower-roman", suffix: ".  "),
+  (format: "lower-roman", suffix: ".  "),
+).enumerate().map(((level, spec)) => spec + (indent: designator-indent(level)))
+
+// A designator, marked as the number Word counts at `level`.
+#let word-designator(hints, level, number) = {
+  let it = designator(level, number)
+  if hints != none and level < word-levels.len() { hints.label(level + 1, it) } else { it }
+}
+
 #let reset-levels-from(level-counts, start) = {
   for child in range(start, numbering-formats.len()) {
     level-counts.insert(str(child), 1)
@@ -269,7 +289,7 @@
 // Typst's own show rules resolve, and buffers each paragraph, table, block
 // quote, code block, display equation and rule with its nesting level. The
 // second emits the buffer in document order, numbering as it goes.
-#let render-body(content, references: ()) = {
+#let render-body(content, references: (), hints: none) = {
   let PAR_BUFFER = state("PAR_BUFFER")
   PAR_BUFFER.update(())
   let NEST_DOWN = counter("NEST_DOWN")
@@ -433,132 +453,136 @@
     }
     if items.len() == 0 { return }
 
-    // AR 25-50 2-4b(4): a lone paragraph is not numbered; its subparagraphs
-    // are still lettered.
-    let numbered = items.filter(item => item.kind == "par" and item.nest-level == 0).len() > 1
+    // Each body is one Word list, its own instance.
+    let as-list = if hints == none { it => it } else { hints.list.with(word-levels, name: "Memo Paragraph") }
+    as-list({
+      // AR 25-50 2-4b(4): a lone paragraph is not numbered; its subparagraphs
+      // are still lettered.
+      let numbered = items.filter(item => item.kind == "par" and item.nest-level == 0).len() > 1
 
-    let level-counts = reset-levels-from((:), 0)
-    for (index, item) in items.enumerate() {
-      let kind = item.kind
-      let level = item.nest-level
-      let last = index == items.len() - 1
+      let level-counts = reset-levels-from((:), 0)
+      for (index, item) in items.enumerate() {
+        let kind = item.kind
+        let level = item.nest-level
+        let last = index == items.len() - 1
 
-      let place-table(it) = {
-        let placed = block(width: 100%, pad(x: TABLE_STROKE / 2, render-memo-table(it)))
+        let place-table(it) = {
+          let placed = block(width: 100%, pad(x: TABLE_STROKE / 2, render-memo-table(it)))
+          let offset = text-offset(level, level-counts)
+          if offset == 0pt { placed } else { pad(left: offset, placed) }
+        }
+        // A block quote's paragraphs keep each sentence's first and last two
+        // words together; a paragraph is cut where a page divides it.
+        let spaced = if kind in ("code", "display", "rule") { item.content } else {
+          sentence-spacing(item.content, glue: kind == "quote")
+        }
+        let flow-text = if kind in ("table", "quote", "code", "display", "rule") { none } else if kind == "continuation" {
+          [#h(text-offset(level, level-counts))#spaced]
+        } else if numbered or level > 0 {
+          let number = level-counts.at(str(level), default: 1)
+          level-counts.insert(str(level), number + 1)
+          level-counts = reset-levels-from(level-counts, level + 1)
+          [#h(designator-indent(level))#word-designator(hints, level, number)#spaced]
+        } else { spaced }
         let offset = text-offset(level, level-counts)
-        if offset == 0pt { placed } else { pad(left: offset, placed) }
-      }
-      // A block quote's paragraphs keep each sentence's first and last two
-      // words together; a paragraph is cut where a page divides it.
-      let spaced = if kind in ("code", "display", "rule") { item.content } else {
-        sentence-spacing(item.content, glue: kind == "quote")
-      }
-      let flow-text = if kind in ("table", "quote", "code", "display", "rule") { none } else if kind == "continuation" {
-        [#h(text-offset(level, level-counts))#spaced]
-      } else if numbered or level > 0 {
-        let number = level-counts.at(str(level), default: 1)
-        level-counts.insert(str(level), number + 1)
-        level-counts = reset-levels-from(level-counts, level + 1)
-        [#h(designator-indent(level))#designator(level, number)#spaced]
-      } else { spaced }
-      let offset = text-offset(level, level-counts)
-      let indent(body) = {
-        show LONG_TOKEN: break-long(width - offset)
-        if offset == 0pt { body } else { pad(left: offset, body) }
-      }
-      // A code block sets in the mono face at the body's size and pitch, in
-      // black, without highlighting. A word wider than the column breaks.
-      let code(source) = indent(context {
-        set text(font: DEFAULT_MONO_FONTS, size: text.size, fill: black)
-        let lines = source.split("\n").map(line => line.replace(LONG_TOKEN, m => {
-          let word = text(font: DEFAULT_MONO_FONTS, m.text)
-          if measure(word).width <= width - offset { m.text } else { m.text.clusters().join("\u{200B}") }
+        let indent(body) = {
+          show LONG_TOKEN: break-long(width - offset)
+          if offset == 0pt { body } else { pad(left: offset, body) }
+        }
+        // A code block sets in the mono face at the body's size and pitch, in
+        // black, without highlighting. A word wider than the column breaks.
+        let code(source) = indent(context {
+          set text(font: DEFAULT_MONO_FONTS, size: text.size, fill: black)
+          let lines = source.split("\n").map(line => line.replace(LONG_TOKEN, m => {
+            let word = text(font: DEFAULT_MONO_FONTS, m.text)
+            if measure(word).width <= width - offset { m.text } else { m.text.clusters().join("\u{200B}") }
+          }))
+          show raw: set text(font: DEFAULT_MONO_FONTS, size: text.size, fill: black)
+          raw(lines.join("\n"), block: true)
+        })
+        // A rule stands in a line of its own.
+        let rule(it) = indent(block(width: 100%, height: CAP_HEIGHT, {
+          set line(stroke: TABLE_STROKE + black)
+          place(horizon + left, it)
         }))
-        show raw: set text(font: DEFAULT_MONO_FONTS, size: text.size, fill: black)
-        raw(lines.join("\n"), block: true)
-      })
-      // A rule stands in a line of its own.
-      let rule(it) = indent(block(width: 100%, height: CAP_HEIGHT, {
-        set line(stroke: TABLE_STROKE + black)
-        place(horizon + left, it)
-      }))
-      let emitted = if kind == "table" {
-        place-table(spaced)
-      } else if kind == "code" {
-        code(item.content.text)
-      } else if kind == "quote" {
-        set par(spacing: LEADING + LINE)
-        indent(spaced)
-      } else if kind == "display" {
-        // Typst's math face, centered, as an equation sets where it is written.
-        indent(block(width: 100%, {
-          set text(font: "New Computer Modern Math")
-          align(center, spaced)
-        }))
-      } else if kind == "rule" {
-        rule(spaced)
-      } else { par(flow-text) }
+        let emitted = if kind == "table" {
+          place-table(spaced)
+        } else if kind == "code" {
+          code(item.content.text)
+        } else if kind == "quote" {
+          set par(spacing: LEADING + LINE)
+          indent(spaced)
+        } else if kind == "display" {
+          // Typst's math face, centered, as an equation sets where it is written.
+          indent(block(width: 100%, {
+            set text(font: "New Computer Modern Math")
+            align(center, spaced)
+          }))
+        } else if kind == "rule" {
+          rule(spaced)
+        } else { par(flow-text) }
 
-      // AR 25-50 2-4b(2): one blank line between paragraphs and subparagraphs.
-      if index > 0 { blank-line() }
+        // AR 25-50 2-4b(2): one blank line between paragraphs and subparagraphs.
+        if index > 0 { blank-line() }
 
-      let lines = if kind == "table" { none } else { line-count(emitted, width) }
-      if kind == "table" {
-        if last {
-          let found = find-table(item.content)
-          let grid = if found != none { table-grid(found) }
-          if grid == none {
-            let height = measure(emitted, width: width).height
-            block(sticky: height <= (page.height - 2 * MARGIN) / 3, emitted)
-          } else if grid.rows - 2 <= grid.header-rows {
-            block(breakable: false, sticky: true, emitted)
+        let lines = if kind == "table" { none } else { line-count(emitted, width) }
+        if kind == "table" {
+          if last {
+            let found = find-table(item.content)
+            let grid = if found != none { table-grid(found) }
+            if grid == none {
+              let height = measure(emitted, width: width).height
+              block(sticky: height <= (page.height - 2 * MARGIN) / 3, emitted)
+            } else if grid.rows - 2 <= grid.header-rows {
+              block(breakable: false, sticky: true, emitted)
+            } else {
+              // The table's last two rows are a table of their own that sticks
+              // to the closing, its columns as wide as the whole table's. It
+              // repeats the header when it starts a page.
+              let from = grid.rows - 2
+              block(below: 0pt, {
+                place-table(table-rows(spaced, row => row < from))
+                [#metadata(none)<army-memo-table-head>]
+              })
+              block(above: 0pt, breakable: false, sticky: true, context {
+                let head = query(<army-memo-table-head>)
+                let moved = head.len() > 0 and here().page() > head.last().location().page()
+                place-table(table-rows(spaced, row => row >= from, header: moved))
+              })
+            }
           } else {
-            // The table's last two rows are a table of their own that sticks
-            // to the closing, its columns as wide as the whole table's. It
-            // repeats the header when it starts a page.
-            let from = grid.rows - 2
-            block(below: 0pt, {
-              place-table(table-rows(spaced, row => row < from))
-              [#metadata(none)<army-memo-table-head>]
-            })
-            block(above: 0pt, breakable: false, sticky: true, context {
-              let head = query(<army-memo-table-head>)
-              let moved = head.len() > 0 and here().page() > head.last().location().page()
-              place-table(table-rows(spaced, row => row >= from, header: moved))
-            })
+            block(emitted)
           }
-        } else {
-          block(emitted)
-        }
-      } else if last and kind in ("par", "continuation") and lines > 3 {
-        // AR 25-50 2-5c(4): the closing never starts a page without the last
-        // two lines of the text above it. They are a block of their own that
-        // sticks to the closing; the lines above may still divide (2-5c(1)).
-        let g = sentence-safe-gap(flow-text, gap-after-lines(flow-text, lines - 2, width))
-        if g < 1 {
+        } else if last and kind in ("par", "continuation") and lines > 3 {
+          // AR 25-50 2-5c(4): the closing never starts a page without the last
+          // two lines of the text above it. They are a block of their own that
+          // sticks to the closing; the lines above may still divide (2-5c(1)).
+          let g = sentence-safe-gap(flow-text, gap-after-lines(flow-text, lines - 2, width))
+          if g < 1 {
+            block(breakable: true, emitted)
+          } else {
+            let parts = cut-at-gap(flow-text, g)
+            emit-paragraph(parts.head, line-count(par(parts.head), width), width)
+            block(breakable: false, sticky: true, par(parts.tail))
+          }
+        } else if last and kind == "code" and item.content.text.split("\n").len() > 3 {
+          let source = item.content.text.split("\n")
+          block(breakable: true, code(source.slice(0, -2).join("\n")))
+          block(breakable: false, sticky: true, code(source.slice(-2).join("\n")))
+        } else if last and kind in ("quote", "code") and lines > 3 {
+          let at = n => CAP_HEIGHT.to-absolute() + n * LINE.to-absolute()
+          keep-with-closing(at(lines - 1), at(lines - 2.5))
           block(breakable: true, emitted)
+        } else if last {
+          block(breakable: false, sticky: true, emitted)
+        } else if kind in ("par", "continuation") {
+          // A heading standing as a paragraph keeps with what follows it.
+          emit-paragraph(flow-text, lines, width, sticky: item.at("heading", default: false))
         } else {
-          let parts = cut-at-gap(flow-text, g)
-          emit-paragraph(parts.head, line-count(par(parts.head), width), width)
-          block(breakable: false, sticky: true, par(parts.tail))
+          // AR 25-50 2-5c(1): a block of three lines or fewer never splits.
+          block(breakable: lines > 3, emitted)
         }
-      } else if last and kind == "code" and item.content.text.split("\n").len() > 3 {
-        let source = item.content.text.split("\n")
-        block(breakable: true, code(source.slice(0, -2).join("\n")))
-        block(breakable: false, sticky: true, code(source.slice(-2).join("\n")))
-      } else if last and kind in ("quote", "code") and lines > 3 {
-        let at = n => CAP_HEIGHT.to-absolute() + n * LINE.to-absolute()
-        keep-with-closing(at(lines - 1), at(lines - 2.5))
-        block(breakable: true, emitted)
-      } else if last {
-        block(breakable: false, sticky: true, emitted)
-      } else if kind in ("par", "continuation") {
-        // A heading standing as a paragraph keeps with what follows it.
-        emit-paragraph(flow-text, lines, width, sticky: item.at("heading", default: false))
-      } else {
-        // AR 25-50 2-5c(1): a block of three lines or fewer never splits.
-        block(breakable: lines > 3, emitted)
       }
-    }
+    })
   }
 }
