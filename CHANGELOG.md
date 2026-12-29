@@ -2,23 +2,6 @@
 
 ## v0.51.0 - 2026-12-29
 
-- Take body text in classic_resume 0.3.0 on Summary and Other section alone
-- Check against Quillmark 0.156.0, with the quillmark CLI 0.213.0
-- Say in the changelog to conform a document before moving its version
-- Let a blank title print nothing, with classic_resume 0.3.0 and usaf_paper 0.2.0
-- Say in the changelog that an unset resume heading stays gone until typed
-- Print nothing for a blank section heading in classic_resume (#402)
-- Fix the blank heading in classic_resume 0.1.0 and 0.2.0, with no new version
-- Add classic_resume 0.3.0, where a blank section heading prints nothing
-- Name the editor's Indorsement button in the USAF Memo tip
-- Rename each quill's main card to the document card, and convert the documents to the 0.156 file form
-- usaf_memo: fold 0.4.2 and 0.4.3 into 0.4.0 and 0.4.1, and carry typst-usaf-memo 5.3.2 (#399)
-- Show hidden template guidance as Editor tips (#400)
-- Credit nickmarshall3258 for usaf_biography in the changelog (#398)
-
-
-## Unreleased
-
 - **Every quill needs Quillmark 0.156, and calls its first card `document:`.** Each version's `Quill.yaml` declares `document:` under `schema:`, where it declared `main:`, and `requires: ">=0.156"`, so an older host refuses the quill by name. Released versions change in place, with no new version: a document saved on Quillmark 0.154 or older opens and prints as before. An address in an error or a link reads `document.subject`, where it read `main.subject`. A save writes a newer storage version than 0.153 did, which a host on `@quillmark/wasm` 0.154 or older cannot open: upgrade every reader of a store before any writer.
 
 - **The templates are in Quillmark's new file form.** A title and each card stand on a `#` line, `# document :: Talking Paper` or `# experience :: Experience`, over a `~~~yaml` block of fields. A host on Quillmark 0.155 or older cannot read a titled one. Every template prints as before. The USAF Memo's Editor tip on indorsements names the editor's # Indorsement button, where it named Add Card.
