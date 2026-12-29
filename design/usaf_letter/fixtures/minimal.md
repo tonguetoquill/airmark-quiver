@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: usaf_letter@0.1
-$kind: main
 date: 2026-09-15
 letterhead_title: ["DEPARTMENT OF THE AIR FORCE", "123D EXAMPLE SQUADRON"]
 letter_from:

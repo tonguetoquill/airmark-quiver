@@ -3,7 +3,7 @@
 Development scaffolding for quills — fixtures, render helpers, and validators.
 
 This directory lives **outside `quills/`** on purpose: `package.json` publishes
-`quills` and `Quiver.yaml` only, so nothing here ships to npm consumers.
+`quills` and `templates` only, so nothing here ships to npm consumers.
 
 ## afmc_moa
 
@@ -156,7 +156,7 @@ what was typed and the line it is signed on, on the one page.
 
 A career plan is a one-page leave-behind, and two levers can cost it that page:
 `timeline_years` — more years narrow the columns, and a mark that wrapped to
-fit one would make the timeline taller — and the typed notes. `quillkit test`
+fit one would make the timeline taller — and the typed notes. `quillmark check`
 renders the near-empty seed and never sees either, so the check sweeps every
 fixture across the windows the schema recommends:
 
@@ -179,19 +179,120 @@ node design/classic_resume/render_fixture.mjs /tmp/seed.pdf
 `maximal.md` is the package's own example resume, so its render is comparable
 against `thumbnail.png` upstream. At 12pt it runs onto a second page, which is
 where the running head is exercised. `minimal.md` is the one the gate cannot
-reach: a4 at 11pt, a contact with nothing to link, a Summary with an empty
-title whose body is prose and a list, a retitled section, a Certifications list
-at three columns, a project with nothing to link, a job whose details are a
-sentence rather than a list, and a job at each of the four fills of its second
+reach: a4 at 11pt, a contact with nothing to link, a Summary with no title,
+which prints no heading, over prose and a list, a retitled section, a
+Certifications list at three columns, a project with nothing to link, a job
+whose details are a sentence rather than a list, and a job at each of the four fills of its second
 line — both halves, each half alone, and neither, which is the fill that prints
 no second line at all.
+
+## usace_report
+
+Fixtures and a render helper for the `usace_report` quill. A fixture's prefix
+names the document it sets: `memo_` a Technical Memorandum, `report_` a
+Report, `appendix_` a Report Appendix.
+
+```sh
+# render a fixture (run from the repo root; .png writes one image per page,
+# anything else a PDF; the trailing date is the one `date: today` prints)
+node design/usace_report/render_fixture.mjs design/usace_report/fixtures/report_maximal.md /tmp/max.png 2026-10-27
+
+# with no fixture, renders the document the schema seeds, a Report
+node design/usace_report/render_fixture.mjs /tmp/seed.pdf
+```
+
+The quill's example is a Report, so `memo_example.md` and
+`appendix_example.md` are the filled-in Technical Memorandum and Report
+Appendix the gate does not render.
+
+`memo_export_controlled.md` is Distribution Statement D with Controlled Technical
+Information and Export Controlled: the cover prints the full statement and
+the export-control warning under the designation block. The date of
+determination matches the memorandum date (19 APR 2022).
+
+`memo_cover_off.md` sets `marking` to `banners`, so the designation block,
+distribution statement and export warning land at the bottom right of the
+title page and the Standard Form 901 cover does not print.
+
+`appendix_minimal.md` fills only the letter and title. `appendix_no_cui.md` sets `marking` to
+`off`, so the cover and banners drop. `appendix_maximal.md` fills every field, and
+`appendix_long_values.md` wraps the title, the project name in the running header, and
+a section heading and its CONTENTS line.
+
+`appendix_export_controlled.md` is Distribution Statement D for Controlled Technical
+Information and Export Controlled: the cover prints the full statement and the
+export-control warning under the designation block. `appendix_cover_off.md` is the same
+statement with `marking` set to `banners`, so the designation block, statement
+and warning print at the bottom right of the CONTENTS page.
+
+`appendix_executive_summary.md` fills `executive_summary` with a lead paragraph and two
+headings, so page i is the EXECUTIVE SUMMARY with 1. INTRODUCTION and
+2. PURPOSE, CONTENTS moves to page ii and lists EXECUTIVE SUMMARY on page i,
+and with `marking` set to `banners` the designation block prints on page i.
+
+`report_minimal.md` sets `marking` to `off` with every report field blank and no acronyms: the
+title page prints MAJOR MAINTENANCE REPORT and MMR alone, the front matter is
+CONTENTS on page i, and the running header is MMR. `report_maximal.md` is an MRR with
+every field filled, an Other distribution, all eight executive-summary
+headings, every appendix and front-matter table, headings 1 to 6, both list
+kinds six levels deep, tables and equations in several sections, and a block
+quote. `report_long_values.md` wraps the report number, the location lines, the
+project name, the design stage, a CUI POC, an appendix title, a previous
+report's number and title, an acronym's description, a SECTION heading and its
+CONTENTS line, and a table header; the running header wraps to three lines and
+pushes the text down.
+
+`report_export_controlled.md` is Distribution Statement D for Controlled Technical
+Information and Export Controlled: the cover prints the full statement and the
+export-control warning under the designation block. `report_cover_off.md` is the same
+statement with `marking` set to `banners`, so the designation block, statement
+and warning print at the bottom right of the title page.
+
+`report_edr.md`, `report_ddr.md` and `report_feasibility_study.md` are the same report as each
+type with `marking` set to `banners`: the title page prints ENGINEERING
+DOCUMENTATION REPORT NO., DESIGN DOCUMENTATION REPORT NO. or FEASIBILITY STUDY
+NO., then 30 Percent EDR, 30 Percent DDR or 30 Percent Feasibility Study, and
+the running header ends 30% EDR, 30% DDR or 30% FEASIBILITY STUDY.
+
+`report_phase_1a.md` is a Phase 1A report with a report number and a design stage
+filled in, neither of which prints: the location lines stand alone at the top
+right, Phase 1A Report prints under the project name, Prepared By: US Army
+Corps of Engineers, Portland District prints above the date, and the running
+header ends PHASE 1A.
+
+`report_executive_summary_levels.md` puts Heading 2s and a Heading 3 in the executive
+summary: under 2. RECOMMENDED PLAN they print 2.1, 2.1.1 and 2.2 in bold as
+typed, and the next Heading 1 prints 3.
+
+## usaf_biography
+
+Fixtures and a render helper for the `usaf_biography` quill.
+
+```sh
+# render a fixture to PDF (run from the repo root)
+node design/usaf_biography/render_fixture.mjs design/usaf_biography/fixtures/wrapping.md /tmp/bio.pdf
+
+# with no fixture, renders the document the schema seeds
+node design/usaf_biography/render_fixture.mjs /tmp/seed.pdf
+```
+
+`minimal.md` is a civilian name and nothing else, so the page is the
+identification line alone. `civilian.md` fills joint assignments and
+promotions that must stay off the page, and prints CAREER CHRONOLOGY, the
+earlier paragraphs, and a deployment. `enlisted.md` is the promotion dates
+in Associated Press style, including a frocked rank with no date, a flight
+block, and a joint assignment that must stay off the page. `cmsaf.md` prints
+the singular heading EFFECTIVE DATE OF PROMOTION. `wrapping.md` is a general
+officer with every section filled, a deployment note that holds two
+parentheticals, and enough sections that the text continues at full width
+under the photograph, which it draws from `photo.jpg` beside it. `civilian.md` prints the blank frame.
 
 ## usaf_memo
 
 A check that `#show: mainmatter` and `#mainmatter[…]` typeset the same
 memorandum. The show rule is handed the closing sections along with the body,
 and `split-closing` is what keeps them out of the body's rebuild pass; the
-plates call the function form, so `quillkit test` never exercises the show rule.
+plates call the function form, so `quillmark check` never exercises the show rule.
 
 ```sh
 # run from the repo root; needs a typst binary
@@ -209,7 +310,7 @@ it leaves, per AFH 33-337. The note is due only across the narrow band of body
 lengths where the section above stays behind and the section itself moves, so
 the check sweeps each combination of attachments, `cc:` and `DISTRIBUTION:`
 across that band rather than asserting on one fixture — one body length sits on
-a side of the band and passes either way. `quillkit test` renders each plate
+a side of the band and passes either way. `quillmark check` renders each plate
 once and cannot see it.
 
 ```sh
@@ -230,6 +331,95 @@ python3 design/usaf_memo/check_table_signature.py
 TYPST=/path/to/typst python3 design/usaf_memo/check_table_signature.py
 ```
 
+A render helper and fixtures for `usaf_memo@0.4.0`'s signers. `signers_1.md`
+through `signers_4.md` hold the same memorandum signed by one to four people,
+the second carrying an authority line, so a row whose name lines must stay level
+across a closing line is in every fixture past the first. `signers_1.md` renders
+identically to the same memorandum on `usaf_memo@0.3.0`. `signature_tail.md`
+ends on an 18-line paragraph that fills page 1 to its last line: its last two
+lines start page 2 above the signature block.
+
+```sh
+# run from the repo root; .png writes one image per page, anything else a PDF
+node design/usaf_memo/render_fixture.mjs design/usaf_memo/fixtures/signers_4.md /tmp/s4.png 2026-10-15
+```
+
+`indorsement_extras.md` is a `usaf_memo@0.4.0` memorandum with a coordinating
+indorsement that adds an attachment and a `cc:`. The helper renders each fixture
+against the version its `$quill` names.
+
+```sh
+node design/usaf_memo/render_fixture.mjs design/usaf_memo/fixtures/indorsement_extras.md /tmp/indorsement_extras.png
+```
+
+`levels.md` is a `usaf_memo@0.4.0` memorandum that nests one paragraph through
+all eight levels AFH 33-337 names, with subparagraphs under `b.` and under a
+two-digit paragraph, whose text starts at another place than under `a.` and
+under a one-digit one. It runs to four pages, so each continuation page shows
+its first line four lines below the page number.
+
+```sh
+node design/usaf_memo/render_fixture.mjs design/usaf_memo/fixtures/levels.md /tmp/levels.png 2026-12-19
+```
+
+`body_blocks.md` is a `usaf_memo@0.4.0` memorandum with a display equation and a code block between paragraphs and inside a bullet. Neither takes a number or letter, and those in the bullet hang under its text.
+
+```sh
+node design/usaf_memo/render_fixture.mjs design/usaf_memo/fixtures/body_blocks.md /tmp/body_blocks.png 2026-12-23
+```
+
+`check_signature_company.mjs` sweeps `usaf_memo@0.4.0` bodies across two pages of lengths, ending on paragraphs, tables, bullets and a block quote, with one and four signers and with an indorsement. It fails when a signature block is alone on its page or a render does not converge.
+
+```sh
+# run from the repo root; needs pdftotext
+node design/usaf_memo/check_signature_company.mjs
+```
+
+`check_signer_rows.mjs` sweeps a `usaf_memo@0.4.0` body with three and four signers across the first page break. It fails when the signers' two rows land on different pages or a render does not converge.
+
+```sh
+# run from the repo root; needs pdftotext
+node design/usaf_memo/check_signer_rows.mjs
+```
+
+## usaf_envelope
+
+Fixtures, a render helper, and a layout check for the `usaf_envelope` quill.
+
+```sh
+# render a fixture to PDF (run from the repo root)
+node design/usaf_envelope/render_fixture.mjs design/usaf_envelope/fixtures/example.md /tmp/envelope.pdf
+
+# with no fixture, renders the document the schema seeds
+node design/usaf_envelope/render_fixture.mjs /tmp/seed.pdf
+
+# measure the rendered PDF against AFH 33-337 chapter 22 (`seed` in place of a fixture)
+python3 design/usaf_envelope/validate_envelope.py design/usaf_envelope/fixtures/example.md /tmp/envelope.pdf
+```
+
+`validate_envelope.py` needs `pymupdf` and `pyyaml`.
+
+`quillmark check` renders the seed and the example and never reads where a line
+sits. The check reads the OCR read area, the barcode clear area, the two-line
+gap under the return address, and that a line does not land on another.
+
+- `example.md`: the filled number-10, attention line over an office symbol.
+- `five-line.md`: all five delivery lines, with NON-MACHINEABLE above them.
+- `international.md`: a country on its own last line, and no OFFICIAL BUSINESS.
+- `long-line.md`: a return line cut off before the postage, and a delivery
+  line long enough that the block shifts left and stops half an inch from the
+  right edge.
+- `overflow-return.md`, `overflow-delivery.md`: the lines from the review that
+  wrapped onto the line below. Each stays one line and is cut off at its margin.
+- `hyphenated.md`: the same cutoff where the line is full of hyphens, which is
+  where a line breaker would otherwise split it.
+- `six-lines.md`: all six delivery fields filled. Five lines print, and the
+  country is the last. The account line is the one that does not print.
+- `flat.md`: a 9x12, with the address still in the bottom 2 3/4 inches.
+- `booklet.md`: a 6x9. `catalog.md`: a 10x13. The address stays in that same band.
+- `monarch.md`: four return lines and NON-MACHINEABLE on the short envelope.
+- `lowercase.md`: mixed-case typing, which prints in capitals.
+
 ## usaf_letter
 
 Fixtures and a layout check for the `usaf_letter` quill.
@@ -248,7 +438,7 @@ python3 design/usaf_letter/validate_letter.py design/usaf_letter/fixtures/maxima
 `validate_letter.py` needs `pymupdf` and `pyyaml`.
 
 AFH 33-337 places every element of a personal letter a stated number of lines
-below the one before it, and `quillkit test` renders the seed without reading a
+below the one before it, and `quillmark check` renders the seed without reading a
 single one of those offsets. The check reads them off the rendered baselines, in
 lines rather than points: the line is the stride of the sender's address block,
 a run of consecutive single-spaced lines, so a letter set at another
@@ -285,7 +475,7 @@ node design/usaf_paper/render_fixture.mjs design/usaf_paper/fixtures/cui.md /tmp
 node design/usaf_paper/render_fixture.mjs /tmp/seed.pdf
 ```
 
-`quillkit test` renders the one-page example and the templates, none of which
+`quillmark check` renders the one-page example and the templates, none of which
 wraps a subject, leaves a page, or carries a banner. The fixtures, by what each
 reaches that the others do not:
 

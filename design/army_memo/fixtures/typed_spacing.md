@@ -1,6 +1,5 @@
-~~~
+~~~yaml
 $quill: army_memo@0.1
-$kind: main
 addressing:
   memo_for:
     - "Commander, U.S. Army Garrison Fort Bliss (IMBL-ZA), 1733 Pleasonton Road, Fort Bliss, Texas 79916-6812"

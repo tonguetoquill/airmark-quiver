@@ -17,7 +17,7 @@ spaced lines, so its stride is what one line is at whatever size the letter is
 set in. A change of `font_size` moves every baseline and leaves every number
 here where it was.
 
-`quillkit test` renders each quill's example document and reports that it
+`quillmark check` renders each quill's example document and reports that it
 rendered. The offsets are what it cannot see.
 
 Needs `pymupdf` and `pyyaml`.
@@ -34,19 +34,17 @@ PT_PER_IN = 72.0
 # are integers of a ~14pt line, so this separates none of them.
 EPS_PT = 0.5
 
-# A Quillmark document is a sequence of `~~~`-fenced card-yaml blocks, each
-# followed by that card's markdown body. A personal letter is one main card.
-CARD_FENCE_RE = re.compile(r"^~~~\n(.*?)\n~~~\n?", re.MULTILINE | re.DOTALL)
+# A personal letter is one document card: a `~~~yaml` block of fields, then its
+# Markdown body.
+CARD_FENCE_RE = re.compile(r"^~~~yaml\n(.*?)\n~~~\n?", re.MULTILINE | re.DOTALL)
 
 
 def load_fixture(fixture_path):
     text = open(fixture_path, encoding="utf-8").read()
     m = CARD_FENCE_RE.search(text)
     if not m:
-        raise SystemExit(f"{fixture_path}: no `~~~` card block found")
+        raise SystemExit(f"{fixture_path}: no `~~~yaml` block found")
     fields = yaml.safe_load(m.group(1)) or {}
-    if fields.get("$kind") != "main":
-        raise SystemExit(f"{fixture_path}: first card must be `$kind: main`")
     data = {k: v for k, v in fields.items() if not k.startswith("$")}
     return data, text[m.end() :].strip()
 

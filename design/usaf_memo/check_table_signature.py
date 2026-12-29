@@ -16,7 +16,7 @@ The second holds or fails only across the band of body lengths where the table
 meets the page bottom, so each table is swept across a page of body lengths.
 Its rows carry line breaks, and both row counts stay inside the relocation
 budget that keeps a last element with the signature; a table past it can end a
-page with the signature alone on the next (#228). `quillkit test` renders each
+page with the signature alone on the next (#228). `quillmark check` renders each
 plate once and sees neither relation.
 
 Needs `pymupdf` and a `typst` binary on PATH; set TYPST to point at one
