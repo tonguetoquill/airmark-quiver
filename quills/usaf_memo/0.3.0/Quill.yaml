@@ -150,6 +150,7 @@ schema:
               type: text
               description: "The office that designated this information as CUI, for example 'SAF/AA'."
             poc:
+              title: POC
               type: text
               description: "Who to contact with questions about this CUI, with phone and email, for example 'Capt J. Smith, DSN 555-1234, john.smith@us.af.mil'."
             category:
