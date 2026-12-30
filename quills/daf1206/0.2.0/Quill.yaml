@@ -1,0 +1,105 @@
+quill:
+  name: daf1206
+  version: 0.2.0
+  backend: acroform
+  requires: ">=0.156"
+  description: "DAF Form 1206 — Nomination for Award"
+
+schema:
+  document:
+    fields:
+      award:
+        type: text
+        title: "Award"
+        default: ""
+        example: "Outstanding Performer of the Quarter"
+        description: "The award, as its announcement names it."
+      category_if_applicable:
+        type: text
+        title: "Category (if applicable)"
+        default: ""
+        example: "NCO"
+        ui:
+          compact: true
+        description: "The category the nominee competes in. Leave blank when the award has none."
+      award_period:
+        type: text
+        title: "Award period"
+        default: ""
+        example: "1 Jan 2026 – 31 Mar 2026"
+        ui:
+          compact: true
+        description: "The period the award covers, for example 1 Jan 2026 – 31 Mar 2026."
+      rankname_of_nominee:
+        type: text
+        title: "Rank and name of nominee (first, middle initial, last)"
+        default: ""
+        example: "SSgt John A. Doe"
+        ui:
+          compact: true
+        description: "The nominee's rank and name, for example MSgt Jane A. Doe. It prints at the top of both pages."
+      majcom_fldcom_foa_or_dru:
+        type: text
+        title: "MAJCOM, FLDCOM, FOA or DRU"
+        default: ""
+        example: "ACC"
+        ui:
+          compact: true
+        description: "The abbreviation, for example ACC."
+      dafsc_duty_title:
+        type: text
+        title: "DAFSC and duty title"
+        default: ""
+        example: "1C571, NCOIC, Standardization and Evaluation"
+        description: "The nominee's DAFSC and duty title."
+      nominees_telephone_dsn_commercial:
+        type: text
+        title: "Nominee's telephone (DSN and commercial)"
+        default: ""
+        example: "DSN 555-1234 / (555) 555-1234"
+        description: "DSN and commercial numbers, for example DSN 555-1234 / (555) 555-1234."
+      unit_office_symbol_street_address_base_state_zip:
+        type: text
+        title: "Unit, office symbol and address"
+        default: ""
+        example: "1 ACS/DOV, 123 Main St, Example AFB FL 32403"
+        description: "Unit, office symbol, and full address on one line."
+      unit_commander_rank_name_and_telephone:
+        type: text
+        title: "Unit commander's rank, name and telephone"
+        default: ""
+        example: "Lt Col Jane B. Smith, (555) 555-5678"
+        description: "The commander's rank, name, and phone number."
+      accomplishments:
+        type: text
+        title: "Specific accomplishments"
+        shape: lines
+        default: ""
+        example: |-
+          LEADERSHIP AND JOB PERFORMANCE IN PRIMARY DUTY
+          SSgt Doe led a 14-member evaluation cell and certified 32 weapons directors on air defense tasks with no repeat findings.
+          SSgt Doe rewrote the squadron evaluation checklist, which cut certification time by 20 percent and became the group standard.
+          SSgt Doe directed a no-notice readiness exercise for 120 personnel, and wing inspectors rated the unit "Effective."
+          SSgt Doe served as acting flight chief for 45 days and led 22 Airmen through 300 live control missions.
+          SSgt Doe coordinated radar outage recovery with the FAA and NORAD and restored surveillance coverage in 3 hours.
+
+
+          SIGNIFICANT SELF-IMPROVEMENT
+          SSgt Doe completed the NCO Academy with distinction and earned the John L. Levitow Award over 180 peers.
+          SSgt Doe completed 12 credit hours toward a B.S. in Information Systems with a 4.0 GPA.
+
+
+          BASE OR COMMUNITY INVOLVEMENT
+          SSgt Doe organized a 40-volunteer base cleanup that restored two miles of shoreline trail.
+          SSgt Doe led the unit holiday food drive, which collected 1,600 pounds of food for 90 families.
+        description: "Performance statements IAW DAFMAN 36-2806, each on a line of its own. A line in capitals can head a category, with two blank lines above it to set it apart."
+      accomplishments_continued:
+        type: text
+        title: "Specific accomplishments (continued)"
+        shape: lines
+        default: ""
+        example: |-
+          BASE OR COMMUNITY INVOLVEMENT (CONTINUED)
+          SSgt Doe coached a 12-player youth soccer team and secured $2,000 in sponsor donations for league equipment.
+          SSgt Doe led the Honor Guard detail at 14 funerals and ceremonies.
+        description: "The statements that do not fit on page 1. Leave blank when page 1 holds them all."

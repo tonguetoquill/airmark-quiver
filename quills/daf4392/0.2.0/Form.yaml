@@ -1,0 +1,344 @@
+schema: quillmark/form@0.3.0
+
+fields:
+  - name: "transportation_mode.pmv"
+    schema_field: transportation_mode
+    option: "pmv"
+    page: 1
+    rect: { x: 58.9, y: 80.6, w: 8.4, h: 8.35 }
+  - name: "transportation_mode.airplane"
+    schema_field: transportation_mode
+    option: "airplane"
+    page: 1
+    rect: { x: 182.3, y: 80.6, w: 8.4, h: 8.35 }
+  - name: "transportation_mode.bus"
+    schema_field: transportation_mode
+    option: "bus"
+    page: 1
+    rect: { x: 245.7, y: 80.6, w: 8.4, h: 8.35 }
+  - name: "transportation_mode.train"
+    schema_field: transportation_mode
+    option: "train"
+    page: 1
+    rect: { x: 285.7, y: 80.6, w: 8.4, h: 8.35 }
+  - name: "transportation_mode.motorcycle"
+    schema_field: transportation_mode
+    option: "motorcycle"
+    page: 1
+    rect: { x: 332.4, y: 80.6, w: 8.4, h: 8.35 }
+  - name: "transportation_mode.other"
+    schema_field: transportation_mode
+    option: "other"
+    page: 1
+    rect: { x: 402.5, y: 80.6, w: 8.4, h: 8.35 }
+  - name: "departure_date"
+    schema_field: departure_date
+    page: 1
+    rect: { x: 57.2, y: 105.5, w: 74.4, h: 15.0 }
+  - name: "final_destination"
+    schema_field: final_destination
+    page: 1
+    rect: { x: 133.6, y: 105.5, w: 421.4, h: 15.0 }
+  - name: "notes"
+    schema_field: notes
+    page: 1
+    rect: { x: 57.5, y: 458, w: 497.2, h: 26.5 }
+  - name: "organization"
+    schema_field: organization
+    page: 1
+    rect: { x: 57.2, y: 512.5, w: 424.8, h: 15.0 }
+  - name: "briefed_date"
+    schema_field: briefed_date
+    page: 1
+    rect: { x: 483.9, y: 512.5, w: 71.1, h: 15.0 }
+  - name: "briefee_name"
+    schema_field: briefee_name
+    page: 1
+    rect: { x: 57.2, y: 542.5, w: 197.8, h: 15.0 }
+  - name: "briefee_grade"
+    schema_field: briefee_grade
+    page: 1
+    rect: { x: 257, y: 542.5, w: 48, h: 15.0 }
+  - name: "briefer_name"
+    schema_field: briefer_name
+    page: 1
+    rect: { x: 57.2, y: 573, w: 197.8, h: 15 }
+  - name: "briefer_grade"
+    schema_field: briefer_grade
+    page: 1
+    rect: { x: 257, y: 573, w: 48, h: 15 }
+  - name: "additional_information"
+    schema_field: additional_information
+    page: 1
+    rect: { x: 57.2, y: 590.6, w: 497.6, h: 97.0 }
+  - name: "itinerary.row_1.date"
+    schema_field: itinerary.row_1.date
+    tooltip: "Row 1: The date of this leg."
+    page: 1
+    rect: { x: 93.5, y: 164.75, w: 48.0, h: 16.0 }
+  - name: "itinerary.row_1.departure_point"
+    schema_field: itinerary.row_1.departure_point
+    tooltip: "Row 1: Where this leg starts."
+    page: 1
+    rect: { x: 143.5, y: 155.4, w: 138.1, h: 34.7 }
+  - name: "itinerary.row_1.arrival_point"
+    schema_field: itinerary.row_1.arrival_point
+    tooltip: "Row 1: Where this leg ends."
+    page: 1
+    rect: { x: 283.6, y: 155.4, w: 138.2, h: 34.7 }
+  - name: "itinerary.row_1.rest_length"
+    schema_field: itinerary.row_1.rest_length
+    tooltip: "Row 1: How long you'll stay."
+    page: 1
+    rect: { x: 423.8, y: 155.4, w: 64.7, h: 34.7 }
+  - name: "itinerary.row_1.mileage"
+    schema_field: itinerary.row_1.mileage
+    tooltip: "Row 1: Approximate miles for this leg. Leave blank for flights."
+    page: 1
+    rect: { x: 490.5, y: 164.75, w: 64.1, h: 16.0 }
+  - name: "itinerary.row_2.date"
+    schema_field: itinerary.row_2.date
+    tooltip: "Row 2: The date of this leg."
+    page: 1
+    rect: { x: 93.5, y: 201.45, w: 48.0, h: 16.0 }
+  - name: "itinerary.row_2.departure_point"
+    schema_field: itinerary.row_2.departure_point
+    tooltip: "Row 2: Where this leg starts."
+    page: 1
+    rect: { x: 143.5, y: 192.1, w: 138.1, h: 34.7 }
+  - name: "itinerary.row_2.arrival_point"
+    schema_field: itinerary.row_2.arrival_point
+    tooltip: "Row 2: Where this leg ends."
+    page: 1
+    rect: { x: 283.6, y: 192.1, w: 138.2, h: 34.7 }
+  - name: "itinerary.row_2.rest_length"
+    schema_field: itinerary.row_2.rest_length
+    tooltip: "Row 2: How long you'll stay."
+    page: 1
+    rect: { x: 423.8, y: 192.1, w: 64.7, h: 34.7 }
+  - name: "itinerary.row_2.mileage"
+    schema_field: itinerary.row_2.mileage
+    tooltip: "Row 2: Approximate miles for this leg. Leave blank for flights."
+    page: 1
+    rect: { x: 490.5, y: 201.45, w: 64.1, h: 16.0 }
+  - name: "itinerary.row_3.date"
+    schema_field: itinerary.row_3.date
+    tooltip: "Row 3: The date of this leg."
+    page: 1
+    rect: { x: 93.5, y: 238.15, w: 48.0, h: 16.0 }
+  - name: "itinerary.row_3.departure_point"
+    schema_field: itinerary.row_3.departure_point
+    tooltip: "Row 3: Where this leg starts."
+    page: 1
+    rect: { x: 143.5, y: 228.8, w: 138.1, h: 34.7 }
+  - name: "itinerary.row_3.arrival_point"
+    schema_field: itinerary.row_3.arrival_point
+    tooltip: "Row 3: Where this leg ends."
+    page: 1
+    rect: { x: 283.6, y: 228.8, w: 138.2, h: 34.7 }
+  - name: "itinerary.row_3.rest_length"
+    schema_field: itinerary.row_3.rest_length
+    tooltip: "Row 3: How long you'll stay."
+    page: 1
+    rect: { x: 423.8, y: 228.8, w: 64.7, h: 34.7 }
+  - name: "itinerary.row_3.mileage"
+    schema_field: itinerary.row_3.mileage
+    tooltip: "Row 3: Approximate miles for this leg. Leave blank for flights."
+    page: 1
+    rect: { x: 490.5, y: 238.15, w: 64.1, h: 16.0 }
+  - name: "itinerary.row_4.date"
+    schema_field: itinerary.row_4.date
+    tooltip: "Row 4: The date of this leg."
+    page: 1
+    rect: { x: 93.5, y: 274.85, w: 48.0, h: 16.0 }
+  - name: "itinerary.row_4.departure_point"
+    schema_field: itinerary.row_4.departure_point
+    tooltip: "Row 4: Where this leg starts."
+    page: 1
+    rect: { x: 143.5, y: 265.5, w: 138.1, h: 34.7 }
+  - name: "itinerary.row_4.arrival_point"
+    schema_field: itinerary.row_4.arrival_point
+    tooltip: "Row 4: Where this leg ends."
+    page: 1
+    rect: { x: 283.6, y: 265.5, w: 138.2, h: 34.7 }
+  - name: "itinerary.row_4.rest_length"
+    schema_field: itinerary.row_4.rest_length
+    tooltip: "Row 4: How long you'll stay."
+    page: 1
+    rect: { x: 423.8, y: 265.5, w: 64.7, h: 34.7 }
+  - name: "itinerary.row_4.mileage"
+    schema_field: itinerary.row_4.mileage
+    tooltip: "Row 4: Approximate miles for this leg. Leave blank for flights."
+    page: 1
+    rect: { x: 490.5, y: 274.85, w: 64.1, h: 16.0 }
+  - name: "itinerary.row_5.date"
+    schema_field: itinerary.row_5.date
+    tooltip: "Row 5: The date of this leg."
+    page: 1
+    rect: { x: 93.5, y: 311.55, w: 48.0, h: 16.0 }
+  - name: "itinerary.row_5.departure_point"
+    schema_field: itinerary.row_5.departure_point
+    tooltip: "Row 5: Where this leg starts."
+    page: 1
+    rect: { x: 143.5, y: 302.2, w: 138.1, h: 34.7 }
+  - name: "itinerary.row_5.arrival_point"
+    schema_field: itinerary.row_5.arrival_point
+    tooltip: "Row 5: Where this leg ends."
+    page: 1
+    rect: { x: 283.6, y: 302.2, w: 138.2, h: 34.7 }
+  - name: "itinerary.row_5.rest_length"
+    schema_field: itinerary.row_5.rest_length
+    tooltip: "Row 5: How long you'll stay."
+    page: 1
+    rect: { x: 423.8, y: 302.2, w: 64.7, h: 34.7 }
+  - name: "itinerary.row_5.mileage"
+    schema_field: itinerary.row_5.mileage
+    tooltip: "Row 5: Approximate miles for this leg. Leave blank for flights."
+    page: 1
+    rect: { x: 490.5, y: 311.55, w: 64.1, h: 16.0 }
+  - name: "itinerary.row_6.date"
+    schema_field: itinerary.row_6.date
+    tooltip: "Row 6: The date of this leg."
+    page: 1
+    rect: { x: 93.5, y: 348.25, w: 48.0, h: 16.0 }
+  - name: "itinerary.row_6.departure_point"
+    schema_field: itinerary.row_6.departure_point
+    tooltip: "Row 6: Where this leg starts."
+    page: 1
+    rect: { x: 143.5, y: 338.9, w: 138.1, h: 34.7 }
+  - name: "itinerary.row_6.arrival_point"
+    schema_field: itinerary.row_6.arrival_point
+    tooltip: "Row 6: Where this leg ends."
+    page: 1
+    rect: { x: 283.6, y: 338.9, w: 138.2, h: 34.7 }
+  - name: "itinerary.row_6.rest_length"
+    schema_field: itinerary.row_6.rest_length
+    tooltip: "Row 6: How long you'll stay."
+    page: 1
+    rect: { x: 423.8, y: 338.9, w: 64.7, h: 34.7 }
+  - name: "itinerary.row_6.mileage"
+    schema_field: itinerary.row_6.mileage
+    tooltip: "Row 6: Approximate miles for this leg. Leave blank for flights."
+    page: 1
+    rect: { x: 490.5, y: 348.25, w: 64.1, h: 16.0 }
+  - name: "itinerary.row_7.date"
+    schema_field: itinerary.row_7.date
+    tooltip: "Row 7: The date of this leg."
+    page: 1
+    rect: { x: 93.5, y: 384.95, w: 48.0, h: 16.0 }
+  - name: "itinerary.row_7.departure_point"
+    schema_field: itinerary.row_7.departure_point
+    tooltip: "Row 7: Where this leg starts."
+    page: 1
+    rect: { x: 143.5, y: 375.6, w: 138.1, h: 34.7 }
+  - name: "itinerary.row_7.arrival_point"
+    schema_field: itinerary.row_7.arrival_point
+    tooltip: "Row 7: Where this leg ends."
+    page: 1
+    rect: { x: 283.6, y: 375.6, w: 138.2, h: 34.7 }
+  - name: "itinerary.row_7.rest_length"
+    schema_field: itinerary.row_7.rest_length
+    tooltip: "Row 7: How long you'll stay."
+    page: 1
+    rect: { x: 423.8, y: 375.6, w: 64.7, h: 34.7 }
+  - name: "itinerary.row_7.mileage"
+    schema_field: itinerary.row_7.mileage
+    tooltip: "Row 7: Approximate miles for this leg. Leave blank for flights."
+    page: 1
+    rect: { x: 490.5, y: 384.95, w: 64.1, h: 16.0 }
+  - name: "itinerary.row_8.date"
+    schema_field: itinerary.row_8.date
+    tooltip: "Row 8: The date of this leg."
+    page: 1
+    rect: { x: 93.5, y: 421.65, w: 48.0, h: 16.0 }
+  - name: "itinerary.row_8.departure_point"
+    schema_field: itinerary.row_8.departure_point
+    tooltip: "Row 8: Where this leg starts."
+    page: 1
+    rect: { x: 143.5, y: 412.3, w: 138.1, h: 34.7 }
+  - name: "itinerary.row_8.arrival_point"
+    schema_field: itinerary.row_8.arrival_point
+    tooltip: "Row 8: Where this leg ends."
+    page: 1
+    rect: { x: 283.6, y: 412.3, w: 138.2, h: 34.7 }
+  - name: "itinerary.row_8.rest_length"
+    schema_field: itinerary.row_8.rest_length
+    tooltip: "Row 8: How long you'll stay."
+    page: 1
+    rect: { x: 423.8, y: 412.3, w: 64.7, h: 34.7 }
+  - name: "itinerary.row_8.mileage"
+    schema_field: itinerary.row_8.mileage
+    tooltip: "Row 8: Approximate miles for this leg. Leave blank for flights."
+    page: 1
+    rect: { x: 490.5, y: 421.65, w: 64.1, h: 16.0 }
+  - name: "briefing_guide.item_1"
+    schema_field: briefing_guide.item_1
+    tooltip: "Item 1: Plan the trip and time for rest"
+    page: 0
+    rect: { x: 58.9, y: 311.4, w: 8.3, h: 8.35 }
+  - name: "briefing_guide.item_2"
+    schema_field: briefing_guide.item_2
+    tooltip: "Item 2: Sufficient funds"
+    page: 0
+    rect: { x: 58.9, y: 338.05, w: 8.3, h: 8.35 }
+  - name: "briefing_guide.item_3"
+    schema_field: briefing_guide.item_3
+    tooltip: "Item 3: Weather forecast"
+    page: 0
+    rect: { x: 58.9, y: 359.75, w: 8.3, h: 8.35 }
+  - name: "briefing_guide.item_4"
+    schema_field: briefing_guide.item_4
+    tooltip: "Item 4: Late night driving"
+    page: 0
+    rect: { x: 58.9, y: 381.4, w: 8.3, h: 8.35 }
+  - name: "briefing_guide.item_5"
+    schema_field: briefing_guide.item_5
+    tooltip: "Item 5: Seat belts, child restraints, helmets and protective equipment"
+    page: 0
+    rect: { x: 58.9, y: 404.8, w: 8.3, h: 8.35 }
+  - name: "briefing_guide.item_6"
+    schema_field: briefing_guide.item_6
+    tooltip: "Item 6: Vehicle condition"
+    page: 0
+    rect: { x: 58.9, y: 426.5, w: 8.3, h: 8.35 }
+  - name: "briefing_guide.item_7"
+    schema_field: briefing_guide.item_7
+    tooltip: "Item 7: Main causes of vehicle mishaps"
+    page: 0
+    rect: { x: 58.9, y: 448.15, w: 8.3, h: 8.35 }
+  - name: "briefing_guide.item_8"
+    schema_field: briefing_guide.item_8
+    tooltip: "Item 8: Safety in recreational activities"
+    page: 0
+    rect: { x: 58.9, y: 479.85, w: 8.3, h: 8.35 }
+  - name: "briefing_guide.item_9"
+    schema_field: briefing_guide.item_9
+    tooltip: "Item 9: High-risk activities"
+    page: 0
+    rect: { x: 58.9, y: 511.5, w: 8.3, h: 8.35 }
+  - name: "briefing_guide.item_10"
+    schema_field: briefing_guide.item_10
+    tooltip: "Item 10: Whom to call in an accident or emergency"
+    page: 0
+    rect: { x: 58.9, y: 534.9, w: 8.3, h: 8.35 }
+  - name: "briefing_guide.item_11"
+    schema_field: briefing_guide.item_11
+    tooltip: "Item 11: Telling someone the travel plans"
+    page: 0
+    rect: { x: 58.9, y: 558.25, w: 8.3, h: 8.35 }
+  - name: "local_area_briefing_items"
+    schema_field: local_area_briefing_items
+    page: 0
+    rect: { x: 57.2, y: 588, w: 497.6, h: 99.4 }
+
+widgets:
+  - name: "briefee_signature"
+    type: signature
+    tooltip: "Signature of the individual receiving the brief"
+    page: 1
+    rect: { x: 307.2, y: 529.6, w: 247.4, h: 28.2 }
+  - name: "briefer_signature"
+    type: signature
+    tooltip: "Signature of the briefer or reviewer"
+    page: 1
+    rect: { x: 307.2, y: 559.3, w: 247.4, h: 28.7 }

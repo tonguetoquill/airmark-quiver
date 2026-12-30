@@ -1,12 +1,9 @@
 quill:
   name: afto244
   version: 0.0.1
-  backend: typst
+  backend: acroform
   requires: ">=0.156"
   description: "AFTO Form 244 — Industrial/Support Equipment Record (TO 00-20-1)"
-
-typst:
-  plate_file: plate.typ
 
 schema:
   document:
@@ -2061,7 +2058,7 @@ schema:
                 example: X
                 ui:
                   compact: true
-                description: "The red mark across this row's symbol box. X runs corner to corner, / from the top right to the bottom left, and - straight across the middle. Leave blank for no mark."
+                description: "The mark in this row's symbol box: X, / or -. It prints in black. Leave blank for no mark."
               discrepancy:
                 type: text
                 title: "DISCREPANCY"
@@ -2152,7 +2149,7 @@ schema:
                 default: ""
                 ui:
                   compact: true
-                description: "The red mark across this row's symbol box. X runs corner to corner, / from the top right to the bottom left, and - straight across the middle. Leave blank for no mark."
+                description: "The mark in this row's symbol box: X, / or -. It prints in black. Leave blank for no mark."
               discrepancy:
                 type: text
                 title: "DISCREPANCY"
@@ -2237,7 +2234,7 @@ schema:
                 default: ""
                 ui:
                   compact: true
-                description: "The red mark across this row's symbol box. X runs corner to corner, / from the top right to the bottom left, and - straight across the middle. Leave blank for no mark."
+                description: "The mark in this row's symbol box: X, / or -. It prints in black. Leave blank for no mark."
               discrepancy:
                 type: text
                 title: "DISCREPANCY"
@@ -2322,7 +2319,7 @@ schema:
                 default: ""
                 ui:
                   compact: true
-                description: "The red mark across this row's symbol box. X runs corner to corner, / from the top right to the bottom left, and - straight across the middle. Leave blank for no mark."
+                description: "The mark in this row's symbol box: X, / or -. It prints in black. Leave blank for no mark."
               discrepancy:
                 type: text
                 title: "DISCREPANCY"
@@ -2407,7 +2404,7 @@ schema:
                 default: ""
                 ui:
                   compact: true
-                description: "The red mark across this row's symbol box. X runs corner to corner, / from the top right to the bottom left, and - straight across the middle. Leave blank for no mark."
+                description: "The mark in this row's symbol box: X, / or -. It prints in black. Leave blank for no mark."
               discrepancy:
                 type: text
                 title: "DISCREPANCY"
@@ -2492,7 +2489,7 @@ schema:
                 default: ""
                 ui:
                   compact: true
-                description: "The red mark across this row's symbol box. X runs corner to corner, / from the top right to the bottom left, and - straight across the middle. Leave blank for no mark."
+                description: "The mark in this row's symbol box: X, / or -. It prints in black. Leave blank for no mark."
               discrepancy:
                 type: text
                 title: "DISCREPANCY"
@@ -2577,7 +2574,7 @@ schema:
                 default: ""
                 ui:
                   compact: true
-                description: "The red mark across this row's symbol box. X runs corner to corner, / from the top right to the bottom left, and - straight across the middle. Leave blank for no mark."
+                description: "The mark in this row's symbol box: X, / or -. It prints in black. Leave blank for no mark."
               discrepancy:
                 type: text
                 title: "DISCREPANCY"
@@ -2662,7 +2659,7 @@ schema:
                 default: ""
                 ui:
                   compact: true
-                description: "The red mark across this row's symbol box. X runs corner to corner, / from the top right to the bottom left, and - straight across the middle. Leave blank for no mark."
+                description: "The mark in this row's symbol box: X, / or -. It prints in black. Leave blank for no mark."
               discrepancy:
                 type: text
                 title: "DISCREPANCY"
@@ -2747,7 +2744,7 @@ schema:
                 default: ""
                 ui:
                   compact: true
-                description: "The red mark across this row's symbol box. X runs corner to corner, / from the top right to the bottom left, and - straight across the middle. Leave blank for no mark."
+                description: "The mark in this row's symbol box: X, / or -. It prints in black. Leave blank for no mark."
               discrepancy:
                 type: text
                 title: "DISCREPANCY"
@@ -2832,7 +2829,7 @@ schema:
                 default: ""
                 ui:
                   compact: true
-                description: "The red mark across this row's symbol box. X runs corner to corner, / from the top right to the bottom left, and - straight across the middle. Leave blank for no mark."
+                description: "The mark in this row's symbol box: X, / or -. It prints in black. Leave blank for no mark."
               discrepancy:
                 type: text
                 title: "DISCREPANCY"
