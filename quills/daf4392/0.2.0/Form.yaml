@@ -71,203 +71,203 @@ fields:
     schema_field: additional_information
     page: 1
     rect: { x: 57.2, y: 590.6, w: 497.6, h: 97.0 }
-  - name: "itinerary.row_1.date"
-    schema_field: itinerary.row_1.date
+  - name: "itinerary.0.date"
+    schema_field: itinerary.0.date
     tooltip: "Row 1: The date of this leg."
     page: 1
     rect: { x: 93.5, y: 164.75, w: 48.0, h: 16.0 }
-  - name: "itinerary.row_1.departure_point"
-    schema_field: itinerary.row_1.departure_point
+  - name: "itinerary.0.departure_point"
+    schema_field: itinerary.0.departure_point
     tooltip: "Row 1: Where this leg starts."
     page: 1
     rect: { x: 143.5, y: 155.4, w: 138.1, h: 34.7 }
-  - name: "itinerary.row_1.arrival_point"
-    schema_field: itinerary.row_1.arrival_point
+  - name: "itinerary.0.arrival_point"
+    schema_field: itinerary.0.arrival_point
     tooltip: "Row 1: Where this leg ends."
     page: 1
     rect: { x: 283.6, y: 155.4, w: 138.2, h: 34.7 }
-  - name: "itinerary.row_1.rest_length"
-    schema_field: itinerary.row_1.rest_length
+  - name: "itinerary.0.rest_length"
+    schema_field: itinerary.0.rest_length
     tooltip: "Row 1: How long you'll stay."
     page: 1
     rect: { x: 423.8, y: 155.4, w: 64.7, h: 34.7 }
-  - name: "itinerary.row_1.mileage"
-    schema_field: itinerary.row_1.mileage
+  - name: "itinerary.0.mileage"
+    schema_field: itinerary.0.mileage
     tooltip: "Row 1: Approximate miles for this leg. Leave blank for flights."
     page: 1
     rect: { x: 490.5, y: 164.75, w: 64.1, h: 16.0 }
-  - name: "itinerary.row_2.date"
-    schema_field: itinerary.row_2.date
+  - name: "itinerary.1.date"
+    schema_field: itinerary.1.date
     tooltip: "Row 2: The date of this leg."
     page: 1
     rect: { x: 93.5, y: 201.45, w: 48.0, h: 16.0 }
-  - name: "itinerary.row_2.departure_point"
-    schema_field: itinerary.row_2.departure_point
+  - name: "itinerary.1.departure_point"
+    schema_field: itinerary.1.departure_point
     tooltip: "Row 2: Where this leg starts."
     page: 1
     rect: { x: 143.5, y: 192.1, w: 138.1, h: 34.7 }
-  - name: "itinerary.row_2.arrival_point"
-    schema_field: itinerary.row_2.arrival_point
+  - name: "itinerary.1.arrival_point"
+    schema_field: itinerary.1.arrival_point
     tooltip: "Row 2: Where this leg ends."
     page: 1
     rect: { x: 283.6, y: 192.1, w: 138.2, h: 34.7 }
-  - name: "itinerary.row_2.rest_length"
-    schema_field: itinerary.row_2.rest_length
+  - name: "itinerary.1.rest_length"
+    schema_field: itinerary.1.rest_length
     tooltip: "Row 2: How long you'll stay."
     page: 1
     rect: { x: 423.8, y: 192.1, w: 64.7, h: 34.7 }
-  - name: "itinerary.row_2.mileage"
-    schema_field: itinerary.row_2.mileage
+  - name: "itinerary.1.mileage"
+    schema_field: itinerary.1.mileage
     tooltip: "Row 2: Approximate miles for this leg. Leave blank for flights."
     page: 1
     rect: { x: 490.5, y: 201.45, w: 64.1, h: 16.0 }
-  - name: "itinerary.row_3.date"
-    schema_field: itinerary.row_3.date
+  - name: "itinerary.2.date"
+    schema_field: itinerary.2.date
     tooltip: "Row 3: The date of this leg."
     page: 1
     rect: { x: 93.5, y: 238.15, w: 48.0, h: 16.0 }
-  - name: "itinerary.row_3.departure_point"
-    schema_field: itinerary.row_3.departure_point
+  - name: "itinerary.2.departure_point"
+    schema_field: itinerary.2.departure_point
     tooltip: "Row 3: Where this leg starts."
     page: 1
     rect: { x: 143.5, y: 228.8, w: 138.1, h: 34.7 }
-  - name: "itinerary.row_3.arrival_point"
-    schema_field: itinerary.row_3.arrival_point
+  - name: "itinerary.2.arrival_point"
+    schema_field: itinerary.2.arrival_point
     tooltip: "Row 3: Where this leg ends."
     page: 1
     rect: { x: 283.6, y: 228.8, w: 138.2, h: 34.7 }
-  - name: "itinerary.row_3.rest_length"
-    schema_field: itinerary.row_3.rest_length
+  - name: "itinerary.2.rest_length"
+    schema_field: itinerary.2.rest_length
     tooltip: "Row 3: How long you'll stay."
     page: 1
     rect: { x: 423.8, y: 228.8, w: 64.7, h: 34.7 }
-  - name: "itinerary.row_3.mileage"
-    schema_field: itinerary.row_3.mileage
+  - name: "itinerary.2.mileage"
+    schema_field: itinerary.2.mileage
     tooltip: "Row 3: Approximate miles for this leg. Leave blank for flights."
     page: 1
     rect: { x: 490.5, y: 238.15, w: 64.1, h: 16.0 }
-  - name: "itinerary.row_4.date"
-    schema_field: itinerary.row_4.date
+  - name: "itinerary.3.date"
+    schema_field: itinerary.3.date
     tooltip: "Row 4: The date of this leg."
     page: 1
     rect: { x: 93.5, y: 274.85, w: 48.0, h: 16.0 }
-  - name: "itinerary.row_4.departure_point"
-    schema_field: itinerary.row_4.departure_point
+  - name: "itinerary.3.departure_point"
+    schema_field: itinerary.3.departure_point
     tooltip: "Row 4: Where this leg starts."
     page: 1
     rect: { x: 143.5, y: 265.5, w: 138.1, h: 34.7 }
-  - name: "itinerary.row_4.arrival_point"
-    schema_field: itinerary.row_4.arrival_point
+  - name: "itinerary.3.arrival_point"
+    schema_field: itinerary.3.arrival_point
     tooltip: "Row 4: Where this leg ends."
     page: 1
     rect: { x: 283.6, y: 265.5, w: 138.2, h: 34.7 }
-  - name: "itinerary.row_4.rest_length"
-    schema_field: itinerary.row_4.rest_length
+  - name: "itinerary.3.rest_length"
+    schema_field: itinerary.3.rest_length
     tooltip: "Row 4: How long you'll stay."
     page: 1
     rect: { x: 423.8, y: 265.5, w: 64.7, h: 34.7 }
-  - name: "itinerary.row_4.mileage"
-    schema_field: itinerary.row_4.mileage
+  - name: "itinerary.3.mileage"
+    schema_field: itinerary.3.mileage
     tooltip: "Row 4: Approximate miles for this leg. Leave blank for flights."
     page: 1
     rect: { x: 490.5, y: 274.85, w: 64.1, h: 16.0 }
-  - name: "itinerary.row_5.date"
-    schema_field: itinerary.row_5.date
+  - name: "itinerary.4.date"
+    schema_field: itinerary.4.date
     tooltip: "Row 5: The date of this leg."
     page: 1
     rect: { x: 93.5, y: 311.55, w: 48.0, h: 16.0 }
-  - name: "itinerary.row_5.departure_point"
-    schema_field: itinerary.row_5.departure_point
+  - name: "itinerary.4.departure_point"
+    schema_field: itinerary.4.departure_point
     tooltip: "Row 5: Where this leg starts."
     page: 1
     rect: { x: 143.5, y: 302.2, w: 138.1, h: 34.7 }
-  - name: "itinerary.row_5.arrival_point"
-    schema_field: itinerary.row_5.arrival_point
+  - name: "itinerary.4.arrival_point"
+    schema_field: itinerary.4.arrival_point
     tooltip: "Row 5: Where this leg ends."
     page: 1
     rect: { x: 283.6, y: 302.2, w: 138.2, h: 34.7 }
-  - name: "itinerary.row_5.rest_length"
-    schema_field: itinerary.row_5.rest_length
+  - name: "itinerary.4.rest_length"
+    schema_field: itinerary.4.rest_length
     tooltip: "Row 5: How long you'll stay."
     page: 1
     rect: { x: 423.8, y: 302.2, w: 64.7, h: 34.7 }
-  - name: "itinerary.row_5.mileage"
-    schema_field: itinerary.row_5.mileage
+  - name: "itinerary.4.mileage"
+    schema_field: itinerary.4.mileage
     tooltip: "Row 5: Approximate miles for this leg. Leave blank for flights."
     page: 1
     rect: { x: 490.5, y: 311.55, w: 64.1, h: 16.0 }
-  - name: "itinerary.row_6.date"
-    schema_field: itinerary.row_6.date
+  - name: "itinerary.5.date"
+    schema_field: itinerary.5.date
     tooltip: "Row 6: The date of this leg."
     page: 1
     rect: { x: 93.5, y: 348.25, w: 48.0, h: 16.0 }
-  - name: "itinerary.row_6.departure_point"
-    schema_field: itinerary.row_6.departure_point
+  - name: "itinerary.5.departure_point"
+    schema_field: itinerary.5.departure_point
     tooltip: "Row 6: Where this leg starts."
     page: 1
     rect: { x: 143.5, y: 338.9, w: 138.1, h: 34.7 }
-  - name: "itinerary.row_6.arrival_point"
-    schema_field: itinerary.row_6.arrival_point
+  - name: "itinerary.5.arrival_point"
+    schema_field: itinerary.5.arrival_point
     tooltip: "Row 6: Where this leg ends."
     page: 1
     rect: { x: 283.6, y: 338.9, w: 138.2, h: 34.7 }
-  - name: "itinerary.row_6.rest_length"
-    schema_field: itinerary.row_6.rest_length
+  - name: "itinerary.5.rest_length"
+    schema_field: itinerary.5.rest_length
     tooltip: "Row 6: How long you'll stay."
     page: 1
     rect: { x: 423.8, y: 338.9, w: 64.7, h: 34.7 }
-  - name: "itinerary.row_6.mileage"
-    schema_field: itinerary.row_6.mileage
+  - name: "itinerary.5.mileage"
+    schema_field: itinerary.5.mileage
     tooltip: "Row 6: Approximate miles for this leg. Leave blank for flights."
     page: 1
     rect: { x: 490.5, y: 348.25, w: 64.1, h: 16.0 }
-  - name: "itinerary.row_7.date"
-    schema_field: itinerary.row_7.date
+  - name: "itinerary.6.date"
+    schema_field: itinerary.6.date
     tooltip: "Row 7: The date of this leg."
     page: 1
     rect: { x: 93.5, y: 384.95, w: 48.0, h: 16.0 }
-  - name: "itinerary.row_7.departure_point"
-    schema_field: itinerary.row_7.departure_point
+  - name: "itinerary.6.departure_point"
+    schema_field: itinerary.6.departure_point
     tooltip: "Row 7: Where this leg starts."
     page: 1
     rect: { x: 143.5, y: 375.6, w: 138.1, h: 34.7 }
-  - name: "itinerary.row_7.arrival_point"
-    schema_field: itinerary.row_7.arrival_point
+  - name: "itinerary.6.arrival_point"
+    schema_field: itinerary.6.arrival_point
     tooltip: "Row 7: Where this leg ends."
     page: 1
     rect: { x: 283.6, y: 375.6, w: 138.2, h: 34.7 }
-  - name: "itinerary.row_7.rest_length"
-    schema_field: itinerary.row_7.rest_length
+  - name: "itinerary.6.rest_length"
+    schema_field: itinerary.6.rest_length
     tooltip: "Row 7: How long you'll stay."
     page: 1
     rect: { x: 423.8, y: 375.6, w: 64.7, h: 34.7 }
-  - name: "itinerary.row_7.mileage"
-    schema_field: itinerary.row_7.mileage
+  - name: "itinerary.6.mileage"
+    schema_field: itinerary.6.mileage
     tooltip: "Row 7: Approximate miles for this leg. Leave blank for flights."
     page: 1
     rect: { x: 490.5, y: 384.95, w: 64.1, h: 16.0 }
-  - name: "itinerary.row_8.date"
-    schema_field: itinerary.row_8.date
+  - name: "itinerary.7.date"
+    schema_field: itinerary.7.date
     tooltip: "Row 8: The date of this leg."
     page: 1
     rect: { x: 93.5, y: 421.65, w: 48.0, h: 16.0 }
-  - name: "itinerary.row_8.departure_point"
-    schema_field: itinerary.row_8.departure_point
+  - name: "itinerary.7.departure_point"
+    schema_field: itinerary.7.departure_point
     tooltip: "Row 8: Where this leg starts."
     page: 1
     rect: { x: 143.5, y: 412.3, w: 138.1, h: 34.7 }
-  - name: "itinerary.row_8.arrival_point"
-    schema_field: itinerary.row_8.arrival_point
+  - name: "itinerary.7.arrival_point"
+    schema_field: itinerary.7.arrival_point
     tooltip: "Row 8: Where this leg ends."
     page: 1
     rect: { x: 283.6, y: 412.3, w: 138.2, h: 34.7 }
-  - name: "itinerary.row_8.rest_length"
-    schema_field: itinerary.row_8.rest_length
+  - name: "itinerary.7.rest_length"
+    schema_field: itinerary.7.rest_length
     tooltip: "Row 8: How long you'll stay."
     page: 1
     rect: { x: 423.8, y: 412.3, w: 64.7, h: 34.7 }
-  - name: "itinerary.row_8.mileage"
-    schema_field: itinerary.row_8.mileage
+  - name: "itinerary.7.mileage"
+    schema_field: itinerary.7.mileage
     tooltip: "Row 8: Approximate miles for this leg. Leave blank for flights."
     page: 1
     rect: { x: 490.5, y: 421.65, w: 64.1, h: 16.0 }

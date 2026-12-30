@@ -94,350 +94,49 @@ schema:
         example: "Emergency contact: Doe, Mary, (555) 555-0142"
         description: "The open box at the foot of page 2, which the form leaves unlabeled. Put your emergency contact here, with a name and a phone number."
       itinerary:
-        type: object
+        type: array
         title: "Part III: Proposed Travel Itinerary"
         description: "One row for each day of travel. The form holds 8."
-        properties:
-          row_1:
-            type: object
-            title: "Row 1"
-            properties:
-              date:
-                type: date
-                title: "Date"
-                default: ""
-                example: 2026-06-01
-                ui:
-                  compact: true
-                description: "The date of this leg."
-              departure_point:
-                type: text
-                title: "Departure point"
-                shape: lines
-                default: ""
-                example: "Panama City, FL"
-                ui:
-                  compact: true
-                description: "Where this leg starts."
-              arrival_point:
-                type: text
-                title: "Arrival point"
-                shape: lines
-                default: ""
-                example: "San Antonio, TX"
-                ui:
-                  compact: true
-                description: "Where this leg ends."
-              rest_length:
-                type: text
-                title: "Length of rest period"
-                shape: lines
-                default: ""
-                example: "3 days"
-                ui:
-                  compact: true
-                description: "How long you'll stay."
-              mileage:
-                type: text
-                title: "Approximate mileage"
-                default: ""
-                ui:
-                  compact: true
-                description: "Approximate miles for this leg. Leave blank for flights."
-          row_2:
-            type: object
-            title: "Row 2"
-            properties:
-              date:
-                type: date
-                title: "Date"
-                default: ""
-                ui:
-                  compact: true
-                description: "The date of this leg."
-              departure_point:
-                type: text
-                title: "Departure point"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "Where this leg starts."
-              arrival_point:
-                type: text
-                title: "Arrival point"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "Where this leg ends."
-              rest_length:
-                type: text
-                title: "Length of rest period"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "How long you'll stay."
-              mileage:
-                type: text
-                title: "Approximate mileage"
-                default: ""
-                ui:
-                  compact: true
-                description: "Approximate miles for this leg. Leave blank for flights."
-          row_3:
-            type: object
-            title: "Row 3"
-            properties:
-              date:
-                type: date
-                title: "Date"
-                default: ""
-                ui:
-                  compact: true
-                description: "The date of this leg."
-              departure_point:
-                type: text
-                title: "Departure point"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "Where this leg starts."
-              arrival_point:
-                type: text
-                title: "Arrival point"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "Where this leg ends."
-              rest_length:
-                type: text
-                title: "Length of rest period"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "How long you'll stay."
-              mileage:
-                type: text
-                title: "Approximate mileage"
-                default: ""
-                ui:
-                  compact: true
-                description: "Approximate miles for this leg. Leave blank for flights."
-          row_4:
-            type: object
-            title: "Row 4"
-            properties:
-              date:
-                type: date
-                title: "Date"
-                default: ""
-                ui:
-                  compact: true
-                description: "The date of this leg."
-              departure_point:
-                type: text
-                title: "Departure point"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "Where this leg starts."
-              arrival_point:
-                type: text
-                title: "Arrival point"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "Where this leg ends."
-              rest_length:
-                type: text
-                title: "Length of rest period"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "How long you'll stay."
-              mileage:
-                type: text
-                title: "Approximate mileage"
-                default: ""
-                ui:
-                  compact: true
-                description: "Approximate miles for this leg. Leave blank for flights."
-          row_5:
-            type: object
-            title: "Row 5"
-            properties:
-              date:
-                type: date
-                title: "Date"
-                default: ""
-                ui:
-                  compact: true
-                description: "The date of this leg."
-              departure_point:
-                type: text
-                title: "Departure point"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "Where this leg starts."
-              arrival_point:
-                type: text
-                title: "Arrival point"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "Where this leg ends."
-              rest_length:
-                type: text
-                title: "Length of rest period"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "How long you'll stay."
-              mileage:
-                type: text
-                title: "Approximate mileage"
-                default: ""
-                ui:
-                  compact: true
-                description: "Approximate miles for this leg. Leave blank for flights."
-          row_6:
-            type: object
-            title: "Row 6"
-            properties:
-              date:
-                type: date
-                title: "Date"
-                default: ""
-                ui:
-                  compact: true
-                description: "The date of this leg."
-              departure_point:
-                type: text
-                title: "Departure point"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "Where this leg starts."
-              arrival_point:
-                type: text
-                title: "Arrival point"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "Where this leg ends."
-              rest_length:
-                type: text
-                title: "Length of rest period"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "How long you'll stay."
-              mileage:
-                type: text
-                title: "Approximate mileage"
-                default: ""
-                ui:
-                  compact: true
-                description: "Approximate miles for this leg. Leave blank for flights."
-          row_7:
-            type: object
-            title: "Row 7"
-            properties:
-              date:
-                type: date
-                title: "Date"
-                default: ""
-                ui:
-                  compact: true
-                description: "The date of this leg."
-              departure_point:
-                type: text
-                title: "Departure point"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "Where this leg starts."
-              arrival_point:
-                type: text
-                title: "Arrival point"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "Where this leg ends."
-              rest_length:
-                type: text
-                title: "Length of rest period"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "How long you'll stay."
-              mileage:
-                type: text
-                title: "Approximate mileage"
-                default: ""
-                ui:
-                  compact: true
-                description: "Approximate miles for this leg. Leave blank for flights."
-          row_8:
-            type: object
-            title: "Row 8"
-            properties:
-              date:
-                type: date
-                title: "Date"
-                default: ""
-                ui:
-                  compact: true
-                description: "The date of this leg."
-              departure_point:
-                type: text
-                title: "Departure point"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "Where this leg starts."
-              arrival_point:
-                type: text
-                title: "Arrival point"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "Where this leg ends."
-              rest_length:
-                type: text
-                title: "Length of rest period"
-                shape: lines
-                default: ""
-                ui:
-                  compact: true
-                description: "How long you'll stay."
-              mileage:
-                type: text
-                title: "Approximate mileage"
-                default: ""
-                ui:
-                  compact: true
-                description: "Approximate miles for this leg. Leave blank for flights."
+        max: 8
+        default: []
+        example:
+          - date: 2026-06-01
+            departure_point: "Panama City, FL"
+            arrival_point: "San Antonio, TX"
+            rest_length: "3 days"
+        ui:
+          layout: table
+        items:
+          type: object
+          properties:
+            date:
+              type: date
+              title: "Date"
+              default: ""
+              description: "The date of this leg."
+            departure_point:
+              type: text
+              title: "Departure point"
+              shape: lines
+              default: ""
+              description: "Where this leg starts."
+            arrival_point:
+              type: text
+              title: "Arrival point"
+              shape: lines
+              default: ""
+              description: "Where this leg ends."
+            rest_length:
+              type: text
+              title: "Length of rest period"
+              shape: lines
+              default: ""
+              description: "How long you'll stay."
+            mileage:
+              type: text
+              title: "Approximate mileage"
+              default: ""
+              description: "Approximate miles for this leg. Leave blank for flights."
       briefing_guide:
         type: object
         title: "Part II: Briefing Guide"

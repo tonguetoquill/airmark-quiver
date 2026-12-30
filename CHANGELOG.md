@@ -4,11 +4,11 @@
 
 - **`af4141@0.2.0`, `daf1206@0.2.0` and `daf4392@0.2.0` fill the official forms.** Each is the published form's own pages with a live form field in every box, so the PDF stays fillable, and they export no Word file. The `af-form-4141`, `daf-form-1206` and `daf-form-4392` templates move to them. A document pinned to `@0.1` opens and prints as before. One that names a form with no version takes the new one, which keeps but does not print the parts it holds in another place: rows, bullets and an emergency contact move by hand. Values print in Helvetica, and dates as 2026-06-01.
 
-- **`af4141@0.2.0` holds its record in 37 numbered rows.** Rows 1 through 16 are page 1 and rows 17 through 37 the reverse, where `@0.1` added a card for each row.
+- **`af4141@0.2.0` holds its record in one table of up to 37 rows.** The first 16 print on page 1 and the rest on the reverse, where `@0.1` added a card for each row.
 
 - **`daf1206@0.2.0` takes the accomplishments in two fields, one for each page.** Each performance statement stands on its own line. The box prints plain text, so a bullet or a category heading prints as typed, with no bold.
 
-- **`daf4392@0.2.0` is the whole form.** Page 1 is there, with the briefing guide's 11 items to mark and the unit's own briefing items, and both signature boxes take a digital signature. The itinerary is 8 rows, where `@0.1` had 10. Flight numbers go in Notes, and the emergency contact in the open box at the foot of page 2.
+- **`daf4392@0.2.0` is the whole form.** Page 1 is there, with the briefing guide's 11 items to mark and the unit's own briefing items, and both signature boxes take a digital signature. The itinerary is one table of up to 8 rows, where `@0.1` had 10 cards. Flight numbers go in Notes, and the emergency contact in the open box at the foot of page 2.
 
 - **Draft `afto244@0.0.1` is the AFTO Form 244, the Industrial/Support Equipment Record.** It is the fold-over booklet: sections III and IV print on the left of sheet 1, sections I and II on the right, and section V on sheet 2. The editor follows the sections in order, I through V. Block 7 is the period the record covers, one date through the other, and blocks 8, 11 and 12 stay open fields titled with the block number alone. A date is a date. The PDF keeps live form fields. The example is made up: an equipment name, a technical order, an NSN, employee numbers and initials.
 
