@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **`af717@0.0.1` fills AF Form 717, the Performance Objectives and Feedback Form that AFI 36-2406 prescribes for formal feedback at every grade.** It prints the official form (20260811 edition) with every block fillable: the header, fitness and CFT, the MPA and ALQ self assessment with one proficiency level per quality, the rater assessment, Getting to Know You and Ratee Expectations. The PDF keeps live form fields, with the ratee and rater signature boxes left for a digital signature. It is a draft, and the `af-form-717` template starts an initial feedback on it.
+
 - **Fields named by abbreviations or run-together keys carry their own titles.** An editor that labels a field by its key showed `Afsc`, `Majcom fldcom foa or dru` and `Dept flight num`; each now has a `title` it shows instead: `AFSC` and the commissioning and adjusted year groups in `cyber_career_plan@0.1.0`, the nominee, unit and commander fields in `daf1206@0.1.0`, the flight numbers in `daf4392@0.1.0`, the commander's authentication and the remarks column in `af4141@0.1.0`, `PAS code` and `RDP date` in `medal_citation@0.1.0`, `Courtesy copies` in every `usaf_memo` and in `usaf_letter@0.1.0`, and `POC` in `usaf_memo@0.3.0` to `@0.4.1`, `usaf_letter@0.1.0` and every `usaf_paper`. Nothing prints differently.
 
 ## v0.51.0 - 2026-12-29
