@@ -16,20 +16,42 @@
   cur
 }
 
+#let min-size = 4pt
+#let readable-size = 6pt
+
+// The width of the widest word at 1pt. A block measured at a fixed width never
+// reports a word that runs past it.
+#let widest-word(value) = {
+  let words = qm.str(value).split(regex("\\s+")).filter(w => w != "")
+  calc.max(0pt, ..words.map(w => measure(text(size: 100pt, w)).width)) / 100
+}
+
 // Fit the value into its box. One line is centered; a wrapping cell starts at the top.
-#let fit-text(body, w, h, multiline) = context {
+#let fit-text(field, body, value, w, h, multiline) = context {
   let avail-w = w - 3pt
   let avail-h = h - 1.5pt
   let max-size = if multiline { calc.min(11pt, h * 0.55) } else { calc.min(h * 0.72, 12pt) }
-  let size = max-size
-  while size > 5pt {
+  let widest = if multiline { widest-word(value) } else { 0pt }
+  let fits(size) = {
     let measured = if multiline {
       measure(block(width: avail-w, text(size: size, body)))
     } else {
       measure(text(size: size, body))
     }
-    if measured.width <= avail-w and measured.height <= avail-h { break }
-    size = size - 0.5pt
+    measured.width <= avail-w and measured.height <= avail-h and widest * (size / 1pt) <= avail-w
+  }
+  let size = max-size
+  while size > min-size and not fits(size) { size = calc.max(min-size, size - 0.5pt) }
+  // A word too wide at the smallest size breaks anywhere.
+  let body = if widest * (size / 1pt) > avail-w {
+    show regex("\\S"): it => it + sym.zws
+    body
+  } else { body }
+  let cut = multiline and measure(block(width: avail-w, text(size: size, body))).height > avail-h
+  if cut or (not multiline and not fits(size)) {
+    qm.warn(field, "This text does not fit its box even at the smallest size, so the page cuts it off.")
+  } else if size < readable-size {
+    qm.warn(field, "This text fits its box only at " + str(calc.round(size / 1pt, digits: 1)) + " pt, too small to read on the printed form.")
   }
   let valign = if multiline { top } else { horizon }
   box(
@@ -80,7 +102,7 @@
         qm.ink(qm.data, cell.field)
       }
       if shown != none {
-        place(dx: x, dy: y, fit-text(shown, w, h, cell.multiline))
+        place(dx: x, dy: y, fit-text(cell.field, shown, value, w, h, cell.multiline))
       }
     }
   }

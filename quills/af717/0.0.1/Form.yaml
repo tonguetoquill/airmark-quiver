@@ -1,0 +1,1112 @@
+{
+  "schema": "quillmark/form@0.3.0",
+  "fields": [
+    {
+      "name": "p1.PageArea1.form1.Page1.static.InitialFeedback",
+      "schema_field": "feedback_type",
+      "page": 0,
+      "rect": {
+        "x": 417.91,
+        "y": 30.98,
+        "w": 177.11,
+        "h": 11.55
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.S1Name",
+      "schema_field": "ratee_name",
+      "page": 0,
+      "rect": {
+        "x": 150.92,
+        "y": 42.95,
+        "w": 296.39,
+        "h": 14.13
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.static.Grade",
+      "schema_field": "ratee_grade",
+      "page": 0,
+      "rect": {
+        "x": 58.53,
+        "y": 45.44,
+        "w": 87.94,
+        "h": 10.61
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.static.dutyTitle",
+      "schema_field": "duty_title",
+      "page": 0,
+      "rect": {
+        "x": 23.48,
+        "y": 65.67,
+        "w": 509.8,
+        "h": 14.63
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.static.dafsc",
+      "schema_field": "dafsc",
+      "page": 0,
+      "rect": {
+        "x": 536.55,
+        "y": 65.67,
+        "w": 51.63,
+        "h": 14.63
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.static.unitMissionDescription",
+      "schema_field": "role_and_duty_expectations",
+      "page": 0,
+      "rect": {
+        "x": 22.91,
+        "y": 88.78,
+        "w": 570.2,
+        "h": 114.86
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.static.fitnessScore",
+      "schema_field": "fitness.score",
+      "page": 0,
+      "rect": {
+        "x": 29.11,
+        "y": 225.83,
+        "w": 37.34,
+        "h": 11.52
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.static.category",
+      "schema_field": "fitness.category",
+      "page": 0,
+      "rect": {
+        "x": 78.41,
+        "y": 225.83,
+        "w": 133.22,
+        "h": 11.52
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.static.exemptions",
+      "schema_field": "fitness.exempt_reason",
+      "page": 0,
+      "rect": {
+        "x": 213.63,
+        "y": 225.83,
+        "w": 115.13,
+        "h": 11.52
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.static.fitnessChk",
+      "schema_field": "fitness.partial_exemption",
+      "page": 0,
+      "rect": {
+        "x": 367.27,
+        "y": 227.23,
+        "w": 10,
+        "h": 10
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.static.CFTChk",
+      "schema_field": "cft.assessed",
+      "page": 0,
+      "rect": {
+        "x": 137.81,
+        "y": 239.29,
+        "w": 10,
+        "h": 10
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.static.CFTnaChk",
+      "schema_field": "cft.not_applicable",
+      "page": 0,
+      "rect": {
+        "x": 230.89,
+        "y": 239.29,
+        "w": 10,
+        "h": 10
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.static.fitnessScoreCFT",
+      "schema_field": "cft.score",
+      "page": 0,
+      "rect": {
+        "x": 27.25,
+        "y": 258.81,
+        "w": 32.17,
+        "h": 11.16
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.static.categoryCFT",
+      "schema_field": "cft.category",
+      "page": 0,
+      "rect": {
+        "x": 63.03,
+        "y": 258.81,
+        "w": 133.22,
+        "h": 11.16
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.static.fullExemptionsCFT",
+      "schema_field": "cft.exempt_reason",
+      "page": 0,
+      "rect": {
+        "x": 198.98,
+        "y": 258.81,
+        "w": 115.13,
+        "h": 11.16
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.static.exemptionsCFT",
+      "schema_field": "cft.partial_exemptions",
+      "page": 0,
+      "rect": {
+        "x": 319.8,
+        "y": 259.33,
+        "w": 272.59,
+        "h": 11.16
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.static.nextDueDate",
+      "schema_field": "fitness.next_due_date",
+      "page": 0,
+      "rect": {
+        "x": 24.14,
+        "y": 277.84,
+        "w": 70.63,
+        "h": 13.22
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.static.additionalComments",
+      "schema_field": "fitness.comments",
+      "page": 0,
+      "rect": {
+        "x": 23.95,
+        "y": 299.42,
+        "w": 570.2,
+        "h": 72.86
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.JBUNS",
+      "schema_field": "self_assessment.executing_the_mission.job_proficiency",
+      "page": 0,
+      "rect": {
+        "x": 107.31,
+        "y": 404,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Unsure"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.JBNI",
+      "schema_field": "self_assessment.executing_the_mission.job_proficiency",
+      "page": 0,
+      "rect": {
+        "x": 160.19,
+        "y": 404,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Needs Improvement"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.JBD",
+      "schema_field": "self_assessment.executing_the_mission.job_proficiency",
+      "page": 0,
+      "rect": {
+        "x": 257.81,
+        "y": 404.06,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Developing"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.JBP",
+      "schema_field": "self_assessment.executing_the_mission.job_proficiency",
+      "page": 0,
+      "rect": {
+        "x": 323.78,
+        "y": 404,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.JBHP",
+      "schema_field": "self_assessment.executing_the_mission.job_proficiency",
+      "page": 0,
+      "rect": {
+        "x": 398.22,
+        "y": 404,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Highly Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.JBES",
+      "schema_field": "self_assessment.executing_the_mission.job_proficiency",
+      "page": 0,
+      "rect": {
+        "x": 481.95,
+        "y": 404,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Exceptionally Skilled"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.INUS",
+      "schema_field": "self_assessment.executing_the_mission.initiative",
+      "page": 0,
+      "rect": {
+        "x": 107.31,
+        "y": 412.67,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Unsure"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.INI",
+      "schema_field": "self_assessment.executing_the_mission.initiative",
+      "page": 0,
+      "rect": {
+        "x": 160.19,
+        "y": 412.67,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Needs Improvement"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.IBD",
+      "schema_field": "self_assessment.executing_the_mission.initiative",
+      "page": 0,
+      "rect": {
+        "x": 257.81,
+        "y": 412.67,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Developing"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.IP",
+      "schema_field": "self_assessment.executing_the_mission.initiative",
+      "page": 0,
+      "rect": {
+        "x": 323.78,
+        "y": 412.67,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.IHP",
+      "schema_field": "self_assessment.executing_the_mission.initiative",
+      "page": 0,
+      "rect": {
+        "x": 398.22,
+        "y": 412.67,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Highly Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.IES",
+      "schema_field": "self_assessment.executing_the_mission.initiative",
+      "page": 0,
+      "rect": {
+        "x": 481.95,
+        "y": 412.67,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Exceptionally Skilled"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.ADUS",
+      "schema_field": "self_assessment.executing_the_mission.adaptability",
+      "page": 0,
+      "rect": {
+        "x": 107.31,
+        "y": 422.5,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Unsure"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.ADNI",
+      "schema_field": "self_assessment.executing_the_mission.adaptability",
+      "page": 0,
+      "rect": {
+        "x": 160.19,
+        "y": 422.77,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Needs Improvement"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.ADD",
+      "schema_field": "self_assessment.executing_the_mission.adaptability",
+      "page": 0,
+      "rect": {
+        "x": 257.81,
+        "y": 422.77,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Developing"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.ADP",
+      "schema_field": "self_assessment.executing_the_mission.adaptability",
+      "page": 0,
+      "rect": {
+        "x": 323.78,
+        "y": 422.77,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.ADHP",
+      "schema_field": "self_assessment.executing_the_mission.adaptability",
+      "page": 0,
+      "rect": {
+        "x": 398.22,
+        "y": 422.77,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Highly Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.ADES",
+      "schema_field": "self_assessment.executing_the_mission.adaptability",
+      "page": 0,
+      "rect": {
+        "x": 481.95,
+        "y": 422.77,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Exceptionally Skilled"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.ExecutingMission",
+      "schema_field": "self_assessment.executing_the_mission.comments",
+      "page": 0,
+      "rect": {
+        "x": 21.25,
+        "y": 431.41,
+        "w": 570.47,
+        "h": 52.19
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.LPJPUNS",
+      "schema_field": "self_assessment.leading_people.collaboration",
+      "page": 0,
+      "rect": {
+        "x": 110.28,
+        "y": 499.36,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Unsure"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.LPJPNI",
+      "schema_field": "self_assessment.leading_people.collaboration",
+      "page": 0,
+      "rect": {
+        "x": 162.3,
+        "y": 499.36,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Needs Improvement"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.LPJPD",
+      "schema_field": "self_assessment.leading_people.collaboration",
+      "page": 0,
+      "rect": {
+        "x": 259.61,
+        "y": 499.36,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Developing"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.LPJPP",
+      "schema_field": "self_assessment.leading_people.collaboration",
+      "page": 0,
+      "rect": {
+        "x": 325.59,
+        "y": 499.36,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.LPJPHP",
+      "schema_field": "self_assessment.leading_people.collaboration",
+      "page": 0,
+      "rect": {
+        "x": 400.03,
+        "y": 499.36,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Highly Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.LPJPES",
+      "schema_field": "self_assessment.leading_people.collaboration",
+      "page": 0,
+      "rect": {
+        "x": 481.95,
+        "y": 499.36,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Exceptionally Skilled"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.LPIUS",
+      "schema_field": "self_assessment.leading_people.emotional_intelligence",
+      "page": 0,
+      "rect": {
+        "x": 110.3,
+        "y": 509.31,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Unsure"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.LPINI",
+      "schema_field": "self_assessment.leading_people.emotional_intelligence",
+      "page": 0,
+      "rect": {
+        "x": 162.3,
+        "y": 509.31,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Needs Improvement"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.LPID",
+      "schema_field": "self_assessment.leading_people.emotional_intelligence",
+      "page": 0,
+      "rect": {
+        "x": 259.61,
+        "y": 509.31,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Developing"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.LPIP",
+      "schema_field": "self_assessment.leading_people.emotional_intelligence",
+      "page": 0,
+      "rect": {
+        "x": 325.59,
+        "y": 509.31,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.LPIHP",
+      "schema_field": "self_assessment.leading_people.emotional_intelligence",
+      "page": 0,
+      "rect": {
+        "x": 400.03,
+        "y": 509.31,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Highly Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.LPIES",
+      "schema_field": "self_assessment.leading_people.emotional_intelligence",
+      "page": 0,
+      "rect": {
+        "x": 481.95,
+        "y": 509.31,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Exceptionally Skilled"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.LPAUS",
+      "schema_field": "self_assessment.leading_people.communication",
+      "page": 0,
+      "rect": {
+        "x": 110.28,
+        "y": 519.34,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Unsure"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.LPANI",
+      "schema_field": "self_assessment.leading_people.communication",
+      "page": 0,
+      "rect": {
+        "x": 162.3,
+        "y": 519.34,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Needs Improvement"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.LPADD",
+      "schema_field": "self_assessment.leading_people.communication",
+      "page": 0,
+      "rect": {
+        "x": 259.61,
+        "y": 519.34,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Developing"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.LPAP",
+      "schema_field": "self_assessment.leading_people.communication",
+      "page": 0,
+      "rect": {
+        "x": 325.59,
+        "y": 519.34,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.LPAHP",
+      "schema_field": "self_assessment.leading_people.communication",
+      "page": 0,
+      "rect": {
+        "x": 400.03,
+        "y": 519.34,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Highly Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.LPAES",
+      "schema_field": "self_assessment.leading_people.communication",
+      "page": 0,
+      "rect": {
+        "x": 481.95,
+        "y": 519.34,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Exceptionally Skilled"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.leadingPeople",
+      "schema_field": "self_assessment.leading_people.comments",
+      "page": 0,
+      "rect": {
+        "x": 22.55,
+        "y": 529.05,
+        "w": 570.25,
+        "h": 54
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.MRSUNS",
+      "schema_field": "self_assessment.managing_resources.stewardship",
+      "page": 0,
+      "rect": {
+        "x": 110.28,
+        "y": 600.78,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Unsure"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.MRSNI",
+      "schema_field": "self_assessment.managing_resources.stewardship",
+      "page": 0,
+      "rect": {
+        "x": 162.3,
+        "y": 600.78,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Needs Improvement"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.MRSD",
+      "schema_field": "self_assessment.managing_resources.stewardship",
+      "page": 0,
+      "rect": {
+        "x": 259.61,
+        "y": 600.78,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Developing"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.MRSP",
+      "schema_field": "self_assessment.managing_resources.stewardship",
+      "page": 0,
+      "rect": {
+        "x": 325.59,
+        "y": 600.78,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.MRSHP",
+      "schema_field": "self_assessment.managing_resources.stewardship",
+      "page": 0,
+      "rect": {
+        "x": 400.03,
+        "y": 600.78,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Highly Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.MRSES",
+      "schema_field": "self_assessment.managing_resources.stewardship",
+      "page": 0,
+      "rect": {
+        "x": 481.95,
+        "y": 600.78,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Exceptionally Skilled"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.MRAUS",
+      "schema_field": "self_assessment.managing_resources.accountability",
+      "page": 0,
+      "rect": {
+        "x": 110.28,
+        "y": 610.2,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Unsure"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.MRACNI",
+      "schema_field": "self_assessment.managing_resources.accountability",
+      "page": 0,
+      "rect": {
+        "x": 162.3,
+        "y": 610.2,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Needs Improvement"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.MRACD",
+      "schema_field": "self_assessment.managing_resources.accountability",
+      "page": 0,
+      "rect": {
+        "x": 259.61,
+        "y": 610.2,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Developing"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.MRACP",
+      "schema_field": "self_assessment.managing_resources.accountability",
+      "page": 0,
+      "rect": {
+        "x": 325.59,
+        "y": 610.2,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.MRACHP",
+      "schema_field": "self_assessment.managing_resources.accountability",
+      "page": 0,
+      "rect": {
+        "x": 400.03,
+        "y": 610.2,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Highly Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.MRACES",
+      "schema_field": "self_assessment.managing_resources.accountability",
+      "page": 0,
+      "rect": {
+        "x": 481.95,
+        "y": 610.2,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Exceptionally Skilled"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.managingResources",
+      "schema_field": "self_assessment.managing_resources.comments",
+      "page": 0,
+      "rect": {
+        "x": 22.3,
+        "y": 619,
+        "w": 569.84,
+        "h": 54
+      }
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.DMUS",
+      "schema_field": "self_assessment.improving_the_unit.decision_making",
+      "page": 0,
+      "rect": {
+        "x": 110.28,
+        "y": 689.56,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Unsure"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.DMNI",
+      "schema_field": "self_assessment.improving_the_unit.decision_making",
+      "page": 0,
+      "rect": {
+        "x": 161.78,
+        "y": 689.56,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Needs Improvement"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.DMD",
+      "schema_field": "self_assessment.improving_the_unit.decision_making",
+      "page": 0,
+      "rect": {
+        "x": 259.61,
+        "y": 689.56,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Developing"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.DMP",
+      "schema_field": "self_assessment.improving_the_unit.decision_making",
+      "page": 0,
+      "rect": {
+        "x": 325.59,
+        "y": 689.56,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.DMHP",
+      "schema_field": "self_assessment.improving_the_unit.decision_making",
+      "page": 0,
+      "rect": {
+        "x": 400.03,
+        "y": 689.56,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Highly Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.DMES",
+      "schema_field": "self_assessment.improving_the_unit.decision_making",
+      "page": 0,
+      "rect": {
+        "x": 481.95,
+        "y": 689.56,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Exceptionally Skilled"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.IMINUS",
+      "schema_field": "self_assessment.improving_the_unit.innovation",
+      "page": 0,
+      "rect": {
+        "x": 110.28,
+        "y": 698.56,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Unsure"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.INNI",
+      "schema_field": "self_assessment.improving_the_unit.innovation",
+      "page": 0,
+      "rect": {
+        "x": 161.78,
+        "y": 698.56,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Needs Improvement"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.IND",
+      "schema_field": "self_assessment.improving_the_unit.innovation",
+      "page": 0,
+      "rect": {
+        "x": 259.61,
+        "y": 698.56,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Developing"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.INP",
+      "schema_field": "self_assessment.improving_the_unit.innovation",
+      "page": 0,
+      "rect": {
+        "x": 325.59,
+        "y": 698.56,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.INHP",
+      "schema_field": "self_assessment.improving_the_unit.innovation",
+      "page": 0,
+      "rect": {
+        "x": 400.03,
+        "y": 698.56,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Highly Proficient"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.INES",
+      "schema_field": "self_assessment.improving_the_unit.innovation",
+      "page": 0,
+      "rect": {
+        "x": 481.95,
+        "y": 698.56,
+        "w": 6.97,
+        "h": 6.97
+      },
+      "option": "Exceptionally Skilled"
+    },
+    {
+      "name": "p1.PageArea1.form1.Page1.selfAssessment.improvingUnit",
+      "schema_field": "self_assessment.improving_the_unit.comments",
+      "page": 0,
+      "rect": {
+        "x": 21.95,
+        "y": 708.05,
+        "w": 571.22,
+        "h": 54
+      }
+    },
+    {
+      "name": "p2.PageArea1.form1.Page3.raterAssessment.Grade",
+      "schema_field": "rater_grade",
+      "page": 1,
+      "rect": {
+        "x": 188.69,
+        "y": 40.77,
+        "w": 85.06,
+        "h": 10.61
+      }
+    },
+    {
+      "name": "p2.PageArea1.form1.Page3.raterAssessment.S1Name",
+      "schema_field": "rater_name",
+      "page": 1,
+      "rect": {
+        "x": 359.73,
+        "y": 41.13,
+        "w": 229.36,
+        "h": 13.08
+      }
+    },
+    {
+      "name": "p2.PageArea1.form1.Page3.raterAssessment.executingMission",
+      "schema_field": "rater_assessment.executing_the_mission",
+      "page": 1,
+      "rect": {
+        "x": 22.97,
+        "y": 67.69,
+        "w": 568.94,
+        "h": 64.8
+      }
+    },
+    {
+      "name": "p2.PageArea1.form1.Page3.raterAssessment.leadingPeople",
+      "schema_field": "rater_assessment.leading_people",
+      "page": 1,
+      "rect": {
+        "x": 22.97,
+        "y": 146.55,
+        "w": 568.94,
+        "h": 61.19
+      }
+    },
+    {
+      "name": "p2.PageArea1.form1.Page3.raterAssessment.managingResources",
+      "schema_field": "rater_assessment.managing_resources",
+      "page": 1,
+      "rect": {
+        "x": 23.53,
+        "y": 221.03,
+        "w": 568.94,
+        "h": 61.19
+      }
+    },
+    {
+      "name": "p2.PageArea1.form1.Page3.raterAssessment.improvingUnit",
+      "schema_field": "rater_assessment.improving_the_unit",
+      "page": 1,
+      "rect": {
+        "x": 23.47,
+        "y": 296.58,
+        "w": 569.08,
+        "h": 61.19
+      }
+    },
+    {
+      "name": "p2.PageArea1.form1.Page3.static.proffGoals",
+      "schema_field": "getting_to_know_you.professional_goals",
+      "page": 1,
+      "rect": {
+        "x": 22.86,
+        "y": 380.3,
+        "w": 570.25,
+        "h": 46.8
+      }
+    },
+    {
+      "name": "p2.PageArea1.form1.Page3.static.personalGoals",
+      "schema_field": "getting_to_know_you.personal_goals",
+      "page": 1,
+      "rect": {
+        "x": 22.91,
+        "y": 438.23,
+        "w": 569.47,
+        "h": 46.8
+      }
+    },
+    {
+      "name": "p2.PageArea1.form1.Page3.static.additionalInfo",
+      "schema_field": "getting_to_know_you.additional_information",
+      "page": 1,
+      "rect": {
+        "x": 24.02,
+        "y": 496.16,
+        "w": 568.33,
+        "h": 46.8
+      }
+    },
+    {
+      "name": "p2.PageArea1.form1.Page3.rateeSign.rateeExpectations",
+      "schema_field": "ratee_expectations.how_rater_can_help",
+      "page": 1,
+      "rect": {
+        "x": 23.05,
+        "y": 565.67,
+        "w": 568.94,
+        "h": 95.91
+      }
+    },
+    {
+      "name": "p2.PageArea1.form1.Page3.rateeSign.raterDate",
+      "schema_field": "rater_date",
+      "page": 1,
+      "rect": {
+        "x": 536.33,
+        "y": 678.61,
+        "w": 51.97,
+        "h": 17.52
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "name": "RateeSignature",
+      "type": "signature",
+      "page": 1,
+      "rect": {
+        "x": 29.58,
+        "y": 678,
+        "w": 237.17,
+        "h": 18.03
+      }
+    },
+    {
+      "name": "RaterSignature",
+      "type": "signature",
+      "page": 1,
+      "rect": {
+        "x": 281.92,
+        "y": 678,
+        "w": 237.53,
+        "h": 18.03
+      }
+    }
+  ]
+}
