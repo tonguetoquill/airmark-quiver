@@ -51,6 +51,7 @@ schema:
         description: "Your unit and base, for example '333 TRS, Keesler AFB'."
 
       afsc:
+        title: AFSC
         type: text
         default: ""
         example: 17S3
@@ -60,6 +61,7 @@ schema:
         description: "Your AFSC with its skill level and any prefix, for example 17S3 or K17D3."
 
       commissioning_yg:
+        title: Commissioning year group
         type: integer
         ui:
           group: officer
@@ -68,6 +70,7 @@ schema:
         description: "Your commissioning year group. Every milestone on the timeline is counted from it."
 
       adjusted_yg:
+        title: Adjusted year group
         type: integer?
         ui:
           group: officer
