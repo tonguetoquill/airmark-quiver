@@ -96,7 +96,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 example: "0830"
                 ui:
                   compact: true
@@ -105,7 +104,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 example: "K.L."
                 ui:
                   compact: true
@@ -114,7 +112,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 example: "1415"
                 ui:
                   compact: true
@@ -123,7 +120,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 example: "R.M."
                 ui:
                   compact: true
@@ -132,7 +128,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 3. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -140,7 +135,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 3. The inspector's initials."
@@ -148,7 +142,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 4. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -156,7 +149,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 4. The inspector's initials."
@@ -164,7 +156,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 5. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -172,7 +163,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 5. The inspector's initials."
@@ -180,7 +170,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 6. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -188,7 +177,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 6. The inspector's initials."
@@ -244,7 +232,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 1. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -252,7 +239,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 1. The inspector's initials."
@@ -260,7 +246,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 2. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -268,7 +253,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 2. The inspector's initials."
@@ -276,7 +260,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 3. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -284,7 +267,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 3. The inspector's initials."
@@ -292,7 +274,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 4. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -300,7 +281,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 4. The inspector's initials."
@@ -308,7 +288,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 5. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -316,7 +295,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 5. The inspector's initials."
@@ -324,7 +302,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 6. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -332,7 +309,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 6. The inspector's initials."
@@ -386,7 +362,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 1. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -394,7 +369,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 1. The inspector's initials."
@@ -402,7 +376,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 2. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -410,7 +383,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 2. The inspector's initials."
@@ -418,7 +390,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 3. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -426,7 +397,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 3. The inspector's initials."
@@ -434,7 +404,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 4. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -442,7 +411,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 4. The inspector's initials."
@@ -450,7 +418,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 5. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -458,7 +425,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 5. The inspector's initials."
@@ -466,7 +432,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 6. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -474,7 +439,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 6. The inspector's initials."
@@ -528,7 +492,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 1. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -536,7 +499,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 1. The inspector's initials."
@@ -544,7 +506,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 2. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -552,7 +513,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 2. The inspector's initials."
@@ -560,7 +520,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 3. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -568,7 +527,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 3. The inspector's initials."
@@ -576,7 +534,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 4. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -584,7 +541,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 4. The inspector's initials."
@@ -592,7 +548,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 5. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -600,7 +555,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 5. The inspector's initials."
@@ -608,7 +562,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 6. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -616,7 +569,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 6. The inspector's initials."
@@ -670,7 +622,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 1. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -678,7 +629,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 1. The inspector's initials."
@@ -686,7 +636,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 2. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -694,7 +643,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 2. The inspector's initials."
@@ -702,7 +650,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 3. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -710,7 +657,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 3. The inspector's initials."
@@ -718,7 +664,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 4. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -726,7 +671,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 4. The inspector's initials."
@@ -734,7 +678,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 5. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -742,7 +685,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 5. The inspector's initials."
@@ -750,7 +692,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 6. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -758,7 +699,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 6. The inspector's initials."
@@ -812,7 +752,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 1. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -820,7 +759,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 1. The inspector's initials."
@@ -828,7 +766,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 2. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -836,7 +773,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 2. The inspector's initials."
@@ -844,7 +780,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 3. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -852,7 +787,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 3. The inspector's initials."
@@ -860,7 +794,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 4. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -868,7 +801,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 4. The inspector's initials."
@@ -876,7 +808,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 5. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -884,7 +815,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 5. The inspector's initials."
@@ -892,7 +822,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 6. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -900,7 +829,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 6. The inspector's initials."
@@ -954,7 +882,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 1. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -962,7 +889,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 1. The inspector's initials."
@@ -970,7 +896,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 2. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -978,7 +903,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 2. The inspector's initials."
@@ -986,7 +910,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 3. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -994,7 +917,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 3. The inspector's initials."
@@ -1002,7 +924,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 4. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -1010,7 +931,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 4. The inspector's initials."
@@ -1018,7 +938,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 5. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -1026,7 +945,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 5. The inspector's initials."
@@ -1034,7 +952,6 @@ schema:
                 type: text
                 title: "TIME"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 6. Hours and minutes as four digits, such as 0830. Leave blank when that inspection has no time."
@@ -1042,7 +959,6 @@ schema:
                 type: text
                 title: "INSP INIT"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Column 6. The inspector's initials."
@@ -1107,7 +1023,6 @@ schema:
                 type: text
                 title: "INTERVAL"
                 default: ""
-                shape: lines
                 example: "30"
                 ui:
                   compact: true
@@ -1156,7 +1071,6 @@ schema:
                 type: text
                 title: "INTERVAL"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "How often that inspection comes due."
@@ -1202,7 +1116,6 @@ schema:
                 type: text
                 title: "INTERVAL"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "How often that inspection comes due."
@@ -1248,7 +1161,6 @@ schema:
                 type: text
                 title: "INTERVAL"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "How often that inspection comes due."
@@ -1294,7 +1206,6 @@ schema:
                 type: text
                 title: "INTERVAL"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "How often that inspection comes due."
@@ -1340,7 +1251,6 @@ schema:
                 type: text
                 title: "INTERVAL"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "How often that inspection comes due."
@@ -1386,7 +1296,6 @@ schema:
                 type: text
                 title: "INTERVAL"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "How often that inspection comes due."
@@ -1432,7 +1341,6 @@ schema:
                 type: text
                 title: "INTERVAL"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "How often that inspection comes due."
@@ -1478,7 +1386,6 @@ schema:
                 type: text
                 title: "INTERVAL"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "How often that inspection comes due."
@@ -1524,7 +1431,6 @@ schema:
                 type: text
                 title: "INTERVAL"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "How often that inspection comes due."
@@ -1570,7 +1476,6 @@ schema:
                 type: text
                 title: "INTERVAL"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "How often that inspection comes due."
@@ -1616,7 +1521,6 @@ schema:
                 type: text
                 title: "INTERVAL"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "How often that inspection comes due."
@@ -1662,7 +1566,6 @@ schema:
                 type: text
                 title: "INTERVAL"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "How often that inspection comes due."
@@ -1708,7 +1611,6 @@ schema:
                 type: text
                 title: "INTERVAL"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "How often that inspection comes due."
@@ -1754,7 +1656,6 @@ schema:
                 type: text
                 title: "INTERVAL"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "How often that inspection comes due."
@@ -1800,7 +1701,6 @@ schema:
                 type: text
                 title: "INTERVAL"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "How often that inspection comes due."
@@ -1844,7 +1744,6 @@ schema:
                 type: text
                 title: "EMPLOY NO"
                 default: ""
-                shape: lines
                 example: "E48291"
                 ui:
                   compact: true
@@ -1861,7 +1760,6 @@ schema:
                 type: text
                 title: "EMPLOY NO"
                 default: ""
-                shape: lines
                 example: "E71044"
                 ui:
                   compact: true
@@ -1878,7 +1776,6 @@ schema:
                 type: text
                 title: "EMPLOY NO"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Employee-number column 3."
@@ -1897,7 +1794,6 @@ schema:
                 type: text
                 title: "EMPLOY NO"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Employee-number column 1."
@@ -1912,7 +1808,6 @@ schema:
                 type: text
                 title: "EMPLOY NO"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Employee-number column 2."
@@ -1927,7 +1822,6 @@ schema:
                 type: text
                 title: "EMPLOY NO"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Employee-number column 3."
@@ -1946,7 +1840,6 @@ schema:
                 type: text
                 title: "EMPLOY NO"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Employee-number column 1."
@@ -1961,7 +1854,6 @@ schema:
                 type: text
                 title: "EMPLOY NO"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Employee-number column 2."
@@ -1976,7 +1868,6 @@ schema:
                 type: text
                 title: "EMPLOY NO"
                 default: ""
-                shape: lines
                 ui:
                   compact: true
                 description: "Employee-number column 3."
@@ -2037,14 +1928,12 @@ schema:
                 type: text
                 title: "DISCOVERED BY"
                 default: ""
-                shape: lines
                 example: "Lee, K."
                 description: "Who found it."
               sup_doc_no:
                 type: text
                 title: "SUP DOC NO."
                 default: ""
-                shape: lines
                 example: "AFTO 349"
                 description: "The supporting-document number. Leave blank when there is none."
               symbol:
@@ -2106,14 +1995,12 @@ schema:
                 type: text
                 title: "CORRECTED BY"
                 default: ""
-                shape: lines
                 example: "Poe, R."
                 description: "Who did the work."
               inspected_by:
                 type: text
                 title: "INSPECTED BY"
                 default: ""
-                shape: lines
                 example: "Nguyen, T."
                 description: "Who inspected it."
           row_2:
@@ -2131,13 +2018,11 @@ schema:
                 type: text
                 title: "DISCOVERED BY"
                 default: ""
-                shape: lines
                 description: "Who found it."
               sup_doc_no:
                 type: text
                 title: "SUP DOC NO."
                 default: ""
-                shape: lines
                 description: "The supporting-document number. Leave blank when there is none."
               symbol:
                 type: enum
@@ -2193,13 +2078,11 @@ schema:
                 type: text
                 title: "CORRECTED BY"
                 default: ""
-                shape: lines
                 description: "Who did the work."
               inspected_by:
                 type: text
                 title: "INSPECTED BY"
                 default: ""
-                shape: lines
                 description: "Who inspected it."
           row_3:
             type: object
@@ -2216,13 +2099,11 @@ schema:
                 type: text
                 title: "DISCOVERED BY"
                 default: ""
-                shape: lines
                 description: "Who found it."
               sup_doc_no:
                 type: text
                 title: "SUP DOC NO."
                 default: ""
-                shape: lines
                 description: "The supporting-document number. Leave blank when there is none."
               symbol:
                 type: enum
@@ -2278,13 +2159,11 @@ schema:
                 type: text
                 title: "CORRECTED BY"
                 default: ""
-                shape: lines
                 description: "Who did the work."
               inspected_by:
                 type: text
                 title: "INSPECTED BY"
                 default: ""
-                shape: lines
                 description: "Who inspected it."
           row_4:
             type: object
@@ -2301,13 +2180,11 @@ schema:
                 type: text
                 title: "DISCOVERED BY"
                 default: ""
-                shape: lines
                 description: "Who found it."
               sup_doc_no:
                 type: text
                 title: "SUP DOC NO."
                 default: ""
-                shape: lines
                 description: "The supporting-document number. Leave blank when there is none."
               symbol:
                 type: enum
@@ -2363,13 +2240,11 @@ schema:
                 type: text
                 title: "CORRECTED BY"
                 default: ""
-                shape: lines
                 description: "Who did the work."
               inspected_by:
                 type: text
                 title: "INSPECTED BY"
                 default: ""
-                shape: lines
                 description: "Who inspected it."
           row_5:
             type: object
@@ -2386,13 +2261,11 @@ schema:
                 type: text
                 title: "DISCOVERED BY"
                 default: ""
-                shape: lines
                 description: "Who found it."
               sup_doc_no:
                 type: text
                 title: "SUP DOC NO."
                 default: ""
-                shape: lines
                 description: "The supporting-document number. Leave blank when there is none."
               symbol:
                 type: enum
@@ -2448,13 +2321,11 @@ schema:
                 type: text
                 title: "CORRECTED BY"
                 default: ""
-                shape: lines
                 description: "Who did the work."
               inspected_by:
                 type: text
                 title: "INSPECTED BY"
                 default: ""
-                shape: lines
                 description: "Who inspected it."
           row_6:
             type: object
@@ -2471,13 +2342,11 @@ schema:
                 type: text
                 title: "DISCOVERED BY"
                 default: ""
-                shape: lines
                 description: "Who found it."
               sup_doc_no:
                 type: text
                 title: "SUP DOC NO."
                 default: ""
-                shape: lines
                 description: "The supporting-document number. Leave blank when there is none."
               symbol:
                 type: enum
@@ -2533,13 +2402,11 @@ schema:
                 type: text
                 title: "CORRECTED BY"
                 default: ""
-                shape: lines
                 description: "Who did the work."
               inspected_by:
                 type: text
                 title: "INSPECTED BY"
                 default: ""
-                shape: lines
                 description: "Who inspected it."
           row_7:
             type: object
@@ -2556,13 +2423,11 @@ schema:
                 type: text
                 title: "DISCOVERED BY"
                 default: ""
-                shape: lines
                 description: "Who found it."
               sup_doc_no:
                 type: text
                 title: "SUP DOC NO."
                 default: ""
-                shape: lines
                 description: "The supporting-document number. Leave blank when there is none."
               symbol:
                 type: enum
@@ -2618,13 +2483,11 @@ schema:
                 type: text
                 title: "CORRECTED BY"
                 default: ""
-                shape: lines
                 description: "Who did the work."
               inspected_by:
                 type: text
                 title: "INSPECTED BY"
                 default: ""
-                shape: lines
                 description: "Who inspected it."
           row_8:
             type: object
@@ -2641,13 +2504,11 @@ schema:
                 type: text
                 title: "DISCOVERED BY"
                 default: ""
-                shape: lines
                 description: "Who found it."
               sup_doc_no:
                 type: text
                 title: "SUP DOC NO."
                 default: ""
-                shape: lines
                 description: "The supporting-document number. Leave blank when there is none."
               symbol:
                 type: enum
@@ -2703,13 +2564,11 @@ schema:
                 type: text
                 title: "CORRECTED BY"
                 default: ""
-                shape: lines
                 description: "Who did the work."
               inspected_by:
                 type: text
                 title: "INSPECTED BY"
                 default: ""
-                shape: lines
                 description: "Who inspected it."
           row_9:
             type: object
@@ -2726,13 +2585,11 @@ schema:
                 type: text
                 title: "DISCOVERED BY"
                 default: ""
-                shape: lines
                 description: "Who found it."
               sup_doc_no:
                 type: text
                 title: "SUP DOC NO."
                 default: ""
-                shape: lines
                 description: "The supporting-document number. Leave blank when there is none."
               symbol:
                 type: enum
@@ -2788,13 +2645,11 @@ schema:
                 type: text
                 title: "CORRECTED BY"
                 default: ""
-                shape: lines
                 description: "Who did the work."
               inspected_by:
                 type: text
                 title: "INSPECTED BY"
                 default: ""
-                shape: lines
                 description: "Who inspected it."
           row_10:
             type: object
@@ -2811,13 +2666,11 @@ schema:
                 type: text
                 title: "DISCOVERED BY"
                 default: ""
-                shape: lines
                 description: "Who found it."
               sup_doc_no:
                 type: text
                 title: "SUP DOC NO."
                 default: ""
-                shape: lines
                 description: "The supporting-document number. Leave blank when there is none."
               symbol:
                 type: enum
@@ -2873,11 +2726,9 @@ schema:
                 type: text
                 title: "CORRECTED BY"
                 default: ""
-                shape: lines
                 description: "Who did the work."
               inspected_by:
                 type: text
                 title: "INSPECTED BY"
                 default: ""
-                shape: lines
                 description: "Who inspected it."
