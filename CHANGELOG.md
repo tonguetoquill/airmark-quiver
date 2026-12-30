@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Draft `afto244@0.0.1` is the AFTO Form 244, the Industrial/Support Equipment Record.** It is the fold-over booklet: sections III and IV print on the left of sheet 1, sections I and II on the right, and section V on sheet 2. The editor follows the sections in order, I through V. Block 7 is the period the record covers, one date through the other, and blocks 8, 11 and 12 stay open fields titled with the block number alone. A date is a date. The example is made up: an equipment name, a technical order, an NSN, employee numbers and initials.
+
+- **The SYM-BOL column on `afto244@0.0.1` is a choice of X, /, or -.** The mark prints in red across that row's symbol box: X from corner to corner, / from the top right to the bottom left, and - straight across the middle. A blank choice prints no mark.
+
+- **`afto244@0.0.1` shrinks a value to fit its box, and warns when it cannot.** A time such as 10:30, a set of initials or a job control number prints whole. A value too long for its box, or one that fits only below 6 points, warns on its field.
+
 - **A draft DAF Form 1800 quill is added.** `daf1800@0.0.1` fills the Operator's Inspection Guide and Trouble Report (DAFI 24-302). The sheets stay in the fold-over order: page 3 of 3 beside page 1 of 3, then page 2 of 3. The fields follow the way an operator fills the form: the header, the 39 items to be checked, the daily sign-offs for days 1 through 31, the monthly checks, and the discrepancy and maintenance report. The monthly dates are dates. The report's date boxes are narrow, so each takes a date as typed, and a short one such as 26 Feb prints larger. The header date stays Month/Year, which is what that box asks for. Each row's status code is one choice of CT, CP, DP, DM, W or N. The signature line stays a signature field. The example leaves every box blank.
 
 - **`af717@0.0.1` fills AF Form 717, the Performance Objectives and Feedback Form that AFI 36-2406 prescribes for formal feedback at every grade.** It prints the official form (20260811 edition) with every block fillable: the header, fitness and CFT, the MPA and ALQ self assessment with one proficiency level per quality, the rater assessment, Getting to Know You and Ratee Expectations. The PDF keeps live form fields, with the ratee and rater signature boxes left for a digital signature. It is a draft, and the `af-form-717` template starts an initial feedback on it.
