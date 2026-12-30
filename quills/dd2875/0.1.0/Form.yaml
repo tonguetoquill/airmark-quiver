@@ -375,7 +375,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.Verification.certify16",
-      "schema_field": "access.verification_of_need_to_know",
+      "schema_field": "endorsement.verification_of_need_to_know",
       "page": 0,
       "rect": {
         "x": 35.22,

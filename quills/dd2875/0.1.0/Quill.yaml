@@ -159,7 +159,7 @@ schema:
       access:
         title: "Part II: Access requested"
         type: object
-        description: "Blocks 13 to 16a, and 21. Why the user needs access, and to what."
+        description: "Blocks 13 to 15, 16a and 21. Why the user needs access, and to what."
         properties:
           justification_for_access:
             title: "13. Justification for access"
@@ -208,12 +208,6 @@ schema:
             default: ""
             example: Notional training records only
             description: "What the user needs access to, when it is neither unclassified nor classified information."
-          verification_of_need_to_know:
-            title: "16. Verification of need to know: I certify that this user requires access as requested"
-            type: boolean
-            default: false
-            example: true
-            description: "Checked when the supervisor or sponsor certifies the user requires the access requested."
           access_expiration_date:
             title: "16a. Access expiration date"
             type: text
@@ -230,8 +224,14 @@ schema:
       endorsement:
         title: "Part II: Endorsement"
         type: object
-        description: "Blocks 17 to 19c. The supervisor, the information owner and the ISSO each sign on the form."
+        description: "Blocks 16 to 19c. The supervisor certifies the need to know, and the supervisor, the information owner and the ISSO each sign on the form."
         properties:
+          verification_of_need_to_know:
+            title: "16. Verification of need to know: I certify that this user requires access as requested"
+            type: boolean
+            default: false
+            example: true
+            description: "Checked when the supervisor or sponsor certifies the user requires the access requested."
           supervisor_name:
             title: "17. Supervisor's name (print name)"
             type: text
