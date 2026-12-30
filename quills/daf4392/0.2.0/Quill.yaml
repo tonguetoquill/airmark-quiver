@@ -1,0 +1,217 @@
+quill:
+  name: daf4392
+  version: 0.2.0
+  backend: acroform
+  requires: ">=0.156"
+  description: "DAF Form 4392 — Pre-Departure Safety Briefing"
+
+schema:
+  document:
+    fields:
+      transportation_mode:
+        type: enum
+        title: "Mode of transportation"
+        values: [pmv, airplane, bus, train, motorcycle, other]
+        default: pmv
+        example: airplane
+        description: "How you're traveling. For other, say how in the notes."
+      departure_date:
+        type: date
+        title: "Departure date"
+        default: ""
+        example: 2026-06-01
+        ui:
+          compact: true
+        description: "The day you leave."
+      final_destination:
+        type: text
+        title: "Final destination"
+        default: ""
+        example: "San Antonio, TX"
+        ui:
+          compact: true
+        description: "Where you're going, for example Denver, CO."
+      notes:
+        type: text
+        title: "Notes"
+        shape: lines
+        default: ""
+        example: "Departure flight AA 1482, arrival flight AA 2217. Rental car for local travel."
+        description: "Anything else about your trip, such as flight numbers."
+      organization:
+        type: text
+        title: "Organization"
+        default: ""
+        example: "1st Air Control Squadron"
+        ui:
+          compact: true
+        description: "Your unit."
+      briefed_date:
+        type: date
+        title: "Date briefed"
+        default: ""
+        example: 2026-05-22
+        ui:
+          compact: true
+        description: "The date of the briefing."
+      briefee_name:
+        type: text
+        title: "Individual receiving brief: name (Last, First)"
+        default: ""
+        example: "Doe, John"
+        ui:
+          compact: true
+        description: "Your name as Last, First. The box beside it is for your signature."
+      briefee_grade:
+        type: text
+        title: "Individual receiving brief: grade"
+        default: ""
+        example: "E-5"
+        ui:
+          compact: true
+        description: "Your grade."
+      briefer_name:
+        type: text
+        title: "Briefer/reviewer: name (Last, First)"
+        default: ""
+        example: "Smith, Jane"
+        ui:
+          compact: true
+        description: "The briefer's name as Last, First. The box beside it is for their signature."
+      briefer_grade:
+        type: text
+        title: "Briefer/reviewer: grade"
+        default: ""
+        example: "E-7"
+        ui:
+          compact: true
+        description: "The briefer's grade."
+      additional_information:
+        type: text
+        title: "Additional information"
+        shape: lines
+        default: ""
+        example: "Emergency contact: Doe, Mary, (555) 555-0142"
+        description: "The open box at the foot of page 2, which the form leaves unlabeled. Put your emergency contact here, with a name and a phone number."
+      itinerary:
+        type: array
+        title: "Part III: Proposed Travel Itinerary"
+        description: "One row for each day of travel. The form holds 8."
+        max: 8
+        default: []
+        example:
+          - date: 2026-06-01
+            departure_point: "Panama City, FL"
+            arrival_point: "San Antonio, TX"
+            rest_length: "3 days"
+        ui:
+          layout: table
+        items:
+          type: object
+          properties:
+            date:
+              type: date
+              title: "Date"
+              default: ""
+              description: "The date of this leg."
+            departure_point:
+              type: text
+              title: "Departure point"
+              shape: lines
+              default: ""
+              description: "Where this leg starts."
+            arrival_point:
+              type: text
+              title: "Arrival point"
+              shape: lines
+              default: ""
+              description: "Where this leg ends."
+            rest_length:
+              type: text
+              title: "Length of rest period"
+              shape: lines
+              default: ""
+              description: "How long you'll stay."
+            mileage:
+              type: text
+              title: "Approximate mileage"
+              default: ""
+              description: "Approximate miles for this leg. Leave blank for flights."
+      briefing_guide:
+        type: object
+        title: "Part II: Briefing Guide"
+        description: "The briefer marks each item covered."
+        properties:
+          item_1:
+            type: boolean
+            title: "1. Plan the trip and time for rest"
+            default: false
+            example: true
+            description: "Mark when the briefing covered this item."
+          item_2:
+            type: boolean
+            title: "2. Sufficient funds"
+            default: false
+            example: true
+            description: "Mark when the briefing covered this item."
+          item_3:
+            type: boolean
+            title: "3. Weather forecast"
+            default: false
+            example: true
+            description: "Mark when the briefing covered this item."
+          item_4:
+            type: boolean
+            title: "4. Late night driving"
+            default: false
+            example: true
+            description: "Mark when the briefing covered this item."
+          item_5:
+            type: boolean
+            title: "5. Seat belts, child restraints, helmets and protective equipment"
+            default: false
+            example: true
+            description: "Mark when the briefing covered this item."
+          item_6:
+            type: boolean
+            title: "6. Vehicle condition"
+            default: false
+            example: true
+            description: "Mark when the briefing covered this item."
+          item_7:
+            type: boolean
+            title: "7. Main causes of vehicle mishaps"
+            default: false
+            example: true
+            description: "Mark when the briefing covered this item."
+          item_8:
+            type: boolean
+            title: "8. Safety in recreational activities"
+            default: false
+            example: true
+            description: "Mark when the briefing covered this item."
+          item_9:
+            type: boolean
+            title: "9. High-risk activities"
+            default: false
+            example: true
+            description: "Mark when the briefing covered this item."
+          item_10:
+            type: boolean
+            title: "10. Whom to call in an accident or emergency"
+            default: false
+            example: true
+            description: "Mark when the briefing covered this item."
+          item_11:
+            type: boolean
+            title: "11. Telling someone the travel plans"
+            default: false
+            example: true
+            description: "Mark when the briefing covered this item."
+      local_area_briefing_items:
+        type: text
+        title: "Local area, MAJCOM, FLDCOM, wing, delta or unit specific briefing items"
+        shape: lines
+        default: ""
+        example: "Hurricane season: know the recall procedures before you leave."
+        description: "Anything the unit adds to the briefing, at the foot of page 1."

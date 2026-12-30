@@ -1,0 +1,51 @@
+schema: quillmark/form@0.3.0
+
+fields:
+  - name: "award"
+    schema_field: award
+    page: 0
+    rect: { x: 21.74, y: 31.8, w: 284.56, h: 14.0 }
+  - name: "category_if_applicable"
+    schema_field: category_if_applicable
+    page: 0
+    rect: { x: 310.5, y: 31.8, w: 112.0, h: 14.0 }
+  - name: "award_period"
+    schema_field: award_period
+    page: 0
+    rect: { x: 425.5, y: 31.8, w: 167.8, h: 14.0 }
+  - name: "rankname_of_nominee"
+    schema_field: rankname_of_nominee
+    page: 0
+    rect: { x: 21.74, y: 54.7, w: 326.26, h: 14.0 }
+  - name: "majcom_fldcom_foa_or_dru"
+    schema_field: majcom_fldcom_foa_or_dru
+    page: 0
+    rect: { x: 351.1, y: 54.7, w: 242.2, h: 14.0 }
+  - name: "dafsc_duty_title"
+    schema_field: dafsc_duty_title
+    page: 0
+    rect: { x: 21.74, y: 78.5, w: 263.66, h: 14.0 }
+  - name: "nominees_telephone_dsn_commercial"
+    schema_field: nominees_telephone_dsn_commercial
+    page: 0
+    rect: { x: 288.1, y: 78.5, w: 305.2, h: 14.0 }
+  - name: "unit_office_symbol_street_address_base_state_zip"
+    schema_field: unit_office_symbol_street_address_base_state_zip
+    page: 0
+    rect: { x: 21.74, y: 102.1, w: 570.86, h: 12.9 }
+  - name: "unit_commander_rank_name_and_telephone"
+    schema_field: unit_commander_rank_name_and_telephone
+    page: 0
+    rect: { x: 21.74, y: 124.3, w: 571.06, h: 14.0 }
+  - name: "rankname_of_nominee.page_2"
+    schema_field: rankname_of_nominee
+    page: 1
+    rect: { x: 21.74, y: 39.6, w: 571.56, h: 14.1 }
+  - name: "accomplishments"
+    schema_field: accomplishments
+    page: 0
+    rect: { x: 20.85, y: 150.5, w: 573.45, h: 616.5 }
+  - name: "accomplishments_continued"
+    schema_field: accomplishments_continued
+    page: 1
+    rect: { x: 20.85, y: 65.8, w: 573.45, h: 702.6 }

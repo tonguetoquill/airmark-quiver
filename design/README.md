@@ -5,6 +5,14 @@ Development scaffolding for quills — fixtures, render helpers, and validators.
 This directory lives **outside `quills/`** on purpose: `package.json` publishes
 `quills` and `templates` only, so nothing here ships to npm consumers.
 
+## Official forms
+
+Where the pages in an acroform quill's `form.pdf` come from. `npx quillmark adopt <form.pdf>` takes the fields off and leaves the pages.
+
+- `af4141@0.2.0`: AF Form 4141, 20250729, from `samples/af4141-fillable.pdf` in [`formalizer`](https://github.com/tonguetoquill/formalizer).
+- `daf4392@0.2.0`: DAF Form 4392, 20241210, from `samples/daf4392_prepared.pdf` there. The published form adds and removes itinerary rows, and this copy is laid out with 8.
+- `daf1206@0.2.0`: DAF Form 1206, 20240313, from `test/fixtures/DAF1206_Nomination_for_Award.pdf` in [`quillify`](https://github.com/tonguetoquill/quillify).
+
 ## afmc_moa
 
 Fixtures and a structural validator for the `afmc_moa` quill.
