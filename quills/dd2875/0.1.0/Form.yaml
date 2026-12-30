@@ -27,7 +27,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.TypeRequest.type_of_request",
-      "schema_field": "type_of_request",
+      "schema_field": "request.type_of_request",
       "page": 0,
       "rect": {
         "x": 19.08,
@@ -39,7 +39,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.TypeRequest.user_id",
-      "schema_field": "user_id",
+      "schema_field": "request.user_id",
       "page": 0,
       "rect": {
         "x": 305.22,
@@ -51,7 +51,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.typeReqDate",
-      "schema_field": "request_date",
+      "schema_field": "request.date",
       "page": 0,
       "rect": {
         "x": 508.67,
@@ -63,7 +63,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.SystemLocation.System_Name",
-      "schema_field": "system_name",
+      "schema_field": "request.system_name",
       "page": 0,
       "rect": {
         "x": 19.08,
@@ -75,7 +75,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.SystemLocation.Location",
-      "schema_field": "location",
+      "schema_field": "request.location",
       "page": 0,
       "rect": {
         "x": 379.08,
@@ -87,7 +87,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.name1",
-      "schema_field": "name",
+      "schema_field": "requester.name",
       "page": 0,
       "rect": {
         "x": 19.08,
@@ -99,7 +99,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.Organization2",
-      "schema_field": "organization",
+      "schema_field": "requester.organization",
       "page": 0,
       "rect": {
         "x": 307.08,
@@ -111,7 +111,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.Office_Symbol3",
-      "schema_field": "office_symbol_department",
+      "schema_field": "requester.office_symbol_department",
       "page": 0,
       "rect": {
         "x": 19.08,
@@ -123,7 +123,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.Phone4",
-      "schema_field": "phone",
+      "schema_field": "requester.phone",
       "page": 0,
       "rect": {
         "x": 307.08,
@@ -135,7 +135,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.Email_Address5",
-      "schema_field": "official_email_address",
+      "schema_field": "requester.official_email_address",
       "page": 0,
       "rect": {
         "x": 19.08,
@@ -147,7 +147,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.Job_Title6",
-      "schema_field": "job_title_and_grade_rank",
+      "schema_field": "requester.job_title_and_grade_rank",
       "page": 0,
       "rect": {
         "x": 307.08,
@@ -159,7 +159,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.Mailing_Address7",
-      "schema_field": "official_mailing_address",
+      "schema_field": "requester.official_mailing_address",
       "page": 0,
       "rect": {
         "x": 19.08,
@@ -171,7 +171,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.Citizenship.Checklist.US8",
-      "schema_field": "citizenship_us",
+      "schema_field": "requester.citizenship_us",
       "page": 0,
       "rect": {
         "x": 314.58,
@@ -183,7 +183,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.Citizenship.Checklist.FN8",
-      "schema_field": "citizenship_foreign_national",
+      "schema_field": "requester.citizenship_foreign_national",
       "page": 0,
       "rect": {
         "x": 386.58,
@@ -195,7 +195,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.Citizenship.Checklist.other8",
-      "schema_field": "citizenship_other",
+      "schema_field": "requester.citizenship_other",
       "page": 0,
       "rect": {
         "x": 314.58,
@@ -207,7 +207,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.DesigPerson.Checklist.mil9",
-      "schema_field": "designation_of_person_military",
+      "schema_field": "requester.designation_of_person_military",
       "page": 0,
       "rect": {
         "x": 458.58,
@@ -219,7 +219,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.DesigPerson.Checklist.civ9",
-      "schema_field": "designation_of_person_civilian",
+      "schema_field": "requester.designation_of_person_civilian",
       "page": 0,
       "rect": {
         "x": 530.58,
@@ -231,7 +231,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.DesigPerson.Checklist.ctr9",
-      "schema_field": "designation_of_person_contractor",
+      "schema_field": "requester.designation_of_person_contractor",
       "page": 0,
       "rect": {
         "x": 458.58,
@@ -243,7 +243,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.Annual_IAT.annual_IAT10",
-      "schema_field": "cyber_awareness_training_completed",
+      "schema_field": "requester.cyber_awareness_training_completed",
       "page": 0,
       "rect": {
         "x": 31.63,
@@ -255,7 +255,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.Annual_IAT.IATdate10",
-      "schema_field": "cyber_awareness_training_date",
+      "schema_field": "requester.cyber_awareness_training_date",
       "page": 0,
       "rect": {
         "x": 357.98,
@@ -267,7 +267,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.userSig.signedDate12",
-      "schema_field": "user_signature_date",
+      "schema_field": "requester.signature_date",
       "page": 0,
       "rect": {
         "x": 451.08,
@@ -279,7 +279,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.Justification_for_access13",
-      "schema_field": "justification_for_access",
+      "schema_field": "access.justification_for_access",
       "page": 0,
       "rect": {
         "x": 19.08,
@@ -291,7 +291,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.Type_of_access_requested.auth14",
-      "schema_field": "type_of_access_authorized",
+      "schema_field": "access.type_of_access_authorized",
       "page": 0,
       "rect": {
         "x": 35.22,
@@ -303,7 +303,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.Type_of_access_requested.priv14",
-      "schema_field": "type_of_access_privileged",
+      "schema_field": "access.type_of_access_privileged",
       "page": 0,
       "rect": {
         "x": 121.61,
@@ -315,7 +315,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.UserAccess.unclssfd15",
-      "schema_field": "access_to_unclassified",
+      "schema_field": "access.access_to_unclassified",
       "page": 0,
       "rect": {
         "x": 164.83,
@@ -327,7 +327,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.UserAccess.classfd15",
-      "schema_field": "access_to_classified",
+      "schema_field": "access.access_to_classified",
       "page": 0,
       "rect": {
         "x": 251.22,
@@ -339,7 +339,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.UserAccess.ClassifiedCategory15",
-      "schema_field": "classified_category",
+      "schema_field": "access.classified_category",
       "page": 0,
       "rect": {
         "x": 379.06,
@@ -351,7 +351,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.UserAccess.other15",
-      "schema_field": "access_to_other",
+      "schema_field": "access.access_to_other",
       "page": 0,
       "rect": {
         "x": 35.22,
@@ -363,7 +363,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.UserAccess.Other_fill_in15",
-      "schema_field": "access_to_other_details",
+      "schema_field": "access.access_to_other_details",
       "page": 0,
       "rect": {
         "x": 87.47,
@@ -375,7 +375,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.Verification.certify16",
-      "schema_field": "verification_of_need_to_know",
+      "schema_field": "access.verification_of_need_to_know",
       "page": 0,
       "rect": {
         "x": 35.22,
@@ -387,7 +387,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.Access_expiration16a",
-      "schema_field": "access_expiration_date",
+      "schema_field": "access.access_expiration_date",
       "page": 0,
       "rect": {
         "x": 235.08,
@@ -399,7 +399,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.Supervisor.Name17",
-      "schema_field": "supervisor_name",
+      "schema_field": "endorsement.supervisor_name",
       "page": 0,
       "rect": {
         "x": 19.08,
@@ -411,7 +411,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.Supervisor.email17",
-      "schema_field": "supervisor_email_address",
+      "schema_field": "endorsement.supervisor_email_address",
       "page": 0,
       "rect": {
         "x": 235.08,
@@ -423,7 +423,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.Supervisor.phone17",
-      "schema_field": "supervisor_phone_number",
+      "schema_field": "endorsement.supervisor_phone_number",
       "page": 0,
       "rect": {
         "x": 451.08,
@@ -435,7 +435,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.Supervisor.supervisor_organization17",
-      "schema_field": "supervisor_organization_department",
+      "schema_field": "endorsement.supervisor_organization_department",
       "page": 0,
       "rect": {
         "x": 19.08,
@@ -447,7 +447,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.Supervisor.signedDate17",
-      "schema_field": "supervisor_signature_date",
+      "schema_field": "endorsement.supervisor_signature_date",
       "page": 0,
       "rect": {
         "x": 451.08,
@@ -459,7 +459,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.ioOPR.IOphone18",
-      "schema_field": "information_owner_opr_phone_number",
+      "schema_field": "endorsement.information_owner_opr_phone_number",
       "page": 0,
       "rect": {
         "x": 19.08,
@@ -471,7 +471,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.ioOPR.signedDate18",
-      "schema_field": "information_owner_opr_signature_date",
+      "schema_field": "endorsement.information_owner_opr_signature_date",
       "page": 0,
       "rect": {
         "x": 451.08,
@@ -483,7 +483,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.IA.OrgPhone.Org19",
-      "schema_field": "isso_organization_department",
+      "schema_field": "endorsement.isso_organization_department",
       "page": 0,
       "rect": {
         "x": 19.08,
@@ -495,7 +495,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.IA.OrgPhone.phone19",
-      "schema_field": "isso_phone_number",
+      "schema_field": "endorsement.isso_phone_number",
       "page": 0,
       "rect": {
         "x": 105.08,
@@ -507,7 +507,7 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part2.IA.signedDate19",
-      "schema_field": "isso_signature_date",
+      "schema_field": "endorsement.isso_signature_date",
       "page": 0,
       "rect": {
         "x": 451.08,
@@ -543,7 +543,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.name1",
-      "schema_field": "name",
+      "schema_field": "requester.name",
       "page": 1,
       "rect": {
         "x": 19.08,
@@ -555,7 +555,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.OptInfo21",
-      "schema_field": "optional_information",
+      "schema_field": "access.optional_information",
       "page": 1,
       "rect": {
         "x": 19.08,
@@ -567,7 +567,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part3.Type_of_investigation22",
-      "schema_field": "type_of_investigation",
+      "schema_field": "clearance.type_of_investigation",
       "page": 1,
       "rect": {
         "x": 19.08,
@@ -579,7 +579,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part3.InvestigationDate22",
-      "schema_field": "investigation_date",
+      "schema_field": "clearance.investigation_date",
       "page": 1,
       "rect": {
         "x": 307.08,
@@ -591,7 +591,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part3.cv22",
-      "schema_field": "continuous_vetting_enrollment_date",
+      "schema_field": "clearance.continuous_vetting_enrollment_date",
       "page": 1,
       "rect": {
         "x": 19.08,
@@ -603,7 +603,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part3.access22",
-      "schema_field": "access_level",
+      "schema_field": "clearance.access_level",
       "page": 1,
       "rect": {
         "x": 307.08,
@@ -615,7 +615,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part3.SecurityManager.Verified_by23",
-      "schema_field": "verified_by",
+      "schema_field": "clearance.verified_by",
       "page": 1,
       "rect": {
         "x": 19.08,
@@ -627,7 +627,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part3.SecurityManager.phone24",
-      "schema_field": "security_manager_phone_number",
+      "schema_field": "clearance.security_manager_phone_number",
       "page": 1,
       "rect": {
         "x": 155.88,
@@ -639,7 +639,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part3.SecurityManager.signedDate26",
-      "schema_field": "verification_date",
+      "schema_field": "clearance.verification_date",
       "page": 1,
       "rect": {
         "x": 494.27,
@@ -651,7 +651,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Row1.Title_1",
-      "schema_field": "system_title",
+      "schema_field": "account.system.account_title",
       "page": 1,
       "rect": {
         "x": 19.08,
@@ -663,7 +663,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Row1.System",
-      "schema_field": "system",
+      "schema_field": "account.system.name",
       "page": 1,
       "rect": {
         "x": 163.08,
@@ -675,7 +675,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Row1.Account_code_1",
-      "schema_field": "system_account_code",
+      "schema_field": "account.system.account_code",
       "page": 1,
       "rect": {
         "x": 379.08,
@@ -687,7 +687,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Row2.Title_2",
-      "schema_field": "domain_title",
+      "schema_field": "account.domain.account_title",
       "page": 1,
       "rect": {
         "x": 19.08,
@@ -699,7 +699,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Row2.Domain",
-      "schema_field": "domain",
+      "schema_field": "account.domain.name",
       "page": 1,
       "rect": {
         "x": 163.08,
@@ -711,7 +711,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Row2.Account_code_2",
-      "schema_field": "domain_account_code",
+      "schema_field": "account.domain.account_code",
       "page": 1,
       "rect": {
         "x": 379.08,
@@ -723,7 +723,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Row3.Title_3",
-      "schema_field": "server_title",
+      "schema_field": "account.server.account_title",
       "page": 1,
       "rect": {
         "x": 19.08,
@@ -735,7 +735,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Row3.Server",
-      "schema_field": "server",
+      "schema_field": "account.server.name",
       "page": 1,
       "rect": {
         "x": 163.08,
@@ -747,7 +747,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Row3.Account_code_3",
-      "schema_field": "server_account_code",
+      "schema_field": "account.server.account_code",
       "page": 1,
       "rect": {
         "x": 379.08,
@@ -759,7 +759,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Row4.Title_4",
-      "schema_field": "application_title",
+      "schema_field": "account.application.account_title",
       "page": 1,
       "rect": {
         "x": 19.08,
@@ -771,7 +771,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Row4.Application",
-      "schema_field": "application",
+      "schema_field": "account.application.name",
       "page": 1,
       "rect": {
         "x": 163.08,
@@ -783,7 +783,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Row4.Account_code_4",
-      "schema_field": "application_account_code",
+      "schema_field": "account.application.account_code",
       "page": 1,
       "rect": {
         "x": 379.08,
@@ -795,7 +795,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Row5.Title_5",
-      "schema_field": "files_title",
+      "schema_field": "account.files.account_title",
       "page": 1,
       "rect": {
         "x": 19.08,
@@ -807,7 +807,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Row5.Files",
-      "schema_field": "files",
+      "schema_field": "account.files.name",
       "page": 1,
       "rect": {
         "x": 163.08,
@@ -819,7 +819,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Row5.Account_code_5",
-      "schema_field": "files_account_code",
+      "schema_field": "account.files.account_code",
       "page": 1,
       "rect": {
         "x": 379.08,
@@ -831,7 +831,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Row6.Title_6",
-      "schema_field": "datasets_title",
+      "schema_field": "account.datasets.account_title",
       "page": 1,
       "rect": {
         "x": 19.08,
@@ -843,7 +843,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Row6.Datasets",
-      "schema_field": "datasets",
+      "schema_field": "account.datasets.name",
       "page": 1,
       "rect": {
         "x": 163.08,
@@ -855,7 +855,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Row6.Account_code_6",
-      "schema_field": "datasets_account_code",
+      "schema_field": "account.datasets.account_code",
       "page": 1,
       "rect": {
         "x": 379.08,
@@ -867,7 +867,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Processed.DateProcessed",
-      "schema_field": "date_processed",
+      "schema_field": "processing.date_processed",
       "page": 1,
       "rect": {
         "x": 19.08,
@@ -879,7 +879,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Processed.ProcessedBy.NameProcessed",
-      "schema_field": "processed_by",
+      "schema_field": "processing.processed_by",
       "page": 1,
       "rect": {
         "x": 299.08,
@@ -891,7 +891,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Processed.ProcessedBy.ProcessedsignedDate",
-      "schema_field": "processed_by_signature_date",
+      "schema_field": "processing.processed_by_signature_date",
       "page": 1,
       "rect": {
         "x": 494.27,
@@ -903,7 +903,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Revalidated.DateRevalidated",
-      "schema_field": "date_revalidated",
+      "schema_field": "processing.date_revalidated",
       "page": 1,
       "rect": {
         "x": 19.08,
@@ -915,7 +915,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Revalidated.RevalidatedBy.NameRevalidated",
-      "schema_field": "revalidated_by",
+      "schema_field": "processing.revalidated_by",
       "page": 1,
       "rect": {
         "x": 305.08,
@@ -927,7 +927,7 @@
     },
     {
       "name": "p2.Page2.form1.page2.Part4.Revalidated.RevalidatedBy.RevalidatedsignedDate",
-      "schema_field": "revalidated_by_signature_date",
+      "schema_field": "processing.revalidated_by_signature_date",
       "page": 1,
       "rect": {
         "x": 494.27,

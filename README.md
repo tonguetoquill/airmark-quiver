@@ -24,10 +24,13 @@ Quillmark is pre-1.0. Its [stability statement](https://github.com/birdorbs/quil
 | `army_memo`          | 0.1.1   | U.S. Army Memorandum (AR 25-50)                                                  |
 | `army_memo`          | 0.1.0   | Previous release, retained so documents pinned to `@0.1.0` keep resolving        |
 | `medal_citation`     | 0.1.0   | Achievement, Meritorious Service, and Commendation Medal citations               |
+| `af717`              | 0.0.1   | AF Form 717 — Performance Objectives and Feedback Form (AFI 36-2406; draft)        |
 | `af4141`             | 0.1.0   | AF Form 4141 — Individual's Record of Duties and Experience (Ground Environment) |
 | `daf1206`            | 0.1.0   | DAF Form 1206 — Nomination for Award                                             |
 | `daf4392`            | 0.1.0   | DAF Form 4392 — Pre-Departure Safety Briefing (Page 2)                           |
 | `dd2875`             | 0.1.0   | DD Form 2875 — System Authorization Access Request (SAAR)                        |
+| `afto244`            | 0.0.1   | AFTO Form 244 — Industrial/Support Equipment Record (TO 00-20-1)                 |
+| `daf1800`            | 0.0.1   | DAF Form 1800 — Operator's Inspection Guide and Trouble Report (DAFI 24-302)     |
 | `afmc_moa`           | 0.0.1   | DoD Memorandum of Agreement (DoDI 4000.19)                                       |
 | `classic_resume`     | 0.3.0   | Classic single-page resume                                                       |
 | `classic_resume`     | 0.2.0   | Previous release, retained so documents pinned to `@0.2` keep resolving          |
