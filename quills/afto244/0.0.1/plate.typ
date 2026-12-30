@@ -20,9 +20,11 @@
 #let readable-size = 6pt
 
 // The width of the widest word at 1pt. A block measured at a fixed width never
-// reports a word that runs past it.
+// reports a word that runs past it. A line also breaks after a hyphen or slash
+// that a letter follows.
 #let widest-word(value) = {
-  let words = qm.str(value).split(regex("\\s+")).filter(w => w != "")
+  let breakable = qm.str(value).replace(regex("([-/])(\\pL)"), m => m.captures.join(" "))
+  let words = breakable.split(regex("\\s+")).filter(w => w != "")
   calc.max(0pt, ..words.map(w => measure(text(size: 100pt, w)).width)) / 100
 }
 
@@ -31,6 +33,11 @@
   let avail-w = w - 3pt
   let avail-h = h - 1.5pt
   let max-size = if multiline { calc.min(11pt, h * 0.55) } else { calc.min(h * 0.72, 12pt) }
+  // Pasted text carries no-break spaces, which would hold a line past the box.
+  let body = if multiline {
+    show regex("[\u{a0}\u{202f}]"): [ ]
+    body
+  } else { body }
   let widest = if multiline { widest-word(value) } else { 0pt }
   let fits(size) = {
     let measured = if multiline {
