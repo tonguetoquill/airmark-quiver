@@ -1,5 +1,5 @@
 {
-  "schema": "quillmark/form@0.2.0",
+  "schema": "quillmark/form@0.3.0",
   "fields": [
     {
       "name": "p1.Page1.Footer.cui_list",
@@ -171,7 +171,8 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.Citizenship.Checklist.US8",
-      "schema_field": "requester.citizenship_us",
+      "schema_field": "requester.citizenship",
+      "option": "US",
       "page": 0,
       "rect": {
         "x": 314.58,
@@ -183,7 +184,8 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.Citizenship.Checklist.FN8",
-      "schema_field": "requester.citizenship_foreign_national",
+      "schema_field": "requester.citizenship",
+      "option": "Foreign national",
       "page": 0,
       "rect": {
         "x": 386.58,
@@ -195,7 +197,8 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.Citizenship.Checklist.other8",
-      "schema_field": "requester.citizenship_other",
+      "schema_field": "requester.citizenship",
+      "option": "Other",
       "page": 0,
       "rect": {
         "x": 314.58,
@@ -207,7 +210,8 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.DesigPerson.Checklist.mil9",
-      "schema_field": "requester.designation_of_person_military",
+      "schema_field": "requester.designation_of_person",
+      "option": "Military",
       "page": 0,
       "rect": {
         "x": 458.58,
@@ -219,7 +223,8 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.DesigPerson.Checklist.civ9",
-      "schema_field": "requester.designation_of_person_civilian",
+      "schema_field": "requester.designation_of_person",
+      "option": "Civilian",
       "page": 0,
       "rect": {
         "x": 530.58,
@@ -231,7 +236,8 @@
     },
     {
       "name": "p1.Page1.form1.page1.Part1.DesigPerson.Checklist.ctr9",
-      "schema_field": "requester.designation_of_person_contractor",
+      "schema_field": "requester.designation_of_person",
+      "option": "Contractor",
       "page": 0,
       "rect": {
         "x": 458.58,

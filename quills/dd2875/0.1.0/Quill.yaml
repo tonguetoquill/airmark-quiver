@@ -106,38 +106,26 @@ schema:
               Notional AFB, CO 80000
             shape: lines
             description: "The user's official mailing address, one line per line of the address."
-          citizenship_us:
-            title: "8. Citizenship: US"
-            type: boolean
-            default: false
-            example: true
-            description: "Checked when the user is a US citizen."
-          citizenship_foreign_national:
-            title: "8. Citizenship: FN"
-            type: boolean
-            default: false
-            description: "Checked when the user is a foreign national."
-          citizenship_other:
-            title: "8. Citizenship: Other"
-            type: boolean
-            default: false
-            description: "Checked when the user's citizenship is neither US nor foreign national."
-          designation_of_person_military:
-            title: "9. Designation of person: Military"
-            type: boolean
-            default: false
-            example: true
-            description: "Checked when the user is a service member."
-          designation_of_person_civilian:
-            title: "9. Designation of person: Civilian"
-            type: boolean
-            default: false
-            description: "Checked when the user is a government civilian employee."
-          designation_of_person_contractor:
-            title: "9. Designation of person: Contractor"
-            type: boolean
-            default: false
-            description: "Checked when the user is a contractor."
+          citizenship:
+            title: "8. Citizenship"
+            type: enum
+            values:
+              - "US"
+              - "Foreign national"
+              - "Other"
+            default: ""
+            example: "US"
+            description: "The user's citizenship. Other is for a user who is neither a US citizen nor a foreign national."
+          designation_of_person:
+            title: "9. Designation of person"
+            type: enum
+            values:
+              - "Military"
+              - "Civilian"
+              - "Contractor"
+            default: ""
+            example: "Military"
+            description: "What the user is: a service member, a government civilian employee, or a contractor."
           cyber_awareness_training_completed:
             title: "10. I have completed the Annual Cyber Awareness Training"
             type: boolean
