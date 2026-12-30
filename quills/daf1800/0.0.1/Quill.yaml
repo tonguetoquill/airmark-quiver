@@ -994,15 +994,15 @@ schema:
                   default: ""
                   description: "What the operator found."
                 date_discovered:
-                  type: date
+                  type: text
                   title: "DATE DISC"
                   default: ""
-                  description: "The day the operator found it."
+                  description: "The day the operator found it, such as 26 Feb. The box is narrow, so a short date prints larger."
                 reported_date:
-                  type: date
+                  type: text
                   title: "DATE"
                   default: ""
-                  description: "The day it was turned in to maintenance."
+                  description: "The day it was turned in to maintenance, such as 26 Feb. The box is narrow, so a short date prints larger."
                 miles_hours:
                   type: text
                   title: "MILES/HOURS"
@@ -1019,10 +1019,10 @@ schema:
                   default: ""
                   description: "The maintenance work order."
                 maintenance_date:
-                  type: date
+                  type: text
                   title: "DATE"
                   default: ""
-                  description: "The day maintenance recorded the status."
+                  description: "The day maintenance recorded the status, such as 26 Feb. The box is narrow, so a short date prints larger."
                 status_code:
                   type: enum
                   title: "STATUS CODE"

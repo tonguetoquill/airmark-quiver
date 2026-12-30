@@ -1803,9 +1803,9 @@
       "schema_field": "report.rows.0.date_discovered",
       "page": 1,
       "rect": {
-        "x": 318.92,
+        "x": 318.75,
         "y": 170.8,
-        "w": 34.04,
+        "w": 34.75,
         "h": 19.0
       },
       "tooltip": "date_discovered"
@@ -1815,9 +1815,9 @@
       "schema_field": "report.rows.0.reported_date",
       "page": 1,
       "rect": {
-        "x": 356.6,
+        "x": 355.85,
         "y": 170.8,
-        "w": 33.56,
+        "w": 35.05,
         "h": 19.0
       },
       "tooltip": "reported_date"
@@ -1827,9 +1827,9 @@
       "schema_field": "report.rows.0.miles_hours",
       "page": 1,
       "rect": {
-        "x": 392.48,
+        "x": 391.95,
         "y": 170.8,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.0
       },
       "tooltip": "miles_hours"
@@ -1863,9 +1863,9 @@
       "schema_field": "report.rows.0.maintenance_date",
       "page": 1,
       "rect": {
-        "x": 648.68,
+        "x": 648.15,
         "y": 170.8,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.0
       },
       "tooltip": "maintenance_date"
@@ -1923,9 +1923,9 @@
       "schema_field": "report.rows.1.date_discovered",
       "page": 1,
       "rect": {
-        "x": 318.92,
+        "x": 318.75,
         "y": 192.1,
-        "w": 34.04,
+        "w": 34.75,
         "h": 19.3
       },
       "tooltip": "date_discovered"
@@ -1935,9 +1935,9 @@
       "schema_field": "report.rows.1.reported_date",
       "page": 1,
       "rect": {
-        "x": 356.6,
+        "x": 355.85,
         "y": 192.1,
-        "w": 33.56,
+        "w": 35.05,
         "h": 19.3
       },
       "tooltip": "reported_date"
@@ -1947,9 +1947,9 @@
       "schema_field": "report.rows.1.miles_hours",
       "page": 1,
       "rect": {
-        "x": 392.48,
+        "x": 391.95,
         "y": 192.1,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "miles_hours"
@@ -1983,9 +1983,9 @@
       "schema_field": "report.rows.1.maintenance_date",
       "page": 1,
       "rect": {
-        "x": 648.68,
+        "x": 648.15,
         "y": 192.1,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "maintenance_date"
@@ -2043,9 +2043,9 @@
       "schema_field": "report.rows.2.date_discovered",
       "page": 1,
       "rect": {
-        "x": 318.92,
+        "x": 318.75,
         "y": 213.7,
-        "w": 34.04,
+        "w": 34.75,
         "h": 19.3
       },
       "tooltip": "date_discovered"
@@ -2055,9 +2055,9 @@
       "schema_field": "report.rows.2.reported_date",
       "page": 1,
       "rect": {
-        "x": 356.6,
+        "x": 355.85,
         "y": 213.7,
-        "w": 33.56,
+        "w": 35.05,
         "h": 19.3
       },
       "tooltip": "reported_date"
@@ -2067,9 +2067,9 @@
       "schema_field": "report.rows.2.miles_hours",
       "page": 1,
       "rect": {
-        "x": 392.48,
+        "x": 391.95,
         "y": 213.7,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "miles_hours"
@@ -2103,9 +2103,9 @@
       "schema_field": "report.rows.2.maintenance_date",
       "page": 1,
       "rect": {
-        "x": 648.68,
+        "x": 648.15,
         "y": 213.7,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "maintenance_date"
@@ -2163,9 +2163,9 @@
       "schema_field": "report.rows.3.date_discovered",
       "page": 1,
       "rect": {
-        "x": 318.92,
+        "x": 318.75,
         "y": 235.3,
-        "w": 34.04,
+        "w": 34.75,
         "h": 19.3
       },
       "tooltip": "date_discovered"
@@ -2175,9 +2175,9 @@
       "schema_field": "report.rows.3.reported_date",
       "page": 1,
       "rect": {
-        "x": 356.6,
+        "x": 355.85,
         "y": 235.3,
-        "w": 33.56,
+        "w": 35.05,
         "h": 19.3
       },
       "tooltip": "reported_date"
@@ -2187,9 +2187,9 @@
       "schema_field": "report.rows.3.miles_hours",
       "page": 1,
       "rect": {
-        "x": 392.48,
+        "x": 391.95,
         "y": 235.3,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "miles_hours"
@@ -2223,9 +2223,9 @@
       "schema_field": "report.rows.3.maintenance_date",
       "page": 1,
       "rect": {
-        "x": 648.68,
+        "x": 648.15,
         "y": 235.3,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "maintenance_date"
@@ -2283,9 +2283,9 @@
       "schema_field": "report.rows.4.date_discovered",
       "page": 1,
       "rect": {
-        "x": 318.92,
+        "x": 318.75,
         "y": 256.9,
-        "w": 34.04,
+        "w": 34.75,
         "h": 19.3
       },
       "tooltip": "date_discovered"
@@ -2295,9 +2295,9 @@
       "schema_field": "report.rows.4.reported_date",
       "page": 1,
       "rect": {
-        "x": 356.6,
+        "x": 355.85,
         "y": 256.9,
-        "w": 33.56,
+        "w": 35.05,
         "h": 19.3
       },
       "tooltip": "reported_date"
@@ -2307,9 +2307,9 @@
       "schema_field": "report.rows.4.miles_hours",
       "page": 1,
       "rect": {
-        "x": 392.48,
+        "x": 391.95,
         "y": 256.9,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "miles_hours"
@@ -2343,9 +2343,9 @@
       "schema_field": "report.rows.4.maintenance_date",
       "page": 1,
       "rect": {
-        "x": 648.68,
+        "x": 648.15,
         "y": 256.9,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "maintenance_date"
@@ -2403,9 +2403,9 @@
       "schema_field": "report.rows.5.date_discovered",
       "page": 1,
       "rect": {
-        "x": 318.92,
+        "x": 318.75,
         "y": 278.5,
-        "w": 34.04,
+        "w": 34.75,
         "h": 19.3
       },
       "tooltip": "date_discovered"
@@ -2415,9 +2415,9 @@
       "schema_field": "report.rows.5.reported_date",
       "page": 1,
       "rect": {
-        "x": 356.6,
+        "x": 355.85,
         "y": 278.5,
-        "w": 33.56,
+        "w": 35.05,
         "h": 19.3
       },
       "tooltip": "reported_date"
@@ -2427,9 +2427,9 @@
       "schema_field": "report.rows.5.miles_hours",
       "page": 1,
       "rect": {
-        "x": 392.48,
+        "x": 391.95,
         "y": 278.5,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "miles_hours"
@@ -2463,9 +2463,9 @@
       "schema_field": "report.rows.5.maintenance_date",
       "page": 1,
       "rect": {
-        "x": 648.68,
+        "x": 648.15,
         "y": 278.5,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "maintenance_date"
@@ -2523,9 +2523,9 @@
       "schema_field": "report.rows.6.date_discovered",
       "page": 1,
       "rect": {
-        "x": 318.92,
+        "x": 318.75,
         "y": 300.1,
-        "w": 34.04,
+        "w": 34.75,
         "h": 19.3
       },
       "tooltip": "date_discovered"
@@ -2535,9 +2535,9 @@
       "schema_field": "report.rows.6.reported_date",
       "page": 1,
       "rect": {
-        "x": 356.6,
+        "x": 355.85,
         "y": 300.1,
-        "w": 33.56,
+        "w": 35.05,
         "h": 19.3
       },
       "tooltip": "reported_date"
@@ -2547,9 +2547,9 @@
       "schema_field": "report.rows.6.miles_hours",
       "page": 1,
       "rect": {
-        "x": 392.48,
+        "x": 391.95,
         "y": 300.1,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "miles_hours"
@@ -2583,9 +2583,9 @@
       "schema_field": "report.rows.6.maintenance_date",
       "page": 1,
       "rect": {
-        "x": 648.68,
+        "x": 648.15,
         "y": 300.1,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "maintenance_date"
@@ -2643,9 +2643,9 @@
       "schema_field": "report.rows.7.date_discovered",
       "page": 1,
       "rect": {
-        "x": 318.92,
+        "x": 318.75,
         "y": 321.7,
-        "w": 34.04,
+        "w": 34.75,
         "h": 19.3
       },
       "tooltip": "date_discovered"
@@ -2655,9 +2655,9 @@
       "schema_field": "report.rows.7.reported_date",
       "page": 1,
       "rect": {
-        "x": 356.6,
+        "x": 355.85,
         "y": 321.7,
-        "w": 33.56,
+        "w": 35.05,
         "h": 19.3
       },
       "tooltip": "reported_date"
@@ -2667,9 +2667,9 @@
       "schema_field": "report.rows.7.miles_hours",
       "page": 1,
       "rect": {
-        "x": 392.48,
+        "x": 391.95,
         "y": 321.7,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "miles_hours"
@@ -2703,9 +2703,9 @@
       "schema_field": "report.rows.7.maintenance_date",
       "page": 1,
       "rect": {
-        "x": 648.68,
+        "x": 648.15,
         "y": 321.7,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "maintenance_date"
@@ -2763,9 +2763,9 @@
       "schema_field": "report.rows.8.date_discovered",
       "page": 1,
       "rect": {
-        "x": 318.92,
+        "x": 318.75,
         "y": 343.3,
-        "w": 34.04,
+        "w": 34.75,
         "h": 19.3
       },
       "tooltip": "date_discovered"
@@ -2775,9 +2775,9 @@
       "schema_field": "report.rows.8.reported_date",
       "page": 1,
       "rect": {
-        "x": 356.6,
+        "x": 355.85,
         "y": 343.3,
-        "w": 33.56,
+        "w": 35.05,
         "h": 19.3
       },
       "tooltip": "reported_date"
@@ -2787,9 +2787,9 @@
       "schema_field": "report.rows.8.miles_hours",
       "page": 1,
       "rect": {
-        "x": 392.48,
+        "x": 391.95,
         "y": 343.3,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "miles_hours"
@@ -2823,9 +2823,9 @@
       "schema_field": "report.rows.8.maintenance_date",
       "page": 1,
       "rect": {
-        "x": 648.68,
+        "x": 648.15,
         "y": 343.3,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "maintenance_date"
@@ -2883,9 +2883,9 @@
       "schema_field": "report.rows.9.date_discovered",
       "page": 1,
       "rect": {
-        "x": 318.92,
+        "x": 318.75,
         "y": 364.9,
-        "w": 34.04,
+        "w": 34.75,
         "h": 19.3
       },
       "tooltip": "date_discovered"
@@ -2895,9 +2895,9 @@
       "schema_field": "report.rows.9.reported_date",
       "page": 1,
       "rect": {
-        "x": 356.6,
+        "x": 355.85,
         "y": 364.9,
-        "w": 33.56,
+        "w": 35.05,
         "h": 19.3
       },
       "tooltip": "reported_date"
@@ -2907,9 +2907,9 @@
       "schema_field": "report.rows.9.miles_hours",
       "page": 1,
       "rect": {
-        "x": 392.48,
+        "x": 391.95,
         "y": 364.9,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "miles_hours"
@@ -2943,9 +2943,9 @@
       "schema_field": "report.rows.9.maintenance_date",
       "page": 1,
       "rect": {
-        "x": 648.68,
+        "x": 648.15,
         "y": 364.9,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "maintenance_date"
@@ -3003,9 +3003,9 @@
       "schema_field": "report.rows.10.date_discovered",
       "page": 1,
       "rect": {
-        "x": 318.92,
+        "x": 318.75,
         "y": 386.5,
-        "w": 34.04,
+        "w": 34.75,
         "h": 19.3
       },
       "tooltip": "date_discovered"
@@ -3015,9 +3015,9 @@
       "schema_field": "report.rows.10.reported_date",
       "page": 1,
       "rect": {
-        "x": 356.6,
+        "x": 355.85,
         "y": 386.5,
-        "w": 33.56,
+        "w": 35.05,
         "h": 19.3
       },
       "tooltip": "reported_date"
@@ -3027,9 +3027,9 @@
       "schema_field": "report.rows.10.miles_hours",
       "page": 1,
       "rect": {
-        "x": 392.48,
+        "x": 391.95,
         "y": 386.5,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "miles_hours"
@@ -3063,9 +3063,9 @@
       "schema_field": "report.rows.10.maintenance_date",
       "page": 1,
       "rect": {
-        "x": 648.68,
+        "x": 648.15,
         "y": 386.5,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "maintenance_date"
@@ -3123,9 +3123,9 @@
       "schema_field": "report.rows.11.date_discovered",
       "page": 1,
       "rect": {
-        "x": 318.92,
+        "x": 318.75,
         "y": 408.1,
-        "w": 34.04,
+        "w": 34.75,
         "h": 19.3
       },
       "tooltip": "date_discovered"
@@ -3135,9 +3135,9 @@
       "schema_field": "report.rows.11.reported_date",
       "page": 1,
       "rect": {
-        "x": 356.6,
+        "x": 355.85,
         "y": 408.1,
-        "w": 33.56,
+        "w": 35.05,
         "h": 19.3
       },
       "tooltip": "reported_date"
@@ -3147,9 +3147,9 @@
       "schema_field": "report.rows.11.miles_hours",
       "page": 1,
       "rect": {
-        "x": 392.48,
+        "x": 391.95,
         "y": 408.1,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "miles_hours"
@@ -3183,9 +3183,9 @@
       "schema_field": "report.rows.11.maintenance_date",
       "page": 1,
       "rect": {
-        "x": 648.68,
+        "x": 648.15,
         "y": 408.1,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "maintenance_date"
@@ -3243,9 +3243,9 @@
       "schema_field": "report.rows.12.date_discovered",
       "page": 1,
       "rect": {
-        "x": 318.92,
+        "x": 318.75,
         "y": 429.7,
-        "w": 34.04,
+        "w": 34.75,
         "h": 19.3
       },
       "tooltip": "date_discovered"
@@ -3255,9 +3255,9 @@
       "schema_field": "report.rows.12.reported_date",
       "page": 1,
       "rect": {
-        "x": 356.6,
+        "x": 355.85,
         "y": 429.7,
-        "w": 33.56,
+        "w": 35.05,
         "h": 19.3
       },
       "tooltip": "reported_date"
@@ -3267,9 +3267,9 @@
       "schema_field": "report.rows.12.miles_hours",
       "page": 1,
       "rect": {
-        "x": 392.48,
+        "x": 391.95,
         "y": 429.7,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "miles_hours"
@@ -3303,9 +3303,9 @@
       "schema_field": "report.rows.12.maintenance_date",
       "page": 1,
       "rect": {
-        "x": 648.68,
+        "x": 648.15,
         "y": 429.7,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "maintenance_date"
@@ -3363,9 +3363,9 @@
       "schema_field": "report.rows.13.date_discovered",
       "page": 1,
       "rect": {
-        "x": 318.92,
+        "x": 318.75,
         "y": 451.3,
-        "w": 34.04,
+        "w": 34.75,
         "h": 19.3
       },
       "tooltip": "date_discovered"
@@ -3375,9 +3375,9 @@
       "schema_field": "report.rows.13.reported_date",
       "page": 1,
       "rect": {
-        "x": 356.6,
+        "x": 355.85,
         "y": 451.3,
-        "w": 33.56,
+        "w": 35.05,
         "h": 19.3
       },
       "tooltip": "reported_date"
@@ -3387,9 +3387,9 @@
       "schema_field": "report.rows.13.miles_hours",
       "page": 1,
       "rect": {
-        "x": 392.48,
+        "x": 391.95,
         "y": 451.3,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "miles_hours"
@@ -3423,9 +3423,9 @@
       "schema_field": "report.rows.13.maintenance_date",
       "page": 1,
       "rect": {
-        "x": 648.68,
+        "x": 648.15,
         "y": 451.3,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "maintenance_date"
@@ -3483,9 +3483,9 @@
       "schema_field": "report.rows.14.date_discovered",
       "page": 1,
       "rect": {
-        "x": 318.92,
+        "x": 318.75,
         "y": 472.9,
-        "w": 34.04,
+        "w": 34.75,
         "h": 19.3
       },
       "tooltip": "date_discovered"
@@ -3495,9 +3495,9 @@
       "schema_field": "report.rows.14.reported_date",
       "page": 1,
       "rect": {
-        "x": 356.6,
+        "x": 355.85,
         "y": 472.9,
-        "w": 33.56,
+        "w": 35.05,
         "h": 19.3
       },
       "tooltip": "reported_date"
@@ -3507,9 +3507,9 @@
       "schema_field": "report.rows.14.miles_hours",
       "page": 1,
       "rect": {
-        "x": 392.48,
+        "x": 391.95,
         "y": 472.9,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "miles_hours"
@@ -3543,9 +3543,9 @@
       "schema_field": "report.rows.14.maintenance_date",
       "page": 1,
       "rect": {
-        "x": 648.68,
+        "x": 648.15,
         "y": 472.9,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.3
       },
       "tooltip": "maintenance_date"
@@ -3603,9 +3603,9 @@
       "schema_field": "report.rows.15.date_discovered",
       "page": 1,
       "rect": {
-        "x": 318.92,
+        "x": 318.75,
         "y": 494.5,
-        "w": 34.04,
+        "w": 34.75,
         "h": 19.1
       },
       "tooltip": "date_discovered"
@@ -3615,9 +3615,9 @@
       "schema_field": "report.rows.15.reported_date",
       "page": 1,
       "rect": {
-        "x": 356.6,
+        "x": 355.85,
         "y": 494.5,
-        "w": 33.56,
+        "w": 35.05,
         "h": 19.1
       },
       "tooltip": "reported_date"
@@ -3627,9 +3627,9 @@
       "schema_field": "report.rows.15.miles_hours",
       "page": 1,
       "rect": {
-        "x": 392.48,
+        "x": 391.95,
         "y": 494.5,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.1
       },
       "tooltip": "miles_hours"
@@ -3663,9 +3663,9 @@
       "schema_field": "report.rows.15.maintenance_date",
       "page": 1,
       "rect": {
-        "x": 648.68,
+        "x": 648.15,
         "y": 494.5,
-        "w": 34.64,
+        "w": 35.35,
         "h": 19.1
       },
       "tooltip": "maintenance_date"
