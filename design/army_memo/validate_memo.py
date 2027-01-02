@@ -244,7 +244,7 @@ class Memo:
         self.dissemination = norm(marking.get("dissemination") or "") if self.classification not in ("", "UNCLASSIFIED") else ""
         self.body = body
         self.source = norm(source)
-        self.has_table = bool(re.search(r"^\|.*\|\s*$", body, re.M))
+        self.has_table = bool(re.search(r"^\|.*\|\s*$|^<table\b", body, re.M))
         blocks = [b for b in re.split(r"\n\s*\n", body.strip()) if b.strip()]
         plain = lambda b: not re.match(r"^(\s|[-*+]\s|[>|#<]|\d+\.\s|~~~|```|\$\$)", b) and not RULE.fullmatch(b)
         # A heading runs into the paragraph after it, or stands as a paragraph.
@@ -1119,6 +1119,7 @@ def validate(fixture_arg, pdf_path, today):
         # header, and the frames hold the source's body rows once each.
         source_rows = sum(m.group(0).strip().count("\n") - 1
                           for m in re.finditer(r"(?:^\|.*\|[ \t]*(?:\n|$))+", memo.body, re.M))
+        source_rows += sum(m.group(0).count("<tr") for m in re.finditer(r"<tbody>.*?</tbody>", memo.body, re.S))
         printed = 0
         for pg in pages:
             for t in pg.tables:

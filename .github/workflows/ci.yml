@@ -39,3 +39,37 @@ jobs:
         with:
           name: app-site
           path: dist/
+
+  # The layout checks design/ holds, and the released versions a document can be
+  # pinned to. Both fail on a change `npm test` renders without a warning.
+  layout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Install
+        run: npm ci
+
+      - name: Install the measuring tools
+        run: |
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          # The checks run under `python3 -I`, which skips the user site pip falls back to.
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install pymupdf==2.3 pyyaml==6.0.3
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
+      - name: Released versions stay
+        run: npm run test:released
+
+      - name: Layout
+        if: ${{ !cancelled() }}
+        run: npm run test:design

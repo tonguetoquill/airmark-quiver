@@ -33,6 +33,8 @@ PT_PER_IN = 72.0
 # Baselines land within a quarter point of their nominal position; the offsets
 # are integers of a ~14pt line, so this separates none of them.
 EPS_PT = 0.5
+# TeX Gyre Termes, whose capitals top the date line.
+CAP_HEIGHT = 0.662
 
 # A personal letter is one document card: a `~~~yaml` block of fields, then its
 # Markdown body.
@@ -149,9 +151,10 @@ def validate(fixture_path, pdf_path):
         abs(date["x1"] - (page_width - margin)) <= EPS_PT,
         failures,
     )
+    cap_top = date["base"] - CAP_HEIGHT * date["size"]
     check(
-        f"date 1.75in from the top of page 1 (top {date['top']:.2f}pt)",
-        abs(date["top"] - 1.75 * PT_PER_IN) <= EPS_PT,
+        f"date 1.75in from the top of page 1 (capital top {cap_top:.2f}pt)",
+        abs(cap_top - 1.75 * PT_PER_IN) <= EPS_PT,
         failures,
     )
 

@@ -5,6 +5,8 @@ Development scaffolding for quills — fixtures, render helpers, and validators.
 This directory lives **outside `quills/`** on purpose: `package.json` publishes
 `quills` and `templates` only, so nothing here ships to npm consumers.
 
+`npm run test:design` runs all of it, as CI does: every fixture on the version it names and on the quill's newest, each `validate_*.py`, and the sweeps `scripts/check-design.mjs` lists. Add a quill name to run one: `npm run test:design -- army_memo`. It needs `pdftotext`, `pymupdf` and `pyyaml`. The three `usaf_memo` checks that need a `typst` binary measure `usaf_memo@0.3.0` and are run by hand.
+
 ## afmc_moa
 
 Fixtures and a structural validator for the `afmc_moa` quill.
