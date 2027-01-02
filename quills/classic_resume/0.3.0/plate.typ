@@ -116,7 +116,7 @@
   },
   skills: card => item-grid(
     items: filled(card.skills).map(row => (label: or-none(row.label), text: trim-inline(row.items))),
-    columns: calc.max(1, card.columns),
+    columns: card.columns,
   ),
   projects: card => for project in filled(card.projects) {
     entry(
@@ -128,19 +128,24 @@
   },
   certifications: card => item-grid(
     items: card.items.map(or-none).filter(item => item != none),
-    columns: calc.max(1, card.columns),
+    columns: card.columns,
   ),
   other: card => for row in filled(card.entries) {
     dated(row.heading, row.dates, row.subtitle, row.location, row.details)
   },
 )
 
+// A heading prints only over something, so an empty section leaves no trace.
 #for card in qm.data.at("$cards") {
   let kind = card.at("$kind", default: none)
   if type(kind) == str and kind in rows {
-    let title = or-none(card.at("$title"))
-    if title != none { section-header(title) }
-    body-of(card)
-    rows.at(kind)(card)
+    let prose = body-of(card)
+    let entries = rows.at(kind)(card)
+    if prose != none or entries != none {
+      let title = or-none(card.at("$title"))
+      if title != none { section-header(title) }
+      prose
+      entries
+    }
   }
 }

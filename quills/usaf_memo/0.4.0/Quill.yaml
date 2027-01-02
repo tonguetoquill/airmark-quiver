@@ -135,6 +135,7 @@ schema:
                   type: text
                   description: "The office that designated this information as CUI, for example 'SAF/AA'."
                 poc:
+                  title: POC
                   type: text
                   description: "Who to contact with questions about this CUI, with phone and email, for example 'Capt J. Smith, DSN 555-1234, john.smith@us.af.mil'."
                 category:
@@ -167,6 +168,7 @@ schema:
             description: "Cite each by organization, type, date, and title. One reference prints after the subject; two or more print as a lettered list."
 
           cc:
+            title: Courtesy copies
             type: richtext
             shape: lines
             default: ""
@@ -322,6 +324,7 @@ schema:
             description: "Attachments the endorser adds, in the order the indorsement mentions them. Describe each briefly and include its date. They're listed below the signature block."
 
           cc:
+            title: Courtesy copies
             type: richtext
             shape: lines
             default: ""

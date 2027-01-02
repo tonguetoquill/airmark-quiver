@@ -495,3 +495,13 @@ reaches that the others do not:
   Chapter 16 sample's.
 - `secret.md`: SECRET banners, which move the identification line up to one
   inch from the bottom.
+
+## dd2875
+
+`naming.json` gives each field of the published DD Form 2875 its name, title,
+description and example, and `source.json` records the file quillify read.
+quillify 0.8.0 built the quill from the two as one flat list of fields.
+`quills/dd2875/0.1.0/` groups that list into the form's parts by hand, in
+`Quill.yaml` and in each `schema_field` of `Form.yaml`, and makes one choice of
+the three citizenship boxes and one of the three designation boxes, so a
+rebuild needs both again.
